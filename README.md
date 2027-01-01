@@ -1,6 +1,6 @@
 # Bài giảng tối ưu hóa chuỗi cung ứng
 
-Trang tĩnh gồm 21 bài theo sách và chuyên đề 8 bài về demand planning, forecasting.
+Trang tĩnh song ngữ Việt – Anh, có nền sáng/tối, gồm 21 bài theo sách và chuyên đề 8 bài về demand planning, forecasting.
 Không có cơ sở dữ liệu, không cần khóa API, không cần đăng nhập.
 
 ## Deploy lên Railway
@@ -28,6 +28,11 @@ Cách khác, dùng Railway CLI ngay trong thư mục này:
 - Bài 1 đến 21: `#bai-1` … `#bai-21`
 - Bài D1 đến D8: `#dp-1` … `#dp-8`
 - Tra cứu: `#tra-cuu`
+
+Bản tiếng Anh: thêm `en-` vào trước tên bài, ví dụ `https://TEN-MIEN/#en-home`,
+`#en-bai-3`, `#en-dp-6`. Link có `en-` mở thẳng tiếng Anh, không có thì mở tiếng Việt.
+
+Nền sáng/tối, ngôn ngữ, mục thu gọn và tiến độ học được nhớ trên trình duyệt của từng người.
 
 ## Dùng tên miền riêng
 
