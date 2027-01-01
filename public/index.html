@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tối ưu chuỗi cung ứng</title>
+<meta name="description" content="Học tối ưu hóa chuỗi cung ứng bằng tiếng Việt: 21 bài theo sách và chuyên đề 8 bài về demand planning, forecasting. Có ví dụ, công cụ thử số và bài tập.">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tối ưu hóa chuỗi cung ứng, từng ga một">
+<meta property="og:description" content="Học tối ưu hóa chuỗi cung ứng bằng tiếng Việt: 21 bài theo sách và chuyên đề 8 bài về demand planning, forecasting. Có ví dụ, công cụ thử số và bài tập.">
+<meta property="og:url" content="__SITE_URL__/"><meta property="og:image" content="__SITE_URL__/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a2b);--ink:light-dark(#10263d,#e8eef4);--mut:light-dark(#51667a,#a3b5c6);--soft:light-dark(#e7f3f2,#12304a);--warn:light-dark(#fbeed0,#3a2f14);--line:light-dark(#cfd9e2,#2a435b);--teal:light-dark(#0a7f7c,#3cc4bd);--gold:light-dark(#b87a05,#f0b93a);--navy:#0d2745}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;text-wrap:balance}a{color:var(--teal)}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;gap:8px;align-items:center;padding:8px max(16px,4vw)}
+nav a,nav select{color:#fff;background:none;border:0;font:600 15px/1 inherit;font-family:inherit;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;text-decoration:none;border-radius:8px}
+nav a:hover{background:#ffffff1f}nav select{flex:1;max-width:380px;margin-left:auto;background:#ffffff1f;font-size:16px;padding:0 12px}nav option{color:#10263d;background:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+article>*,.ref>*{max-width:740px;margin-inline:auto}
+article{padding:0 max(16px,4vw) 48px}
+article h2{font-size:25px;margin-block:44px 10px}article h3{font-size:18px;margin-block:20px 6px}
+.vd,.bay,.nho,.w{border-radius:14px;padding:18px 20px;margin-block:22px}
+.vd{background:var(--soft)}.bay{background:var(--warn)}.nho{background:var(--navy);color:#fff}
+.vd>h3,.bay>h3,.nho>h3,.w>h3{margin-top:0}.vd>:last-child,.bay>:last-child,.nho>:last-child{margin-bottom:0}
+.w{border:2px solid var(--teal);max-width:900px}
+.ct{font-size:17px;font-weight:600;background:var(--soft);border-radius:10px;padding:12px 16px;line-height:1.9;overflow-wrap:anywhere}.vd .ct{background:var(--bg)}
+li{margin-block:5px}ul,ol{padding-left:1.3em}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-block:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}
+tr.hi td,td.hi{font-weight:800;color:var(--teal)}
+pre,.scroll{overflow-x:auto}pre{background:#0d2745;color:#e8eef4;border-radius:12px;padding:16px;font-size:14px;line-height:1.55}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:13px 0}details p{margin-top:0;color:var(--teal)}
+.bars p{display:grid;grid-template-columns:1fr auto;margin:10px 0;gap:2px 10px;font-size:15px}.bars p::after{content:"";grid-column:1/-1;height:12px;border-radius:6px;width:var(--v);background:var(--mut)}.bars .best::after{background:var(--teal)}
+button{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--teal);background:none;color:var(--ink);cursor:pointer}button.on,button.main{background:var(--teal);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;margin-block:12px}.ctl label{flex:1 1 170px;font-size:14px;font-weight:600}.ctl input{display:block;width:100%;margin-top:4px;accent-color:var(--teal);font:16px inherit;font-family:inherit}.ctl textarea{display:block;width:100%;margin-top:4px;font:16px/1.5 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--mut);resize:vertical}.ctl input[type=number]{min-height:44px;padding:0 10px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}
+.six{display:grid;grid-template-columns:repeat(3,1fr)}.out{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0}.out div{font-size:14px;color:var(--mut)}.out b{display:block;font-size:25px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font:14px "Be Vietnam Pro",sans-serif}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mut);white-space:normal}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.js article,.js #home,.js #du-bao,.js #tra-cuu{display:none}.js .show{display:block!important}
+</style></head><body>
+<nav aria-label="Chính"><a href="#home">Bản đồ</a><a href="#du-bao">Dự báo</a><a href="#tra-cuu">Tra cứu</a><select id="jump" aria-label="Chọn bài"></select></nav>
+<main>
+<style>
+.hero{background:var(--navy);color:#fff;padding-block:clamp(28px,4vw,52px) 36px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin:0 0 12px;line-height:1.08}
+.hero .lead{max-width:640px;margin:0 0 20px;color:#d5e0ea}
+.map{position:relative}.map svg{position:absolute;inset:0}
+.st{position:absolute;color:#fff;text-decoration:none;font-size:14.5px;line-height:1.3;font-weight:600}
+.st:hover span{text-decoration:underline}.st i{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--c);font-style:normal}
+.st.done i{background:var(--c)}.st.done i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;border:solid #0d2745;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.pn{position:absolute;font-weight:800;font-size:16px;color:var(--c)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;padding-block:44px}
+.plan h2{font-size:20px;margin:0 0 6px}.plan p{margin:0;font-size:15.5px}.plan .big{font-size:32px;font-weight:800;color:var(--teal);line-height:1.2}
+</style>
+<section id="home">
+<div class="hero"><div class="in"><h1>Tối ưu hóa chuỗi cung ứng, từng ga một</h1>
+<p class="lead">21 bài học dựa trên sách <em>Supply Chain Optimization</em> của Mohammed Islam Hadjoudj, giảng lại bằng tiếng Việt với ví dụ mới. Chọn một ga để bắt đầu. <span id="prog"></span></p>
+<div class="map" id="map"></div></div></div>
+<style>.dpb{background:var(--soft);padding-block:40px}.dpb h2{font-size:clamp(25px,3.4vw,34px);margin:0 0 8px}.dpb p{max-width:740px;margin:0 0 20px}
+.dpl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:4px 28px}.dpl a{display:flex;gap:12px;align-items:center;min-height:52px;font-weight:600;text-decoration:none;color:var(--ink)}.dpl a:hover span{text-decoration:underline}.dpl i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:5px solid var(--teal);font-style:normal;font-weight:800;font-size:14px}.dpl .done i{background:var(--teal);color:var(--bg)}</style>
+<div class="dpb"><div class="in"><h2>Chuyên đề: demand planning và forecasting</h2><p>8 bài đi sâu hơn bài 10: làm sạch dữ liệu, Holt-Winters, kiểm thử, hàng ngắt quãng, hàng mới, S&amp;OP. Có phòng thí nghiệm để bạn dán dữ liệu thật vào thử.</p><ul class="dpl"></ul></div></div>
+<div class="in plan">
+<div><p class="big">Tuần 1</p><h2>Nền tảng: bài 1–4</h2><p>Học theo đúng thứ tự. Mọi bài sau đều dựa vào đây. Dành nhiều thời gian nhất cho bài 2 và bài 3.</p></div>
+<div><p class="big">Tuần 2</p><h2>Di chuyển hàng: bài 5–9</h2><p>Từ vận tải đến kho bãi. Thử đổi số trong công cụ ở bài 5 và bài 7.</p></div>
+<div><p class="big">Tuần 3</p><h2>Tồn kho và sản xuất: bài 10–15</h2><p>Phần gần nhất với việc hằng ngày của người hoạch định và mua hàng.</p></div>
+<div><p class="big">Tuần 4</p><h2>Bất định và thực hành: bài 16–21</h2><p>Chạy code ở bài 18, rồi áp dụng vào một quyết định thật của bạn.</p></div>
+</div>
+<div class="in" style="padding-bottom:56px"><p style="max-width:740px"><b>Cách học mỗi bài (30–45 phút):</b> đọc ý chính, tự bấm lại ví dụ, thử công cụ, rồi trả lời câu hỏi <em>trước khi</em> mở đáp án. Mỗi bài ghi số trang sách để bạn đọc bản gốc. Công ty Bánh Mộc và mọi số liệu ví dụ là giả định. Trong ví dụ, “k” là nghìn đồng, “tr” là triệu đồng.</p></div>
+</section>
+<style>
+.top{max-width:none!important;margin:0 calc(-1*max(16px,4vw)) 28px!important;padding:clamp(26px,4vw,46px) max(16px,4vw);background:var(--navy);color:#fff}
+.top>*{max-width:740px;margin-inline:auto}.top p{margin-block:0 8px;color:#d5e0ea}.top h1{font-size:clamp(32px,5vw,46px);margin-block:0 10px;line-height:1.08;font-weight:800}
+.top .ln{display:flex;align-items:center;gap:12px;color:var(--c);font-weight:800}.top .ln i{flex:none;min-width:38px;height:38px;border-radius:50%;background:#fff;border:6px solid var(--c);color:#0d2745;font-style:normal;display:grid;place-items:center;font-size:15px}
+.top .q{font-size:19px;color:#fff}
+.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:center}.end a{font-weight:600;padding:10px 0}.end a:last-child{margin-left:auto}
+</style>
+<article id="bai-1"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>1</i>Nền tảng</p><h1>Vì sao cần tối ưu hóa</h1><p class="q">Khi nào kinh nghiệm không còn đủ?</p><p>Sách trang 9–14</p></header>
+<p>Mỗi quyết định trong chuỗi cung ứng đều dùng nguồn lực có hạn (tiền, giờ máy, xe, kho) để đạt một mục tiêu. Tối ưu hóa là cách viết quyết định đó ra rõ ràng, rồi để máy tìm phương án tốt nhất.</p>
+<h2>Ba thành phần của mọi bài toán</h2>
+<ul><li><b>Biến quyết định</b> (decision variables): thứ bạn được chọn. Ví dụ: làm bao nhiêu hộp bánh.</li><li><b>Hàm mục tiêu</b> (objective): một con số duy nhất muốn lớn nhất hoặc nhỏ nhất. Ví dụ: lãi góp trong ngày.</li><li><b>Ràng buộc</b> (constraints): giới hạn phải tôn trọng. Ví dụ: giờ máy, nguyên liệu, nhu cầu.</li></ul>
+<p>Việc dịch một tình huống thật thành ba phần này gọi là <b>lập mô hình</b> (formulation). “Vận hành cho tốt” không tối ưu được vì không đo được. “Giảm tổng chi phí tuần” thì được.</p>
+<div class="vd"><h3>Ví dụ: xưởng Bánh Mộc</h3>
+<p>Bánh Mộc là công ty giả định đi cùng bạn suốt khóa học. Xưởng làm hai loại bánh, mỗi ngày có 80 giờ trộn và 120 giờ nướng.</p>
+<table><thead><tr><th>Loại</th><th>Lãi góp/thùng</th><th>Giờ trộn</th><th>Giờ nướng</th></tr></thead><tbody><tr><td>Bánh quy (x)</td><td>30k</td><td>1</td><td>3</td></tr><tr><td>Bông lan (y)</td><td>50k</td><td>2</td><td>2</td></tr></tbody></table>
+<p class="ct">Tối đa Z = 30x + 50y<br>x + 2y ≤ 80 &nbsp;(trộn)<br>3x + 2y ≤ 120 &nbsp;(nướng)<br>x, y ≥ 0</p>
+<p><b>Trực giác nói:</b> bông lan lãi cao hơn, làm hết bông lan. Được 40 thùng, lãi 2.000k. <b>Mô hình nói:</b> 20 thùng bánh quy và 30 thùng bông lan, lãi 600 + 1.500 = <b>2.100k</b>, dùng hết cả hai loại giờ.</p></div>
+<h2>Vì sao trực giác hụt hơi</h2>
+<ul><li><b>Bùng nổ tổ hợp.</b> Giao 10 đơn cho 10 xe có 10! = 3.628.800 cách. Với 15 đơn và 15 xe, con số vượt 1.300 tỷ.</li><li><b>Ràng buộc kéo nhau.</b> Gỡ nút thắt này, áp lực dồn sang nút khác. Con người xử lý tốt một giới hạn mỗi lần, không phải mười hai giới hạn cùng lúc.</li><li><b>Khoản lỗ vô hình.</b> Kế hoạch “tạm ổn” không kêu ca gì. Nếu ngân sách logistics là 100 tỷ, mỗi 1% chưa tối ưu là 1 tỷ mỗi năm.</li></ul>
+<div class="bay"><h3>Bẫy thường gặp</h3><p>Sửa lần lượt từng vấn đề dễ thấy: hôm nay xử lý kệ trống, mai xử lý tăng ca. Mỗi bước đều hợp lý, nhưng cả chuỗi bước hiếm khi dẫn tới kế hoạch tổng thể tốt nhất.</p></div>
+<h2>Dự báo, mô phỏng, tối ưu khác nhau thế nào</h2>
+<table class="stack"><thead><tr><th>Công cụ</th><th>Câu hỏi</th><th>Ở Bánh Mộc</th></tr></thead><tbody><tr><td>Dự báo</td><td>Nhu cầu sẽ là bao nhiêu?</td><td>Tháng 9 bán khoảng 250 thùng</td></tr><tr><td>Mô phỏng</td><td>Nếu làm theo kế hoạch này thì sao?</td><td>Trữ 300 thùng thì 8% khả năng hết hàng</td></tr><tr><td>Tối ưu</td><td>Kế hoạch nào tốt nhất?</td><td>Nên sản xuất và trữ bao nhiêu</td></tr></tbody></table>
+<p>Ba công cụ nối tiếp nhau: dự báo cấp đầu vào, tối ưu chọn phương án, mô phỏng thử độ bền của phương án.</p>
+<h2>Ba tầng quyết định</h2>
+<ul><li><b>Chiến lược</b> (nhiều năm): đặt nhà máy, kho ở đâu. Ít khi làm, rất khó đảo ngược. Xem bài 8, 13, 20.</li><li><b>Chiến thuật</b> (tháng, quý): kế hoạch sản xuất, chính sách tồn kho. Xem bài 5, 12, 14.</li><li><b>Tác nghiệp</b> (ngày): tuyến xe, thứ tự chạy máy, đơn bổ sung hàng. Xem bài 7, 11, 15.</li></ul>
+<div class="nho"><h3>Điều cần nhớ</h3><p>Bắt đầu bằng mô hình nhỏ nhất mà bạn hiểu. Coi kết quả là một lời khuyên có lập luận, không phải phán quyết: mô hình không chọn mục tiêu thay bạn và không sửa được dữ liệu sai.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Một kho phân 6 tài xế cho 6 tuyến, mỗi người một tuyến. Có bao nhiêu cách?</summary><p>6! = 720 cách. Thêm 4 người và 4 tuyến là hơn 3,6 triệu cách.</p></details>
+<details><summary>Xếp loại: (a) tối nay chạy màu sơn nào trước, (b) có mở kho Đà Nẵng không, (c) ngân sách tăng ca quý sau.</summary><p>(a) Tác nghiệp. (b) Chiến lược. (c) Chiến thuật.</p></details>
+<details><summary>Một quán cà phê rang hai loại hạt. Hãy nêu biến, mục tiêu và ba ràng buộc.</summary><p>Biến: số kg rang mỗi loại trong tuần. Mục tiêu: tổng lãi góp tuần. Ràng buộc: giờ máy rang, lượng hạt xanh, giờ công (có thể thêm lượng đã hứa với khách sỉ).</p></details>
+
+<div class="end"><button class="mk" data-n="1">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#home">Về bản đồ</a><a href="#bai-2">Bài tiếp: Ngôn ngữ của tối ưu hóa</a></div></article>
+<article id="bai-2"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>2</i>Nền tảng</p><h1>Ngôn ngữ của tối ưu hóa</h1><p class="q">Làm sao dịch lời nói thành mô hình?</p><p>Sách trang 15–21</p></header>
+<p>Bài này luyện kỹ năng đáng giá nhất của cả cuốn sách: đọc một tình huống và viết thành <b>quy hoạch tuyến tính</b> (linear program, LP). “Tuyến tính” nghĩa là mỗi biến chỉ nhân với một hằng số rồi cộng lại. Không bình phương, không nhân hai biến với nhau.</p>
+<h2>Bốn bước lập mô hình</h2>
+<ol><li><b>Đặt biến, kèm đơn vị.</b> “x<sub>ij</sub> = số thùng đi từ kho i đến vùng j mỗi tuần” là tốt. “x = vận chuyển” là không dùng được. Nhu cầu khách hàng không phải biến, vì bạn không chọn được nó.</li><li><b>Viết một mục tiêu đo được.</b> “Dịch vụ cao nhất và chi phí thấp nhất” là hai mục tiêu. Hãy chọn một, biến cái còn lại thành ràng buộc: giảm chi phí, với tỷ lệ đáp ứng ít nhất 98%.</li><li><b>Viết các ràng buộc.</b></li><li><b>Thêm điều kiện không âm.</b> Thiếu nó, máy sẽ vui vẻ “vận chuyển −200 thùng” để tự tạo ra hàng.</li></ol>
+<h2>Bốn họ ràng buộc</h2>
+<table><thead><tr><th>Họ</th><th>Dấu</th><th>Đọc thành câu</th></tr></thead><tbody><tr><td>Năng lực</td><td>≤</td><td>Giờ dùng không quá giờ có</td></tr><tr><td>Nhu cầu</td><td>≥</td><td>Hàng đến vùng ít nhất bằng nhu cầu</td></tr><tr><td>Cân bằng</td><td>=</td><td>Vào kho bằng ra kho</td></tr><tr><td>Không âm</td><td>≥ 0</td><td>Không sản xuất số âm</td></tr></tbody></table>
+<div class="nho"><h3>Mẹo kiểm tra nhanh</h3><p>Đọc to từng ràng buộc thành câu có đơn vị ở cả hai vế. Vế trái là “giờ máy” thì vế phải cũng phải là “giờ máy”. Thói quen này bắt được phần lớn lỗi.</p></div>
+<div class="vd"><h3>Ví dụ: hai kho, ba vùng</h3><p>Kho K1 có 300 thùng, K2 có 250. Ba vùng cần 200, 200, 150. Cước mỗi thùng là c<sub>ij</sub>.</p>
+<p class="ct">Tối thiểu Σ<sub>i</sub> Σ<sub>j</sub> c<sub>ij</sub> x<sub>ij</sub><br>Σ<sub>j</sub> x<sub>1j</sub> ≤ 300, &nbsp; Σ<sub>j</sub> x<sub>2j</sub> ≤ 250<br>Σ<sub>i</sub> x<sub>i1</sub> ≥ 200, &nbsp; Σ<sub>i</sub> x<sub>i2</sub> ≥ 200, &nbsp; Σ<sub>i</sub> x<sub>i3</sub> ≥ 150<br>x<sub>ij</sub> ≥ 0</p><p>Nhờ chỉ số i, j, cùng vài dòng này dùng được cho 2 kho hay 200 kho. Ta sẽ giải nó ở bài 5.</p></div>
+<div class="vd"><h3>Ví dụ: xếp ca cho cửa hàng</h3><p>Mỗi nhân viên làm 5 ngày liền rồi nghỉ 2 ngày. Số người cần mỗi ngày:</p>
+<div class="scroll"><table><thead><tr><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>CN</th></tr></thead><tbody><tr><td>8</td><td>11</td><td>10</td><td>10</td><td>10</td><td>11</td><td>6</td></tr></tbody></table></div>
+<p><b>Chọn biến là mấu chốt.</b> Nếu đặt biến “số người làm thứ Hai”, một người sẽ bị đếm năm lần. Hãy đặt x<sub>d</sub> = số người <em>bắt đầu</em> chuỗi 5 ngày vào ngày d. Ai cũng được đếm đúng một lần.</p>
+<p class="ct">Thứ Năm: x<sub>CN</sub> + x<sub>T2</sub> + x<sub>T3</sub> + x<sub>T4</sub> + x<sub>T5</sub> ≥ 10</p>
+<p>Giải LP thường được 13,33 người. Làm tròn lên từng ngày thành 16 người. Bắt buộc biến nguyên ngay từ đầu chỉ cần <b>14 người</b>: 2 bắt đầu thứ Hai, 6 thứ Ba, 2 thứ Năm, 4 thứ Bảy. Không thể ít hơn, vì cả tuần cần 66 lượt công, 66 ÷ 5 = 13,2.</p></div>
+<h2>Ba giả định ẩn trong chữ “tuyến tính”</h2>
+<ul><li><b>Tỷ lệ</b> (proportionality): gấp đôi lượng thì gấp đôi chi phí. Chiết khấu số lượng và phí cố định phá vỡ điều này.</li><li><b>Cộng tính</b> (additivity): các sản phẩm không ảnh hưởng lẫn nhau.</li><li><b>Chia được</b> (divisibility): chấp nhận số lẻ. 20,5 lít sơn thì ổn, 20,5 máy bay thì không. Khi đó cần biến nguyên.</li></ul>
+<div class="bay"><h3>Năm lỗi hay gặp</h3><ul><li>Biến đếm trùng người, pallet hoặc xe.</li><li>Quên điều kiện không âm.</li><li>Trộn đơn vị: giờ với phút, thùng với cái.</li><li>Dùng dấu “=” khi chỉ cần “≥”, khiến mô hình không được phép làm trước để trữ.</li><li>Biến một mong muốn thành ràng buộc cứng. Nếu chỉ là mong muốn, hãy đặt chi phí phạt trong mục tiêu.</li></ul></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Trong ví dụ xếp ca, những ngày bắt đầu nào phủ được thứ Bảy?</summary><p>Thứ Ba, Tư, Năm, Sáu, Bảy: x<sub>T3</sub> + x<sub>T4</sub> + x<sub>T5</sub> + x<sub>T6</sub> + x<sub>T7</sub> ≥ 11.</p></details>
+<details><summary>Giả định nào bị phá: (a) mua trên 500 giảm 10%, (b) chỉ mua nguyên container, (c) mỗi lần chạy máy tốn 5 triệu cố định?</summary><p>(a) Tỷ lệ. (b) Chia được. (c) Tỷ lệ, vì chi phí không tăng theo lượng.</p></details>
+<details><summary>Vì sao tối ưu sai mục tiêu còn tệ hơn không tối ưu?</summary><p>Vì kết quả trông rất có thẩm quyền. Mô hình chỉ giảm cước vận chuyển sẽ sẵn sàng bỏ đói khách hàng, nếu hết hàng không bị tính chi phí.</p></details>
+
+<div class="end"><button class="mk" data-n="2">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-1">Bài trước: Vì sao cần tối ưu hóa</a><a href="#bai-3">Bài tiếp: Giải và đọc kết quả</a></div></article>
+<article id="bai-3"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>3</i>Nền tảng</p><h1>Giải và đọc kết quả</h1><p class="q">Ngoài kế hoạch, solver còn nói gì?</p><p>Sách trang 22–28</p></header>
+<p>Phần lớn người dùng solver chỉ đọc kế hoạch rồi đóng lại. Phần giá trị hơn nằm ở <b>phân tích độ nhạy</b>: đâu là nút thắt thật, thêm một giờ máy đáng bao nhiêu, và số liệu sai tới đâu thì kế hoạch mới phải đổi.</p>
+<h2>Nhìn lời giải bằng hình</h2>
+<p>Mỗi ràng buộc là một đường thẳng cắt bỏ một phía. Phần còn lại là <b>miền khả thi</b> (feasible region), gồm mọi kế hoạch làm được. Trượt đường lãi về phía tốt hơn đến khi sắp rời miền, điểm chạm cuối cùng là lời giải.</p>
+<div class="w" id="w-lp"></div>
+<div class="nho"><h3>Ý chính</h3><p>Nếu LP có lời giải tối ưu thì luôn có ít nhất một lời giải nằm ở <b>góc</b> của miền. Vì vậy máy chỉ cần xét các góc, và giải được cả mô hình hàng triệu biến.</p></div>
+<h2>Thuật toán đơn hình đi qua các góc</h2>
+<ol><li>Xuất phát ở (0, 0), lãi 0.</li><li>Bông lan lãi cao hơn mỗi thùng, nên tăng y đến khi hết giờ trộn: góc (0, 40), lãi 2.000k.</li><li>Thử đổi: thêm 1 thùng bánh quy lãi 30k, nhưng lấy 1 giờ trộn, tức bỏ nửa thùng bông lan, mất 25k. Lời ròng 5k, vậy nên đổi.</li><li>Đi tiếp đến khi hết giờ nướng: góc (20, 30), lãi 2.100k. Mọi hướng đều kém hơn, dừng.</li></ol>
+<p>Đó chính là cách một quản lý giỏi suy nghĩ: “được gì, trừ đi phải bỏ gì”, lặp lại đến khi không còn trao đổi nào có lời.</p>
+<h2>Ba lớp của bản báo cáo</h2>
+<h3>Lớp 1: kế hoạch</h3><p>20 bánh quy, 30 bông lan, lãi 2.100k.</p>
+<h3>Lớp 2: ràng buộc chặt và phần dư</h3><p>Ràng buộc dùng hết là <b>chặt</b> (binding). Phần chưa dùng là <b>phần dư</b> (slack). Nới một ràng buộc còn dư thì không được gì. Câu này cứu nhiều khoản đầu tư nhầm chỗ.</p>
+<h3>Lớp 3: giá bóng và chi phí giảm</h3><p><b>Giá bóng</b> (shadow price) là mức mục tiêu tốt lên khi có thêm một đơn vị nguồn lực. Ở Bánh Mộc, giờ trộn đáng <b>22,5k</b>, giờ nướng chỉ đáng <b>2,5k</b>.</p>
+<div class="vd"><h3>Ví dụ: có nên trả tăng ca?</h3><p>Tăng ca giá 15k mỗi giờ cho cả hai khâu. Với trộn: được 22,5k, tốn 15k, lời 7,5k mỗi giờ. Với nướng: được 2,5k, tốn 15k, lỗ 12,5k. Cùng một mức giá, một bên là món hời, một bên là cái bẫy.</p></div>
+<p><b>Chi phí giảm</b> (reduced cost) dành cho món chưa được chọn. Giả sử có bánh mới cần 1 giờ trộn, 4 giờ nướng, lãi 30k. Nguồn lực nó dùng đáng 22,5 + 4 × 2,5 = 32,5k. Chưa nên làm, và lãi phải tăng ít nhất 2,5k mới đáng xem lại.</p>
+<h2>Khoảng hiệu lực</h2>
+<table class="stack"><thead><tr><th>Số liệu</th><th>Đang là</th><th>Khoảng giữ nguyên</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Giờ trộn</td><td>80</td><td>40 đến 120</td><td>Giá bóng 22,5k còn đúng</td></tr><tr><td>Giờ nướng</td><td>120</td><td>80 đến 240</td><td>Giá bóng 2,5k còn đúng</td></tr><tr><td>Lãi bánh quy</td><td>30k</td><td>25k đến 75k</td><td>Kế hoạch (20, 30) không đổi</td></tr><tr><td>Lãi bông lan</td><td>50k</td><td>20k đến 60k</td><td>Kế hoạch (20, 30) không đổi</td></tr></tbody></table>
+<div class="bay"><h3>Bẫy thường gặp</h3><p>Nhân giá bóng ra ngoài khoảng. Thêm 100 giờ trộn không đáng 2.250k. Chỉ 40 giờ đầu có giá 22,5k, sau đó khâu nướng thành nút thắt duy nhất và giờ trộn thêm đáng 0. Muốn biết chắc, hãy giải lại.</p></div>
+<h2>Đối ngẫu: cách nhìn của nhà kinh tế</h2>
+<p>Tưởng tượng có người muốn thuê toàn bộ giờ trộn với giá u và giờ nướng với giá v. Bạn chỉ đồng ý nếu tiền thuê không kém tiền tự làm:</p>
+<p class="ct">Tối thiểu 80u + 120v<br>u + 3v ≥ 30, &nbsp; 2u + 2v ≥ 50, &nbsp; u, v ≥ 0</p>
+<p>Lời giải là u = 22,5 và v = 2,5, tổng 2.100k, đúng bằng lãi tối đa. Đây là <b>đối ngẫu mạnh</b>: lợi nhuận tốt nhất bằng giá trị hợp lý của nguồn lực bạn có.</p>
+<h2>Khi máy báo không có lời giải</h2>
+<ul><li><b>Vô nghiệm</b> (infeasible): bạn hứa nhiều hơn khả năng. Phải nới một cam kết nào đó.</li><li><b>Không bị chặn</b> (unbounded): mục tiêu tốt lên mãi. Thường là quên một ràng buộc năng lực.</li></ul>
+<h2>Tự kiểm tra</h2>
+<details><summary>Tối đa 20x + 30y với x + 2y ≤ 40 và 3x + 2y ≤ 60. Lời giải?</summary><p>Giao hai đường: 2x = 20, nên x = 10, y = 15. Giá trị 200 + 450 = 650. Cả hai ràng buộc đều chặt.</p></details>
+<details><summary>Giờ đóng gói có giá bóng 0 và đang dùng 200 trên 260 giờ. Có nên mua tăng ca đóng gói?</summary><p>Không. Còn dư 60 giờ nên thêm giờ không làm lãi tăng.</p></details>
+<details><summary>Ràng buộc chặt có thể có giá bóng bằng 0 không?</summary><p>Có, khi nới riêng nó vẫn chưa giúp kế hoạch tốt hơn. Chiều ngược lại thì luôn đúng: còn phần dư thì giá bóng bằng 0.</p></details>
+
+<div class="end"><button class="mk" data-n="3">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-2">Bài trước: Ngôn ngữ của tối ưu hóa</a><a href="#bai-4">Bài tiếp: Khuôn mẫu mô hình hóa</a></div></article>
+<article id="bai-4"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>4</i>Nền tảng</p><h1>Khuôn mẫu mô hình hóa</h1><p class="q">Làm sao viết quy tắc “nếu… thì…” thành toán?</p><p>Sách trang 29–36</p></header>
+<p>Đời thật đầy quy tắc: nhà cung cấp có đơn tối thiểu, chạy máy tốn phí khởi động, mở kho này phải thuê bãi kia. Người có kinh nghiệm không phát minh lại mỗi lần. Họ ghép từ một bộ khuôn mẫu.</p>
+<h2>Công tắc bật tắt: biến nhị phân</h2>
+<p>Biến <b>nhị phân</b> chỉ nhận 0 hoặc 1. Biến liên tục trả lời “bao nhiêu”, biến nhị phân trả lời “có hay không”. Mô hình trộn cả hai gọi là <b>MILP</b> (mixed-integer linear program).</p>
+<h2>Phí cố định và đơn tối thiểu</h2>
+<p class="ct">Chi phí = f·y + c·x, &nbsp; với x ≤ U·y<br>Có mức tối thiểu: L·y ≤ x ≤ U·y</p>
+<p>Hãy xem đây là cánh cổng. Khi y = 0, x buộc bằng 0. Khi y = 1, x được phép từ L đến U và bạn trả phí f. Thiếu ràng buộc này, máy sẽ sản xuất mà vẫn khai y = 0 để né phí.</p>
+<div class="bay"><h3>Bẫy “big-M”</h3><p>Đừng đặt U thật lớn cho chắc. Hãy dùng số nhỏ nhất còn đúng, như công suất dây chuyền hoặc tổng nhu cầu. U quá lớn làm máy giải chậm hẳn và dễ sai số.</p></div>
+<h2>Bảng dịch quy tắc kinh doanh</h2>
+<table><thead><tr><th>Quy tắc</th><th>Ràng buộc</th></tr></thead><tbody><tr><td>Chọn nhiều nhất k phương án</td><td>y₁ + … + yₙ ≤ k</td></tr><tr><td>Chọn ít nhất k phương án</td><td>y₁ + … + yₙ ≥ k</td></tr><tr><td>Chọn đúng một</td><td>y₁ + … + yₙ = 1</td></tr><tr><td>Có A thì phải có B</td><td>y<sub>A</sub> ≤ y<sub>B</sub></td></tr><tr><td>A và B không đi cùng nhau</td><td>y<sub>A</sub> + y<sub>B</sub> ≤ 1</td></tr><tr><td>Có A hoặc B, hoặc cả hai</td><td>y<sub>A</sub> + y<sub>B</sub> ≥ 1</td></tr><tr><td>A khi và chỉ khi B</td><td>y<sub>A</sub> = y<sub>B</sub></td></tr></tbody></table>
+<p>“Có A thì phải có B” hay bị viết ngược. Thử thay số: y<sub>A</sub> = 1 và y<sub>B</sub> = 0 cho 1 ≤ 0, sai, nên bị cấm. Đúng ý.</p>
+<div class="vd"><h3>Ví dụ: một quy tắc nhỏ đổi cả người thắng</h3><p>Bánh Mộc có 500 giờ máy để ra mắt sản phẩm mới. Món nào chạy thì làm ít nhất 40 thùng.</p>
+<table class="stack"><thead><tr><th>Món</th><th>Lãi/thùng</th><th>Giờ/thùng</th><th>Phí khởi động</th><th>Nhu cầu</th></tr></thead><tbody><tr><td>A</td><td>20k</td><td>2</td><td>1.200k</td><td>120</td></tr><tr><td>B</td><td>50k</td><td>3</td><td>1.200k</td><td>100</td></tr><tr><td>C</td><td>80k</td><td>4</td><td>2.600k</td><td>70</td></tr></tbody></table>
+<p>Tự do chọn: làm B (73 thùng) và C (70 thùng), lãi <b>5.450k</b>. Sau đó kỹ thuật báo C cần nhân bánh chỉ làm được trên dây chuyền A, tức y<sub>C</sub> ≤ y<sub>A</sub>.</p>
+<p>Phản xạ thông thường là giữ C, chạy thêm A: lãi còn 4.000k. Mô hình lại bỏ hẳn C, làm A và B mỗi loại 100 thùng: <b>4.600k</b>. Quy tắc phải nằm <em>trong</em> mô hình, không vá bằng tay sau đó.</p></div>
+<h2>Hoặc điều này, hoặc điều kia</h2>
+<p>Siêu thị nhận hàng trước 10 giờ hoặc sau 14 giờ. Dùng biến nhị phân δ để tắt một trong hai điều kiện:</p>
+<p class="ct">t ≤ 10 + 24(1 − δ)<br>t ≥ 14 − 24δ</p><p>δ = 1 thì điều kiện trên có hiệu lực, δ = 0 thì điều kiện dưới. Ở đây M = 24 là đủ vì một ngày chỉ có 24 giờ.</p>
+<h2>Chi phí gãy khúc</h2>
+<p><b>Đơn giá tăng dần thì dễ.</b> 300 thùng đầu giá 50k, 100 thùng tăng ca 65k, còn lại thuê ngoài 80k. Máy tự dùng đoạn rẻ trước. Làm 450 thùng tốn 15.000 + 6.500 + 4.000 = 25.500k. Dạng này gọi là <b>lồi</b> (convex).</p>
+<p><b>Đơn giá giảm dần thì cần biến nhị phân.</b> Cước 30k cho 100 thùng đầu, 25k cho 200 thùng kế, 20k từ thùng 301. Gửi 250 thùng phải trả 3.000 + 3.750 = 6.750k. Mô hình ngây thơ sẽ tính cả 250 thùng theo giá 20k, ra 5.000k. Nó tự cấp cho mình chiết khấu chưa đạt. Dạng này gọi là <b>lõm</b> (concave).</p>
+<div class="bay"><h3>Dấu hiệu cảnh báo</h3><p>Mô hình có chiết khấu mà ra kế hoạch rẻ bất ngờ? Kiểm tra xem nó có hưởng giá sỉ khi chưa đủ lượng không.</p></div>
+<h2>Giảm trường hợp xấu nhất</h2>
+<p>Muốn ca dài nhất càng ngắn càng tốt, thêm biến t, buộc t ≥ thời gian của từng người, rồi tối thiểu t. Sáu việc 5, 4, 4, 3, 2, 2 giờ chia cho ba người: tổng 20 giờ, nên có người phải làm ít nhất 6,67 giờ, tức 7. Chia {5, 2}, {4, 3}, {4, 2} đạt đúng 7.</p>
+<h2>Bám mục tiêu và cân nhiều mục tiêu</h2>
+<ul><li><b>Goal programming:</b> biểu thức + phần thiếu − phần thừa = đích. Sau đó phạt phần thiếu và phần thừa với trọng số khác nhau.</li><li><b>Tổng có trọng số:</b> cộng các mục tiêu, ví dụ chi phí + giá carbon × CO₂. Phải thống nhất trọng số trước.</li><li><b>Theo thứ tự ưu tiên:</b> tối ưu mục tiêu một, khóa lại, rồi tối ưu mục tiêu hai.</li><li><b>Epsilon-constraint:</b> tối ưu một mục tiêu, đặt trần cho mục tiêu kia, rồi dời trần để vẽ đường đánh đổi. Cách này hữu ích nhất khi họp.</li></ul>
+<div class="vd"><h3>Ví dụ: bảng đánh đổi chi phí và CO₂</h3><p>Chuyển 600 tấn. Đường bộ 1.000k và 0,10 tấn CO₂ mỗi tấn hàng; đường sắt 1.150k và 0,04 tấn (số minh họa).</p>
+<table><thead><tr><th>Trần CO₂</th><th>Đi đường sắt</th><th>Chi phí</th></tr></thead><tbody><tr><td>Không (60 tấn)</td><td>0</td><td>600 triệu</td></tr><tr><td>48 tấn</td><td>200</td><td>630 triệu</td></tr><tr><td>36 tấn</td><td>400</td><td>660 triệu</td></tr><tr><td>24 tấn</td><td>600</td><td>690 triệu</td></tr></tbody></table><p>Mỗi tấn CO₂ giảm được tốn 2,5 triệu. Đưa bảng này cho lãnh đạo, họ sẽ bàn về lựa chọn. Chỉ đưa một đáp án “tối ưu”, họ sẽ bàn về mô hình.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Nhà cung cấp thu 300k mỗi đơn, 4k mỗi cái, nhận từ 500 đến 2.000 cái. Bạn cần 350 cái. Chi phí?</summary><p>Phải đặt 500: 300 + 4 × 500 = 2.300k, dư 150 cái để dùng sau.</p></details>
+<details><summary>Viết: “nếu mở kho 3 thì phải mở kho 4” và “kho 1, kho 2 không cùng mở”.</summary><p>y₃ ≤ y₄ và y₁ + y₂ ≤ 1.</p></details>
+<details><summary>Vì sao chi phí lồi không cần biến nhị phân?</summary><p>Vì đoạn rẻ luôn hấp dẫn hơn nên máy tự lấp đoạn rẻ trước, đúng như thực tế.</p></details>
+<div class="end"><button class="mk" data-n="4">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-3">Bài trước: Giải và đọc kết quả</a><a href="#bai-5">Bài tiếp: Bài toán vận tải</a></div></article>
+<article id="bai-5"><header class="top" style="--c:#f0b93a"><p class="ln"><i>5</i>Di chuyển hàng</p><h1>Bài toán vận tải</h1><p class="q">Kho nào giao cho khách nào?</p><p>Sách trang 38–44</p></header>
+<p>Đưa hàng từ nơi có đến nơi cần với chi phí thấp nhất là bài toán phổ biến nhất của chuỗi cung ứng. Nó cũng là khuôn cho mọi mô hình mạng lưới phía sau.</p>
+<div class="vd"><h3>Ví dụ: tham rẻ trước mắt</h3><p>Cước mỗi thùng (nghìn đồng), tồn kho và nhu cầu:</p>
+<table><thead><tr><th></th><th>V1</th><th>V2</th><th>V3</th><th>Có</th></tr></thead><tbody><tr><td>K1</td><td>10</td><td>6</td><td>9</td><td>300</td></tr><tr><td>K2</td><td>7</td><td>4</td><td>8</td><td>250</td></tr><tr><td>Cần</td><td>200</td><td>200</td><td>150</td><td>550</td></tr></tbody></table>
+<p><b>Cách tham lam:</b> tuyến rẻ nhất là K2→V2 (4k), dồn hết 200 thùng. K2 chỉ còn 50 thùng cho V1, nên K1 phải gánh 150 thùng đến V1 với giá 10k. Tổng <b>4.000k</b>.</p>
+<p><b>Tối ưu:</b> K2 chở 200 đến V1 và 50 đến V2; K1 chở 150 đến V2 và 150 đến V3. Tổng 1.400 + 200 + 900 + 1.350 = <b>3.850k</b>. K2 nhường bớt tuyến rẻ nhất để tránh cho K1 tuyến đắt nhất.</p></div>
+<div class="w" id="w-tp"></div>
+<h2>Khi cung và cầu lệch nhau</h2>
+<ul><li><b>Thừa hàng:</b> thêm một điểm đến giả, cước 0, để hút phần dư.</li><li><b>Thiếu hàng:</b> thêm một nguồn giả. Hàng “giao” từ nguồn này là nhu cầu không được đáp ứng, với đơn giá bằng thiệt hại thật khi thiếu: mất lãi, giao gấp, mất khách.</li></ul>
+<p>Cách thứ hai rất đáng dùng. Đặt giá thiếu hàng cao hơn cho khách quan trọng, mô hình sẽ tự bảo vệ họ thay vì ưu tiên ai gọi trước.</p>
+<h2>Giá bóng nói gì trong vận tải</h2>
+<ul><li>Ở điểm đến: chi phí thật để phục vụ thêm một đơn vị. Dùng để báo giá và quyết định có nhận khách mới.</li><li>Ở nguồn: thêm một đơn vị hàng tại kho đó đáng bao nhiêu.</li></ul>
+<p>Khi tổng cung đúng bằng tổng cầu, tăng cầu thêm một thùng sẽ làm mô hình vô nghiệm. Muốn biết giá, hãy thêm nguồn bổ sung (tăng ca, mua ngoài) rồi giải lại.</p>
+<h2>Đi qua trung tâm trung chuyển</h2>
+<p>Ở mỗi điểm trung gian, hàng vào bằng hàng ra. Đó là <b>cân bằng dòng chảy</b> (flow balance). Ví dụ đi thẳng tốn 14k mỗi thùng, qua hub tốn 6k + 5k = 11k. Mô hình chọn qua hub, tiết kiệm 21%. Nếu hub chỉ xử lý 300 trên 500 thùng, chi phí là 300 × 11 + 200 × 14 = 6.100k.</p>
+<h2>Giới hạn một tuyến kéo theo cả chuỗi</h2>
+<p>Nhà xe chỉ nhận 150 thùng trên K2→V1, tức 50 thùng phải đổi đường. Ước lượng vội: K1 chở thay, đắt hơn 3k mỗi thùng, tổng 150k. Thực tế chỉ tăng <b>50k</b>:</p>
+<p class="ct">−7 (bớt K2→V1) + 10 (thêm K1→V1) − 6 (bớt K1→V2) + 4 (thêm K2→V2) = +1k mỗi thùng</p>
+<div class="nho"><h3>Ý chính</h3><p>Trong mạng lưới không có thay đổi cục bộ. Bóp một tuyến, hàng dồn sang các tuyến khác thành chuỗi. Con số thật có thể cao hơn hoặc thấp hơn ước lượng từng tuyến.</p></div>
+<div class="bay"><h3>Bẫy thường gặp</h3><p>Thêm quy tắc tùy tiện như “mỗi chuyến ít nhất 200 thùng” hay “mỗi khách một kho”. Chúng có thể khiến mô hình vô nghiệm hoặc rất đắt. Thêm từng cái một và ghi lại giá của từng cái.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Cung 100, cầu 120. Xử lý thế nào?</summary><p>Thêm nguồn giả 20 đơn vị, cước bằng thiệt hại thiếu hàng của từng khách. Mô hình sẽ để thiếu ở nơi ít thiệt hại nhất.</p></details>
+<details><summary>Đi thẳng 14k. Qua hub 6k + 7k, hub chứa tối đa 300. Cần chở 500. Chi phí thấp nhất?</summary><p>300 × 13 + 200 × 14 = 3.900 + 2.800 = 6.700k.</p></details>
+<details><summary>Cách “tuyến rẻ nhất trước” có bao giờ đúng không?</summary><p>Có lúc đúng, nhưng không có gì bảo đảm. Dùng để kiểm tra nhanh, không dùng để thay solver.</p></details>
+
+<div class="end"><button class="mk" data-n="5">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-4">Bài trước: Khuôn mẫu mô hình hóa</a><a href="#bai-6">Bài tiếp: Tối ưu mạng lưới</a></div></article>
+<article id="bai-6"><header class="top" style="--c:#f0b93a"><p class="ln"><i>6</i>Di chuyển hàng</p><h1>Tối ưu mạng lưới</h1><p class="q">Đường rẻ nhất, dòng lớn nhất, ghép cặp tốt nhất?</p><p>Sách trang 45–49</p></header>
+<p>Hễ vẽ được bài toán thành các <b>nút</b> nối với nhau bằng <b>cung</b>, bạn đang có một bài toán mạng lưới. Nhóm này giải gần như tức thì, kể cả khi rất lớn.</p>
+<h2>Đường đi ngắn nhất</h2>
+<p>“Độ dài” có thể là km, giờ, tiền hoặc rủi ro.</p>
+<div class="vd"><h3>Ví dụ: từ Kho đến Đích</h3><p>Chi phí: Kho→A 4, Kho→B 2, B→A 1, A→C 3, A→Đích 5, B→C 6, C→Đích 1.</p>
+<div class="bars"><p style="--v:78%"><span>Kho → A → Đích</span><b>9</b></p><p style="--v:69%"><span>Kho → B → A → Đích</span><b>8</b></p><p style="--v:69%"><span>Kho → A → C → Đích</span><b>8</b></p><p class="best" style="--v:61%"><span>Kho → B → A → C → Đích</span><b>7</b></p></div>
+<p>Đường nhiều chặng nhất lại rẻ nhất. Chỉ tổng cả đường mới quan trọng, không phải từng chặng.</p></div>
+<p>Thuật toán nổi tiếng là Dijkstra, động cơ bên trong mọi ứng dụng bản đồ.</p>
+<h2>Luồng cực đại</h2>
+<p>Câu hỏi: đẩy được nhiều nhất bao nhiêu qua mạng? Đáp án nằm ở <b>lát cắt hẹp nhất</b> (bottleneck cut), nhóm cung nhỏ nhất mà nếu cắt đi thì nguồn rời khỏi đích.</p>
+<div class="vd"><h3>Ví dụ: hai đường ra kho</h3><p>Đường 1: nhà máy→hub 60 tấn, hub→kho 45 tấn. Đường 2: nhà máy→cảng 30 tấn, cảng→kho 50 tấn. Tối đa: 45 + 30 = <b>75 tấn</b> mỗi ngày. Nút thắt là hub→kho và nhà máy→cảng. Mở rộng cảng→kho từ 50 lên 80 không tăng được tấn nào.</p></div>
+<h2>Bài toán phân công</h2>
+<p>Ghép mỗi người với đúng một việc sao cho tổng thấp nhất.</p>
+<div class="vd"><h3>Ví dụ: ba xe, ba tuyến (giờ)</h3><table><thead><tr><th></th><th>Tuyến 1</th><th>Tuyến 2</th><th>Tuyến 3</th></tr></thead><tbody><tr><td>Xe A</td><td class="hi">4</td><td>3</td><td>8</td></tr><tr><td>Xe B</td><td>5</td><td class="hi">3</td><td>7</td></tr><tr><td>Xe C</td><td>9</td><td>6</td><td class="hi">7</td></tr></tbody></table>
+<p>Cả ba xe đều thích tuyến 2. Ai đến trước được trước: A lấy tuyến 2, B lấy tuyến 1, C lấy tuyến 3, tổng 15 giờ. Tối ưu: A đi tuyến 1, B tuyến 2, C tuyến 3, tổng <b>14 giờ</b>. Xe A chịu thiệt 1 giờ để cả đội lợi.</p></div>
+<p>Bài này giải bằng thuật toán Hungary hoặc LP. Nhờ cấu trúc mạng, các góc của LP đều là 0 hoặc 1, nên solver kiểu đơn hình trả về phân công hợp lệ. Khai biến nhị phân để chắc chắn khi có nhiều lời giải hòa nhau.</p>
+<h2>Một mô hình chứa tất cả</h2>
+<p><b>Luồng chi phí tối thiểu</b> (minimum-cost flow): mỗi nút có cung ròng b (dương ở nguồn, âm ở đích, 0 ở hub), mỗi cung có chi phí c và sức chứa u.</p>
+<p class="ct">Tối thiểu Σ c<sub>ij</sub> f<sub>ij</sub><br>Ở mỗi nút n: dòng ra − dòng vào = b<sub>n</sub><br>0 ≤ f<sub>ij</sub> ≤ u<sub>ij</sub></p>
+<table class="stack"><thead><tr><th>Bài toán</th><th>Là trường hợp riêng khi</th><th>Dùng để</th></tr></thead><tbody><tr><td>Đường ngắn nhất</td><td>1 đơn vị từ đầu đến cuối</td><td>Chọn tuyến, tính lead time</td></tr><tr><td>Luồng cực đại</td><td>Thêm cung quay về có thưởng</td><td>Tìm nút thắt</td></tr><tr><td>Vận tải</td><td>Chỉ có nguồn và đích</td><td>Kho giao khách</td></tr><tr><td>Trung chuyển</td><td>Có nút b = 0</td><td>Mạng nhiều tầng</td></tr><tr><td>Phân công</td><td>Mỗi người, mỗi việc 1 đơn vị</td><td>Xe với tuyến, người với ca</td></tr></tbody></table>
+<div class="nho"><h3>Điều cần nhớ</h3><p>Gặp vấn đề mới, hãy hỏi: đây là chuyện tìm đường, thông lượng hay ghép cặp? Gọi đúng tên là đã đi được nửa đường.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Hai tuyến độc lập: tuyến 1 có sức chứa 8 rồi 5, tuyến 2 có 6 rồi 9. Luồng tối đa?</summary><p>min(8, 5) + min(6, 9) = 5 + 6 = 11.</p></details>
+<details><summary>Một cung đang chặt được nâng từ 100 lên 150 nhưng chỉ 20 đơn vị cần chuyển sang. Giá bóng 1k. Tiết kiệm bao nhiêu?</summary><p>20k, không phải 50k. Sau 20 đơn vị, không còn hàng nào cần cung đó nên giá trị của nó về 0.</p></details>
+
+<div class="end"><button class="mk" data-n="6">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-5">Bài trước: Bài toán vận tải</a><a href="#bai-7">Bài tiếp: Định tuyến xe</a></div></article>
+<article id="bai-7"><header class="top" style="--c:#f0b93a"><p class="ln"><i>7</i>Di chuyển hàng</p><h1>Định tuyến xe</h1><p class="q">Ghé các điểm theo thứ tự nào?</p><p>Sách trang 50–57</p></header>
+<p>Ở bài 5, mỗi chuyến đi thẳng đến một nơi. Thực tế một xe ghé cả chục khách. Chi phí phục vụ một khách giờ phụ thuộc vào <em>ai khác</em> đi chung xe và <em>thứ tự</em> ghé. Vì vậy bài này khó hơn nhiều.</p>
+<h2>Người bán hàng du lịch (TSP)</h2>
+<p>Một xe ghé mỗi điểm đúng một lần rồi về kho, đi ngắn nhất. Với n điểm có n!/2 vòng khác nhau: 10 điểm là 1,8 triệu, 20 điểm là khoảng 1,2 × 10<sup>18</sup>. Không ai thử hết được.</p>
+<p>Viết thành mô hình, mỗi điểm phải có một lần vào và một lần ra. Như vậy chưa đủ, vì máy có thể tạo nhiều <b>vòng con</b> (subtour) rời nhau. Cách chặn MTZ: gán cho mỗi khách một số thứ tự u.</p>
+<p class="ct">u<sub>i</sub> − u<sub>j</sub> + n·x<sub>ij</sub> ≤ n − 1, &nbsp; 1 ≤ u<sub>i</sub> ≤ n</p>
+<p>Đi từ i đến j thì số thứ tự phải tăng. Một vòng không qua kho sẽ phải tăng mãi rồi quay về chỗ cũ, điều không thể.</p>
+<h2>Xây tuyến rồi sửa tuyến</h2>
+<p><b>Láng giềng gần nhất</b> (nearest neighbor): luôn đến điểm gần nhất chưa ghé. Nhanh, nhưng các điểm lẻ loi bị để dành đến cuối và trả giá bằng chặng dài. <b>2-opt</b>: bỏ hai đoạn đường, nối lại theo chiều kia, giữ nếu ngắn hơn. Lặp đến khi hết cải thiện.</p>
+<div class="w" id="w-tsp"></div>
+<div class="bay"><h3>Xem kỹ cuối tuyến</h3><p>Tuyến do thói quen hoặc do cách tham lam thường đẹp ở đầu và tệ ở cuối. Kiểm tra vài chặng cuối trước tiên. Nếu đường một chiều, khi đảo đoạn phải tính lại cả đoạn, không chỉ hai cạnh.</p></div>
+<h2>Nhiều xe có tải trọng (CVRP)</h2>
+<p>Phương pháp <b>tiết kiệm Clarke-Wright</b>: bắt đầu từ kế hoạch tệ nhất, mỗi khách một chuyến, rồi ghép dần.</p>
+<p class="ct">s<sub>ij</sub> = d<sub>0i</sub> + d<sub>0j</sub> − d<sub>ij</sub></p>
+<div class="vd"><h3>Ví dụ: sáu khách, xe chở 10 thùng</h3><p>Đơn: khách 1 đến 6 cần 5, 4, 6, 3, 5, 4 thùng, tổng 27, nên ít nhất 3 xe. Mỗi khách một chuyến riêng hết 81,1 km.</p>
+<table><thead><tr><th>Cặp</th><th>Tiết kiệm</th><th>Quyết định</th></tr></thead><tbody><tr><td>1 và 2</td><td>12,8 km</td><td>Ghép, tải 9</td></tr><tr><td>2 và 3</td><td>8,0 km</td><td>Bỏ, tải thành 15</td></tr><tr><td>4 và 5</td><td>7,1 km</td><td>Ghép, tải 8</td></tr><tr><td>3 và 6</td><td>6,2 km</td><td>Ghép, tải 10</td></tr></tbody></table><p>Ba xe, tổng <b>55,1 km</b>, giảm 32%. Thử hết mọi cách chia cho thấy đây đúng là tối ưu. Nói chung phương pháp này không bảo đảm tối ưu nhưng thường rất tốt.</p></div>
+<p>Chỉ ghép khi i và j ở đầu hoặc cuối tuyến của mình, chưa chung tuyến, và tổng tải vừa xe.</p>
+<h2>Đời thật thêm gì</h2>
+<p>Khung giờ nhận hàng, giờ lái tối đa, xe nhiều loại, nhiều kho, lấy hàng trả về, phí cố định mỗi xe. Thư viện miễn phí <b>Google OR-Tools</b> xử lý được hầu hết. Câu hỏi không phải phần mềm có làm được không, mà là ràng buộc nào thật sự quan trọng với bạn.</p>
+<div class="bay"><h3>Kế hoạch đẹp, ra đường lại hỏng?</h3><p>Kiểm tra dữ liệu trước. Khoảng cách chim bay bỏ qua đường một chiều, kẹt xe, thời gian đỗ và bốc dỡ. So giờ kế hoạch với giờ thực tế vài tuần rồi hiệu chỉnh.</p></div>
+<div class="nho"><h3>Mật độ quan trọng hơn khoảng cách</h3><p>Mười khách trên một con phố tốn gần bằng một khách. Giao theo ngày cố định cho từng khu, đặt đơn tối thiểu, chia vùng giao: những chính sách này thường tiết kiệm nhiều hơn mua phần mềm mới.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Hai khách cách kho 12 km và 15 km, cách nhau 7 km. Ghép tiết kiệm bao nhiêu?</summary><p>12 + 15 − 7 = 20 km.</p></details>
+<details><summary>2-opt thay hai đoạn 9 km và 11 km bằng 6 km và 8 km. Có nên đổi?</summary><p>Nên. 14 − 20 = −6 km.</p></details>
+<details><summary>Bảy đơn 7, 7, 7, 7, 7, 6, 6 pallet, xe chở 12. Cần mấy xe?</summary><p>47 ÷ 12 gợi ý 4 xe, nhưng hai đơn 7 không đi chung được (14 > 12), và 7 + 6 = 13 cũng quá. Năm đơn 7 cần năm xe, hai đơn 6 chung một xe: 6 xe.</p></details>
+
+<div class="end"><button class="mk" data-n="7">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-6">Bài trước: Tối ưu mạng lưới</a><a href="#bai-8">Bài tiếp: Đặt kho ở đâu</a></div></article>
+<article id="bai-8"><header class="top" style="--c:#f0b93a"><p class="ln"><i>8</i>Di chuyển hàng</p><h1>Đặt kho ở đâu</h1><p class="q">Mấy kho, ở đâu, phục vụ ai?</p><p>Sách trang 58–63</p></header>
+<p>Vị trí kho định hình chi phí nhiều năm và rất khó đổi. Đây là nơi tối ưu hóa đáng tiền nhất.</p>
+<h2>Phác thảo nhanh: trọng tâm</h2>
+<p>Coi mỗi khách là một quả cân bằng nhu cầu, tìm điểm cân bằng:</p>
+<p class="ct">X = Σ d<sub>j</sub>x<sub>j</sub> ÷ Σ d<sub>j</sub>, &nbsp; Y = Σ d<sub>j</sub>y<sub>j</sub> ÷ Σ d<sub>j</sub></p>
+<div class="vd"><h3>Ví dụ: bốn thị trường</h3><table><thead><tr><th>Thị trường</th><th>x</th><th>y</th><th>Nhu cầu</th></tr></thead><tbody><tr><td>M1</td><td>2</td><td>8</td><td>100</td></tr><tr><td>M2</td><td>9</td><td>6</td><td>250</td></tr><tr><td>M3</td><td>4</td><td>1</td><td>200</td></tr><tr><td>M4</td><td>1</td><td>4</td><td>50</td></tr></tbody></table><p>X = (200 + 2.250 + 800 + 50) ÷ 600 = <b>5,5</b>. Y = (800 + 1.500 + 200 + 200) ÷ 600 = <b>4,5</b>. Điểm này bị kéo về phía M2 và M3, hai nơi nhu cầu lớn.</p></div>
+<div class="bay"><h3>Chỉ là nét phác</h3><p>Trọng tâm bỏ qua đường sá, tiền thuê, công suất và khả năng cần nhiều kho. Nó còn tối thiểu <em>bình phương</em> khoảng cách, không phải khoảng cách. Dùng để khoanh vùng tìm kiếm, đừng dùng để ký hợp đồng thuê.</p></div>
+<h2>Câu hỏi thật: bao nhiêu kho?</h2>
+<p>Thêm kho thì chi phí cố định tăng, cước vận chuyển giảm. Tổng hai phần tạo hình chữ U.</p>
+<div class="vd"><h3>Ví dụ: tổng chi phí theo số kho (triệu đồng mỗi năm)</h3>
+<table><thead><tr><th>Số kho</th><th>Cố định</th><th>Cước</th><th>Tổng</th></tr></thead><tbody><tr><td>1</td><td>800</td><td>4.200</td><td>5.000</td></tr><tr><td>2</td><td>1.600</td><td>2.700</td><td>4.300</td></tr><tr class="hi"><td>3</td><td>2.400</td><td>1.700</td><td>4.100</td></tr><tr><td>4</td><td>3.200</td><td>1.300</td><td>4.500</td></tr><tr><td>5</td><td>4.000</td><td>1.100</td><td>5.100</td></tr></tbody></table><p>Số minh họa. Đáy chữ U ở 3 kho.</p></div>
+<h2>Mô hình phí cố định</h2>
+<p class="ct">Tối thiểu Σ f<sub>i</sub>y<sub>i</sub> + Σ c<sub>ij</sub>x<sub>ij</sub><br>Đáp ứng nhu cầu: Σ<sub>i</sub> x<sub>ij</sub> = D<sub>j</sub><br>Chỉ giao từ kho mở: Σ<sub>j</sub> x<sub>ij</sub> ≤ K<sub>i</sub>y<sub>i</sub><br>y<sub>i</sub> ∈ {0, 1}, &nbsp; x<sub>ij</sub> ≥ 0</p>
+<p>Một lần giải trả lời ba câu: mở bao nhiêu, mở chỗ nào, kho nào phục vụ ai. Đổi giá xăng hay nhu cầu rồi giải lại, bạn thấy cả mạng lưới nên sắp xếp lại ra sao.</p>
+<p>Với n địa điểm có 2<sup>n</sup> cách đóng mở, 20 địa điểm là hơn một triệu. Solver dùng <b>nhánh và cận</b> (branch and bound) để bỏ qua phần lớn. Nó vẫn chậm hơn LP nhiều, nên chỉ dùng biến nguyên khi quyết định thật sự rời rạc.</p>
+<h2>Khi mục tiêu là khoảng cách phục vụ</h2>
+<ul><li><b>Phủ tập hợp</b> (set covering): dùng ít kho nhất để ai cũng ở trong bán kính R.</li><li><b>p-median:</b> mở đúng p kho sao cho khoảng cách trung bình nhỏ nhất.</li></ul>
+<div class="vd"><h3>Ví dụ: năm thị trấn, hai kho</h3><p>Dân số (nghìn): 30, 20, 40, 10, 25. Khoảng cách (km):</p>
+<div class="scroll"><table><thead><tr><th></th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th></tr></thead><tbody><tr><td>T1</td><td>0</td><td>25</td><td>50</td><td>70</td><td>60</td></tr><tr><td>T2</td><td>25</td><td>0</td><td>30</td><td>55</td><td>45</td></tr><tr><td>T3</td><td>50</td><td>30</td><td>0</td><td>35</td><td>40</td></tr><tr><td>T4</td><td>70</td><td>55</td><td>35</td><td>0</td><td>30</td></tr><tr><td>T5</td><td>60</td><td>45</td><td>40</td><td>30</td><td>0</td></tr></tbody></table></div>
+<p><b>p-median</b> chọn T1 và T3: trung bình 14,8 km, nhưng T5 cách kho 40 km. <b>Phủ trong 30 km</b> chọn T2 và T5: trung bình 18,0 km, không ai xa quá 30 km.</p><p>Hai đáp án khác nhau vì hai câu hỏi khác nhau. Chọn mô hình chính là chọn chính sách phục vụ. Hãy cho lãnh đạo xem cả hai.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Địa điểm P: cố định 300, cước 1.520. Q: 260 và 1.290. R: 240 và 1.600. Không mở: cước 1.970. Chọn gì?</summary><p>Tổng: P 1.820, Q 1.550, R 1.840, không mở 1.970. Chọn Q, tiết kiệm 420. R rẻ tiền thuê nhất nhưng không tốt nhất.</p></details>
+<details><summary>Kho xuất tối đa 8.000 thùng. Đặt M = 10 triệu có sao không?</summary><p>Đáp án vẫn đúng nhưng máy chậm hơn nhiều. Dùng M = 8.000.</p></details>
+
+<div class="end"><button class="mk" data-n="8">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-7">Bài trước: Định tuyến xe</a><a href="#bai-9">Bài tiếp: Bên trong nhà kho</a></div></article>
+<article id="bai-9"><header class="top" style="--c:#f0b93a"><p class="ln"><i>9</i>Di chuyển hàng</p><h1>Bên trong nhà kho</h1><p class="q">Giảm quãng đường đi bộ bằng cách nào?</p><p>Sách trang 64–69</p></header>
+<p>Kho trông như nơi hàng đứng yên, nhưng tiền lại nằm ở chỗ hàng và người di chuyển. Người nhặt hàng thường đi bộ nhiều hơn nhặt.</p>
+<h2>Slotting: món bán chạy để gần</h2>
+<div class="vd"><h3>Ví dụ: năm món, năm vị trí</h3><p>Quãng đường khứ hồi: 10, 16, 22, 28, 34 m. Lượt nhặt mỗi ngày: A 30, B 150, C 20, D 90, E 60.</p><div class="bars"><p style="--v:100%"><span>Xếp theo bảng chữ cái</span><b>7.700 m</b></p><p class="best" style="--v:75%"><span>Xếp theo lượt nhặt: B, D, E, A, C</span><b>5.780 m</b></p></div><p>Giảm 25%, không mua thêm thứ gì. Khi các ô kho bằng nhau, xếp theo lượt nhặt là tối ưu.</p></div>
+<p>Khi món to nhỏ khác nhau, dùng <b>chỉ số COI</b> = thể tích chiếm chỗ ÷ số lượt nhặt. COI nhỏ được để gần. Nhu cầu thay đổi theo mùa, nên định kỳ xếp lại vài phần trăm món chạy nhất là đã giữ được phần lớn lợi ích.</p>
+<h2>Gom đơn khi nhặt</h2>
+<div class="vd"><h3>Ví dụ: bốn đơn trong một lối đi</h3><p>Món xa nhất của mỗi đơn ở 30, 45, 15, 40 m.</p><div class="bars"><p style="--v:100%"><span>Từng đơn một</span><b>260 m</b></p><p style="--v:58%"><span>Hai lô: {45, 40} và {30, 15}</span><b>150 m</b></p><p class="best" style="--v:35%"><span>Một lô bốn đơn</span><b>90 m</b></p></div><p>Ghép đơn xa với đơn xa, đơn gần với đơn gần. Cái giá phải trả là công phân loại và nguy cơ nhầm lẫn.</p></div>
+<h2>Khu nhặt nhanh: quy tắc căn bậc hai</h2>
+<p>Khu nhặt phía trước nhỏ, được châm hàng từ kho dự trữ. Món i chảy f<sub>i</sub> m³ mỗi tuần, được cấp v<sub>i</sub> m³, nên phải châm f<sub>i</sub>/v<sub>i</sub> lần.</p>
+<p class="ct">v<sub>i</sub> = V × √f<sub>i</sub> ÷ Σ √f<sub>k</sub><br>Tổng lần châm = (Σ √f<sub>k</sub>)² ÷ V</p>
+<div class="vd"><h3>Ví dụ: 27 m³ cho ba món</h3><p>Dòng chảy 25, 9, 1 m³ mỗi tuần, căn bậc hai là 5, 3, 1. Chia 27 m³ thành 15, 9, 3. Tổng (5 + 3 + 1)² ÷ 27 = <b>3,0 lần</b> mỗi tuần. Chia đều hoặc chia theo tỷ lệ dòng chảy đều ra 3,89 lần.</p></div>
+<div class="nho"><h3>Căn bậc hai xuất hiện khắp nơi</h3><p>Bạn sẽ gặp lại nó ở EOQ (bài 11) và gộp tồn kho (bài 12). Món chạy nhanh được nhiều hơn, nhưng không nhiều hơn theo đúng tỷ lệ.</p></div>
+<h2>Xếp xe vào cửa dỡ hàng</h2>
+<div class="vd"><h3>Ví dụ: hai xe, hai cửa (mét xe nâng phải chạy)</h3><table><thead><tr><th></th><th>Cửa 1</th><th>Cửa 2</th></tr></thead><tbody><tr><td>Xe 1 (đến trước)</td><td>100</td><td>110</td></tr><tr><td>Xe 2</td><td>90</td><td>240</td></tr></tbody></table><p>Đến trước chọn trước: 100 + 240 = 340 m. Đổi chỗ: 110 + 90 = <b>200 m</b>. Xe 1 chỉ thiệt 10 m, xe 2 lợi 150 m. Đây chính là bài toán phân công ở bài 6.</p></div>
+<h2>Định luật Little</h2>
+<p class="ct">Lượng đang trong hệ thống = Thông lượng × Thời gian lưu lại</p>
+<p>Kho nhận 300 pallet mỗi ngày, mỗi pallet chờ nửa ngày mới được cất: khu chờ luôn có khoảng 150 pallet. Giảm thời gian chờ một nửa thì diện tích khu chờ cũng giảm một nửa. Biết hai số là suy ra số thứ ba, với mọi hệ thống ổn định.</p>
+<h2>Tự kiểm tra</h2>
+<details><summary>Hai món chảy 9 và 1 m³ mỗi tuần, khu nhặt 8 m³. Chia thế nào?</summary><p>Căn là 3 và 1, chia 6 và 2. Châm 9/6 + 1/2 = 2,0 lần. Chia đều cần 2,5 lần.</p></details>
+<details><summary>Trung tâm xử lý 75 đơn mỗi giờ, mỗi đơn ở trong 3 giờ. Có bao nhiêu đơn đang dở?</summary><p>225 đơn. Rút còn 2 giờ thì còn 150 đơn mà sản lượng không đổi.</p></details>
+<div class="end"><button class="mk" data-n="9">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-8">Bài trước: Đặt kho ở đâu</a><a href="#bai-10">Bài tiếp: Dự báo nhu cầu</a></div></article>
+<article id="bai-10"><header class="top" style="--c:#7fb2ff"><p class="ln"><i>10</i>Tồn kho và sản xuất</p><h1>Dự báo nhu cầu</h1><p class="q">Dự báo thế nào, và sai bao nhiêu thì chấp nhận được?</p><p>Sách trang 71–77</p></header>
+<p>Gần như mọi mô hình trong khóa này cần nhu cầu làm đầu vào. Bài này dạy vài phương pháp đủ dùng, và một ý quan trọng hơn: <b>sai số dự báo cũng là một đầu vào</b>.</p>
+<h2>Bốn thành phần của chuỗi nhu cầu</h2>
+<ul><li><b>Mức nền</b> (level): lượng bán điển hình.</li><li><b>Xu hướng</b> (trend): tăng hoặc giảm đều theo thời gian.</li><li><b>Mùa vụ</b> (seasonality): lặp lại theo chu kỳ, như bánh trung thu.</li><li><b>Nhiễu</b> (noise): phần ngẫu nhiên, không ai dự báo được.</li></ul>
+<p>Việc đầu tiên luôn là vẽ biểu đồ và hỏi: đang có những thành phần nào?</p>
+<h2>Ba phương pháp</h2>
+<p><b>Trung bình trượt</b> (moving average): lấy trung bình k kỳ gần nhất. k lớn thì mượt nhưng phản ứng chậm.</p>
+<p><b>San bằng mũ</b> (exponential smoothing): mỗi kỳ, kéo dự báo một phần về phía thực tế.</p>
+<p class="ct">F<sub>t+1</sub> = α·D<sub>t</sub> + (1 − α)·F<sub>t</sub></p>
+<p>α = 0,1 đến 0,2 cho dự báo ổn định; từ 0,4 trở lên thì nhạy nhưng dễ chạy theo nhiễu.</p>
+<p><b>Holt</b>: san bằng cả mức nền và xu hướng, rồi chiếu về trước h kỳ.</p>
+<p class="ct">L<sub>t</sub> = α·D<sub>t</sub> + (1 − α)(L<sub>t−1</sub> + T<sub>t−1</sub>)<br>T<sub>t</sub> = β(L<sub>t</sub> − L<sub>t−1</sub>) + (1 − β)T<sub>t−1</sub><br>F<sub>t+h</sub> = L<sub>t</sub> + h·T<sub>t</sub></p>
+<div class="vd"><h3>Ví dụ: 12 tháng của bánh quy</h3><p>Nhu cầu (thùng): 200, 212, 208, 225, 221, 238, 232, 247, 251, 256, 262, 270. Chuỗi tăng khá đều.</p><p>Tháng 4, trung bình trượt 3 tháng: (200 + 212 + 208) ÷ 3 = 206,7. San bằng mũ với α = 0,3: tháng 3 là 0,3 × 212 + 0,7 × 200 = 203,6, tháng 4 là 0,3 × 208 + 0,7 × 203,6 = 204,9. Thực tế là 225. Cả hai đều tụt lại phía sau.</p></div>
+<div class="w" id="w-fc"></div>
+<h2>Chấm điểm dự báo</h2>
+<p>Sai số e = thực tế − dự báo. Sai số dương nghĩa là dự báo thấp.</p>
+<table class="stack"><thead><tr><th>Thước đo</th><th>Cách tính</th><th>Cho biết</th></tr></thead><tbody><tr><td>Bias</td><td>Trung bình của e</td><td>Có lệch về một phía không, nên gần 0</td></tr><tr><td>MAD</td><td>Trung bình của |e|</td><td>Mỗi kỳ thường sai bao nhiêu đơn vị</td></tr><tr><td>MAPE</td><td>Trung bình của |e| ÷ D</td><td>Sai bao nhiêu phần trăm, so được giữa các món</td></tr><tr><td>RMSE</td><td>Căn của trung bình e²</td><td>Phạt nặng những lần sai lớn</td></tr></tbody></table>
+<table><thead><tr><th>Tháng 4–12</th><th>Bias</th><th>MAD</th><th>MAPE</th><th>RMSE</th></tr></thead><tbody><tr><td>Trượt 3 tháng</td><td>+12,7</td><td>12,7</td><td>5,2%</td><td>13,6</td></tr><tr><td>Mũ, α 0,3</td><td>+18,5</td><td>18,5</td><td>7,6%</td><td>19,1</td></tr><tr class="hi"><td>Holt 0,3 / 0,2</td><td>+3,5</td><td>4,7</td><td>2,0%</td><td>6,0</td></tr></tbody></table>
+<p>Ở hai dòng đầu, Bias bằng MAD. Điều đó chỉ xảy ra khi <em>mọi</em> sai số cùng dấu: tháng nào cũng dự báo thấp.</p>
+<p><b>Tín hiệu theo dõi</b> (tracking signal) = tổng sai số ÷ MAD. Ngoài khoảng ±4 là có vấn đề. Trung bình trượt ở đây cho 9: chín tháng, chín lần sai cùng chiều.</p>
+<h2>Mùa vụ</h2>
+<div class="vd"><h3>Ví dụ: chỉ số mùa theo quý</h3><table><thead><tr><th></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead><tbody><tr><td>Năm 1</td><td>60</td><td>90</td><td>100</td><td>150</td></tr><tr><td>Năm 2</td><td>70</td><td>100</td><td>110</td><td>160</td></tr><tr><td>Trung bình</td><td>65</td><td>95</td><td>105</td><td>155</td></tr><tr><td>Chỉ số</td><td>0,619</td><td>0,905</td><td>1,000</td><td>1,476</td></tr></tbody></table><p>Trung bình chung là 105. Chỉ số Q4 = 155 ÷ 105 = 1,476, tức cao hơn bình thường 47,6%. Năm tới dự kiến 480 thùng, trung bình 120 mỗi quý, nên Q4 là 120 × 1,476 = 177.</p></div>
+<p>Chia dữ liệu cũ cho chỉ số mùa sẽ được chuỗi đã khử mùa, dùng được với Holt. Phương pháp <b>Holt-Winters</b> cập nhật cả mức nền, xu hướng và mùa vụ cùng lúc.</p>
+<div class="nho"><h3>Muốn học sâu hơn?</h3><p>Chuyên đề <a style="color:#3cc4bd" href="#du-bao">demand planning và forecasting</a> có 8 bài chi tiết, kèm phòng thí nghiệm để thử trên dữ liệu của bạn.</p></div>
+<h2>Từ sai số đến tồn kho an toàn</h2>
+<p class="ct">σ<sub>e</sub> ≈ 1,25 × MAD, &nbsp; Tồn kho an toàn = z × σ<sub>e</sub> × √L</p>
+<p>Với Holt, MAD 4,7 cho σ khoảng 5,9. Lead time 1 tháng, mức phục vụ 95% (z = 1,65): cần khoảng 10 thùng. Công thức này đúng khi dự báo không lệch. Dự báo lệch phải được sửa từ gốc, không chữa bằng tồn kho.</p>
+<div class="nho"><h3>Ý chính</h3><p>Dự báo tốt hơn và tồn kho thấp hơn là cùng một dự án. Món bán dao động mạnh theo mùa nhưng dự báo được thì vẫn cần ít tồn kho an toàn.</p></div>
+<div class="bay"><h3>Bốn cái bẫy</h3><ul><li><b>Dự báo doanh số thay vì nhu cầu.</b> Lúc hết hàng, doanh số thấp hơn nhu cầu. Dự báo từ đó sẽ làm lần sau còn thiếu hơn.</li><li><b>Dự báo sai cấp.</b> Nhóm hàng theo tháng chính xác hơn nhiều so với từng món theo tuần.</li><li><b>Chỉnh tay không kiểm chứng.</b> Ghi lại xem các lần chỉnh có làm dự báo tốt hơn không.</li><li><b>Bỏ qua nhu cầu ngắt quãng.</b> Phụ tùng bán lác đác cần phương pháp riêng như Croston.</li></ul></div>
+<p><b>Forecast value added:</b> so từng bước dự báo với cách ngây thơ “tháng sau bằng tháng này”. Bước nào không thắng nổi cách ngây thơ thì nên bỏ.</p>
+<h2>Tự kiểm tra</h2>
+<details><summary>Dự báo tháng 2 là 200, thực tế 210, α = 0,2. Dự báo tháng 3?</summary><p>0,2 × 210 + 0,8 × 200 = 202.</p></details>
+<details><summary>Sai số +10, −4, +6, −8, +12. Tính Bias và MAD.</summary><p>Bias = 16 ÷ 5 = 3,2. MAD = 40 ÷ 5 = 8. Dự báo có xu hướng hơi thấp.</p></details>
+<details><summary>MAD tuần là 40, lead time 4 tuần, z = 2,05. Tồn kho an toàn?</summary><p>σ = 50 mỗi tuần, × √4 = 100, × 2,05 = 205.</p></details>
+
+<div class="end"><button class="mk" data-n="10">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-9">Bài trước: Bên trong nhà kho</a><a href="#bai-11">Bài tiếp: Tối ưu tồn kho</a></div></article>
+<article id="bai-11"><header class="top" style="--c:#7fb2ff"><p class="ln"><i>11</i>Tồn kho và sản xuất</p><h1>Tối ưu tồn kho</h1><p class="q">Đặt bao nhiêu, khi nào, đệm bao nhiêu?</p><p>Sách trang 78–84</p></header>
+<p>Trữ nhiều thì đọng vốn, trữ ít thì mất khách. Bài này có ba công cụ cho ba câu hỏi, cộng một công cụ cho hàng chỉ bán một mùa.</p>
+<h2>Đặt bao nhiêu: EOQ</h2>
+<p>Mỗi lần đặt tốn S cố định. Mỗi đơn vị giữ một năm tốn H. Đặt lô lớn thì ít lần đặt nhưng kho đầy, lô nhỏ thì ngược lại.</p>
+<p class="ct">TC(Q) = (D/Q)·S + (Q/2)·H<br>Q* = √(2DS / H)</p>
+<div class="vd"><h3>Ví dụ: hộp thiếc</h3><p>D = 9.000 hộp mỗi năm, S = 400k mỗi lần đặt, H = 20k mỗi hộp mỗi năm.</p><p>Q* = √(2 × 9.000 × 400 ÷ 20) = √360.000 = <b>600 hộp</b>. Đặt 15 lần mỗi năm. Chi phí đặt 6.000k, chi phí giữ 6.000k, tổng 12.000k. Ở điểm tối ưu hai phần luôn bằng nhau.</p></div>
+<h2>Đường chi phí rất phẳng</h2>
+<p class="ct">TC(Q) ÷ TC(Q*) = ½ (Q/Q* + Q*/Q)</p>
+<table><thead><tr><th>Q so với Q*</th><th>50%</th><th>80%</th><th>120%</th><th>150%</th><th>200%</th></tr></thead><tbody><tr><td>Tốn thêm</td><td>25%</td><td>2,5%</td><td>1,7%</td><td>8,3%</td><td>25%</td></tr></tbody></table>
+<p>Lệch 20% chỉ tốn thêm khoảng 2%. Vậy hãy làm tròn theo pallet hoặc thùng xe. Ước lượng sai đầu vào 50% cũng chỉ làm Q lệch khoảng 22%, nhờ dấu căn. Dành công sức cho lead time và độ biến động.</p>
+<h2>Khi nào đặt: điểm đặt hàng lại</h2>
+<p class="ct">ROP = d·L + SS, &nbsp; SS = z·σ<sub>d</sub>·√L</p>
+<p>d là nhu cầu mỗi ngày, L là lead time, σ<sub>d</sub> là độ lệch chuẩn mỗi ngày. Nếu chỉ tính d·L, bạn sẽ hết hàng ở khoảng một nửa số chu kỳ. z = 1,65 cho 95%, 2,05 cho 98%, 2,33 cho 99%.</p>
+<div class="vd"><h3>Ví dụ: bánh quy ở kho Bình Dương</h3><p>d = 100 thùng, σ<sub>d</sub> = 20, L = 4 ngày, mục tiêu 95%. SS = 1,65 × 20 × 2 = <b>66</b>. ROP = 400 + 66 = <b>466 thùng</b>.</p><p>Giảm lead time từ 4 xuống 2 ngày: SS còn 47, giảm 29%. Đàm phán giao nhanh và đều thường giải phóng nhiều tiền hơn ép giá.</p></div>
+<div class="w" id="w-inv"></div>
+<div class="bay"><h3>Hai bẫy đắt tiền</h3><ul><li>Đòi 99,9% cho mọi món. Từ 98% lên 99,9%, z tăng từ 2,05 lên 3,09, tức tồn kho an toàn tăng khoảng một nửa.</li><li>So ROP với hàng trên kệ. Phải so với <b>vị thế tồn kho</b> = trên kệ + đang về − nợ khách. Nếu không, bạn sẽ quên hàng trên đường và đặt trùng.</li></ul></div>
+<h2>Hàng một mùa: người bán báo</h2>
+<p>Bánh trung thu chỉ đặt một lần. Thiếu một hộp mất C<sub>u</sub>, thừa một hộp mất C<sub>o</sub>. Hãy trữ đủ để đáp ứng nhu cầu với xác suất:</p>
+<p class="ct">Tỷ lệ tới hạn = C<sub>u</sub> ÷ (C<sub>u</sub> + C<sub>o</sub>)</p>
+<div class="vd"><h3>Ví dụ: bánh trung thu</h3><p>Bán 120k, vốn 60k, hết mùa thanh lý 20k. C<sub>u</sub> = 60k, C<sub>o</sub> = 40k, tỷ lệ = <b>0,6</b>. Nếu nhu cầu trung bình 1.000 hộp, độ lệch chuẩn 200, z ứng với 60% là 0,253, nên làm 1.000 + 0,253 × 200 ≈ <b>1.051 hộp</b>.</p></div>
+<p>Logic này dùng được cho đặt trước công suất, trữ phụ tùng, xếp ca, bán quá chỗ: mọi lúc phải cam kết trước khi biết nhu cầu.</p>
+<h2>Giả định cần nhớ</h2>
+<ul><li>EOQ: nhu cầu đều, giá không đổi, hàng về một lần, không thiếu hàng.</li><li>Tồn kho an toàn: lead time cố định, nhu cầu các ngày độc lập, tổng xấp xỉ phân phối chuẩn. Lead time dao động thì cần nhiều hơn, xem bài 16.</li></ul>
+<h2>Tự kiểm tra</h2>
+<details><summary>D = 2.400, S = 300k, H = 16k. EOQ?</summary><p>√(2 × 2.400 × 300 ÷ 16) = √90.000 = 300. Đặt 8 lần mỗi năm.</p></details>
+<details><summary>d = 50, σ = 15, L = 4, z = 1,65. SS và ROP?</summary><p>SS = 1,65 × 15 × 2 = 49,5. ROP = 200 + 49,5 ≈ 250.</p></details>
+<details><summary>Bán 12, vốn 5, thanh lý 2. Nên trữ cao hay thấp hơn trung bình?</summary><p>C<sub>u</sub> = 7, C<sub>o</sub> = 3, tỷ lệ 0,7. Cao hơn trung bình, đủ cho 70% trường hợp.</p></details>
+
+<div class="end"><button class="mk" data-n="11">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-10">Bài trước: Dự báo nhu cầu</a><a href="#bai-12">Bài tiếp: Chính sách tồn kho</a></div></article>
+<article id="bai-12"><header class="top" style="--c:#7fb2ff"><p class="ln"><i>12</i>Tồn kho và sản xuất</p><h1>Chính sách tồn kho</h1><p class="q">Áp công thức cho hàng nghìn món ra sao?</p><p>Sách trang 85–91</p></header>
+<p>Bài 11 giải cho một món. Người quản lý thật có hàng nghìn món, đặt hàng theo lịch, hứa dịch vụ bằng những từ mơ hồ và dùng chung một kho.</p>
+<h2>Hai cách canh kho</h2>
+<table class="stack"><thead><tr><th></th><th>Liên tục (r, Q)</th><th>Định kỳ (R, S)</th></tr></thead><tbody><tr><td>Cách làm</td><td>Chạm mốc r thì đặt Q cố định</td><td>Cứ R ngày, đặt cho đủ mức S</td></tr><tr><td>Phải đệm cho</td><td>L</td><td>R + L</td></tr><tr><td>Ưu điểm</td><td>Ít tồn kho an toàn hơn</td><td>Gom đơn, đầy xe, dễ xếp lịch</td></tr></tbody></table>
+<p class="ct">S = d(R + L) + z·σ<sub>d</sub>·√(R + L)</p>
+<div class="vd"><h3>Ví dụ: cái giá của việc chỉ đặt thứ Hai</h3><p>Vẫn d = 100, σ = 20, L = 4, z = 1,65. Canh liên tục cần SS 66. Mỗi tuần đặt một lần: R + L = 11 ngày, SS = 1,65 × 20 × √11 = <b>109</b>, S = 1.100 + 109 = 1.209. Nhiều hơn khoảng hai phần ba cho cùng mức dịch vụ.</p></div>
+<h2>“95% dịch vụ” là 95% của cái gì?</h2>
+<ul><li><b>Cycle service level (CSL):</b> tỷ lệ chu kỳ không hết hàng. Đây là thứ z điều khiển.</li><li><b>Fill rate:</b> tỷ lệ nhu cầu được giao ngay từ kho. Đây là thứ khách cảm nhận và hợp đồng thường ghi.</li></ul>
+<p class="ct">G(z) = φ(z) − z(1 − Φ(z))<br>Thiếu mỗi chu kỳ = σ<sub>L</sub>·G(z), &nbsp; Fill rate = 1 − σ<sub>L</sub>·G(z) ÷ Q</p>
+<div class="vd"><h3>Ví dụ: trữ thừa vì nhầm định nghĩa</h3><p>σ<sub>L</sub> = 40, Q = 600. Với z = 1,65 (CSL 95%), mỗi chu kỳ chỉ thiếu 40 × 0,0206 = 0,83 thùng. Fill rate là <b>99,86%</b>.</p><p>Hợp đồng chỉ cần fill rate 99%. Khi đó z ≈ 0,67, CSL 75%, SS giảm từ 66 còn <b>27 thùng</b>. Nhầm định nghĩa đang tốn 39 thùng cho một món.</p></div>
+<div class="w" id="w-fill"></div>
+<p>Lô Q càng lớn thì số lần đối mặt nguy cơ hết hàng càng ít, nên fill rate càng cao. Đặt lô nhỏ thường xuyên thì hai thước đo sát nhau hơn.</p>
+<h2>Phân loại ABC</h2>
+<p>Xếp theo giá trị dùng mỗi năm = số lượng × đơn giá. A khoảng 80% đầu, B khoảng 15% kế, C khoảng 5% cuối.</p>
+<div class="vd"><h3>Ví dụ: tám món (triệu đồng mỗi năm)</h3><div class="scroll"><table><thead><tr><th>Món</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>Giá trị</td><td>450</td><td>250</td><td>110</td><td>80</td><td>60</td><td>25</td><td>15</td><td>10</td></tr><tr><td>Cộng dồn</td><td>45%</td><td>70%</td><td>81%</td><td>89%</td><td>95%</td><td>97,5%</td><td>99%</td><td>100%</td></tr><tr><td>Nhóm</td><td>A</td><td>A</td><td>A</td><td>B</td><td>B</td><td>C</td><td>C</td><td>C</td></tr></tbody></table></div></div>
+<ul><li><b>A:</b> xem thường xuyên, dự báo kỹ, đàm phán lead time.</li><li><b>B:</b> quy tắc chuẩn, xem định kỳ.</li><li><b>C:</b> quy tắc đơn giản, trữ rộng tay vì rẻ.</li></ul>
+<p>ABC chỉ là điểm khởi đầu. Con ốc rẻ tiền làm dừng dây chuyền vẫn là món trọng yếu. Có thể kết hợp thêm độ biến động (XYZ) hoặc mức quan trọng.</p>
+<h2>Nhiều món chung một kho</h2>
+<p>Ba món đặt theo EOQ riêng cần 48,6 m², kho chỉ có 30 m². Cách giải: tính thêm tiền thuê chỗ λ vào chi phí giữ hàng.</p>
+<p class="ct">Q<sub>i</sub> = √( 2D<sub>i</sub>S<sub>i</sub> ÷ (H<sub>i</sub> + 2λf<sub>i</sub>) )</p>
+<table class="stack"><thead><tr><th>Món</th><th>D</th><th>S (k)</th><th>H (k)</th><th>m²/đơn vị</th><th>EOQ</th><th>Vừa kho</th></tr></thead><tbody><tr><td>1</td><td>9.000</td><td>400</td><td>20</td><td>0,02</td><td>600</td><td>414</td></tr><tr><td>2</td><td>5.000</td><td>600</td><td>30</td><td>0,06</td><td>447</td><td>250</td></tr><tr><td>3</td><td>16.000</td><td>300</td><td>10</td><td>0,01</td><td>980</td><td>675</td></tr></tbody></table>
+<p>Tăng λ đến khi vừa kho, được λ ≈ <b>553k mỗi m² mỗi năm</b>. Đó là giá bóng của diện tích. Ai cho thuê thêm dưới mức này thì nên thuê. Với giới hạn vốn tồn kho trung bình, dùng cùng cách, thay 2λf<sub>i</sub> bằng λ nhân đơn giá.</p>
+<h2>Gộp tồn kho để giảm rủi ro</h2>
+<p class="ct">SS gộp ≈ SS một điểm × √n</p>
+<p>Chín cửa hàng, mỗi nơi 40 thùng an toàn, tổng 360. Gộp về một kho chỉ cần 40 × √9 = <b>120</b>. Lý do: nơi bán chạy bù nơi bán chậm. Đổi lại, kho xa khách hơn. Nhu cầu các nơi càng tăng giảm cùng nhau thì lợi ích càng giảm.</p>
+<div class="nho"><h3>Gộp không cần dời kho</h3><p>Để hàng chậm ở kho trung tâm, cho các cửa hàng chuyển hàng lẫn nhau, hoặc hoãn khâu hoàn thiện đến khi biết khách chọn mẫu nào. Tất cả đều là gộp rủi ro.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>d = 40, σ = 10, R = 7, L = 3, z = 1,65. Tính SS và S.</summary><p>SS = 1,65 × 10 × √10 = 52,2. S = 400 + 52,2 ≈ 452.</p></details>
+<details><summary>σ<sub>L</sub> = 50, Q = 400, G(1,28) = 0,0475. Fill rate?</summary><p>Thiếu 2,375 mỗi chu kỳ. Fill rate = 1 − 2,375 ÷ 400 = 99,4%, dù CSL chỉ 90%.</p></details>
+
+<div class="end"><button class="mk" data-n="12">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-11">Bài trước: Tối ưu tồn kho</a><a href="#bai-13">Bài tiếp: Mua hàng và chọn nhà cung cấp</a></div></article>
+<article id="bai-13"><header class="top" style="--c:#7fb2ff"><p class="ln"><i>13</i>Tồn kho và sản xuất</p><h1>Mua hàng và chọn nhà cung cấp</h1><p class="q">Giá thấp có thật sự rẻ?</p><p>Sách trang 92–97</p></header>
+<p>Sợi chỉ xuyên suốt bài này là <b>tổng chi phí</b>. Hãy phán xét quyết định mua bằng mọi khoản nó khiến công ty phải chi, không phải bằng giá trên báo giá.</p>
+<h2>Có nên lấy chiết khấu?</h2>
+<p class="ct">TC = D·p + (D/Q)·S + (Q/2)·h·p</p>
+<ol><li>Với mỗi mức giá, tính EOQ.</li><li>EOQ nằm trong khoảng thì dùng. Thấp hơn khoảng thì lấy mốc nhỏ nhất được hưởng giá đó.</li><li>So tổng chi phí, chọn thấp nhất.</li></ol>
+<div class="vd"><h3>Ví dụ: bột mì, ba mức giá</h3><p>D = 10.000 bao, S = 500k, h = 20% mỗi năm.</p>
+<table class="stack"><thead><tr><th>Mức đặt</th><th>Giá</th><th>EOQ</th><th>Q tốt nhất</th><th>Đặt + giữ</th><th>Tổng (triệu)</th></tr></thead><tbody><tr><td>Dưới 1.000</td><td>50k</td><td>1.000</td><td>999</td><td>10,0 tr</td><td>510,0</td></tr><tr><td>1.000–2.999</td><td>48k</td><td>1.021</td><td>1.021</td><td>9,8 tr</td><td>489,8</td></tr><tr class="hi"><td>Từ 3.000</td><td>47k</td><td>1.031</td><td>3.000</td><td>15,8 tr</td><td>485,8</td></tr></tbody></table><p>Đặt 3.000 bao. Chi phí kho tăng 6 triệu, nhưng tiền mua giảm 10 triệu. Trước khi chốt, hỏi thêm: có chỗ chứa không, bột có hết hạn không, tiền có rảnh không?</p></div>
+<h2>Chia lượng mua cho nhiều nhà cung cấp</h2>
+<div class="vd"><h3>Ví dụ: cần 10.000 hộp, lỗi trung bình không quá 2%</h3>
+<table class="stack"><thead><tr><th>NCC</th><th>Giá</th><th>Công suất</th><th>Phí cố định</th><th>Tỷ lệ lỗi</th></tr></thead><tbody><tr><td>N1</td><td>40k</td><td>7.000</td><td>15 tr</td><td>3%</td></tr><tr><td>N2</td><td>43k</td><td>6.000</td><td>8 tr</td><td>1%</td></tr><tr><td>N3</td><td>46k</td><td>9.000</td><td>4 tr</td><td>0,5%</td></tr><tr><td>N4</td><td>38k</td><td>4.000</td><td>30 tr</td><td>6%</td></tr></tbody></table>
+<p>Ai được chọn phải nhận ít nhất 2.000 hộp. Đây là khuôn ở bài 4: biến nhị phân, phí cố định, đơn tối thiểu, cộng ràng buộc chất lượng.</p>
+<p><b>Tối ưu:</b> 5.000 từ N1 và 5.000 từ N2, tổng <b>438 triệu</b>, lỗi đúng 2%. Mua từ giá thấp lên (N4 rồi N1) tốn 437 triệu nhưng lỗi 4,2%, gấp đôi mức cho phép.</p>
+<p><b>Giá của yêu cầu:</b> nới lên 2,5%, kế hoạch thành 7.000 và 3.000, còn 432 triệu. Vậy tiêu chuẩn 2% đang tốn 6 triệu mỗi năm. Con số này giúp bộ phận mua hàng và chất lượng nói chuyện dễ hơn.</p></div>
+<h2>Tổng chi phí sở hữu (TCO)</h2>
+<p>Gồm giá mua, cước, bảo hiểm, thuế nhập khẩu (bốn khoản này là <b>landed cost</b>), hàng đang trên đường, tồn kho an toàn, chi phí lỗi, quản lý và rủi ro.</p>
+<div class="vd"><h3>Ví dụ: mua trong nước hay nhập khẩu?</h3><p>Dùng 500 cái mỗi tuần (26.000 mỗi năm), σ tuần = 50, chi phí giữ 25%, z = 1,65. Trong nước giá 120k, cước 3k, 1 tuần. Nhập khẩu giá 95k, thuế 10%, cước 10k, 9 tuần.</p>
+<table><thead><tr><th></th><th>Trong nước</th><th>Nhập khẩu</th></tr></thead><tbody><tr><td>Landed cost</td><td>123,0k</td><td>114,5k</td></tr><tr><td>Hàng trên đường</td><td>500</td><td>4.500</td></tr><tr><td>Tồn kho an toàn</td><td>83</td><td>248</td></tr><tr><td>Giữ hàng mỗi năm</td><td>17,9 tr</td><td>135,9 tr</td></tr><tr class="hi"><td>Tổng mỗi cái</td><td>123,7k</td><td>119,7k</td></tr></tbody></table><p>Báo giá chênh 25k, thực tế chỉ còn 4k. Hơn 80% lợi thế đã biến mất, mà chưa tính trễ hàng, lỗi mốt hay gián đoạn.</p></div>
+<h2>Một hay hai nguồn cung?</h2>
+<p>Coi nguồn thứ hai là bảo hiểm. Giả sử mỗi năm 10% khả năng xảy ra sự cố (triệu đồng):</p>
+<table><thead><tr><th></th><th>Một nguồn</th><th>Hai nguồn</th></tr></thead><tbody><tr><td>Chi phí nền</td><td>2.000</td><td>2.150</td></tr><tr><td>Thiệt hại khi sự cố</td><td>3.000</td><td>600</td></tr><tr><td>Kỳ vọng</td><td>2.300</td><td class="hi">2.210</td></tr><tr><td>Năm xảy ra sự cố</td><td>5.000</td><td class="hi">2.750</td></tr></tbody></table>
+<p>Điểm hòa vốn: 2.000 + 3.000p = 2.150 + 600p, nên p = 6,25%. Dưới mức đó, một nguồn rẻ hơn về trung bình. Khi ấy câu hỏi là công ty có chịu nổi một năm 5.000 hay không.</p>
+<h2>Tự làm hay mua?</h2>
+<p>So <b>toàn bộ</b> chi phí mua với chi phí <b>tăng thêm</b> khi tự làm. Công suất đang rảnh thì tự làm có lợi. Công suất có thể làm món lãi hơn thì phải cộng chi phí cơ hội, chính là giá bóng ở bài 3.</p>
+<div class="bay"><h3>Thước đo sai sinh ra quyết định sai</h3><p>Người mua chỉ bị chấm theo đơn giá sẽ chọn nhà cung cấp xa và rẻ, còn cước và tồn kho rơi vào ngân sách phòng khác. Hãy để mua hàng, logistics và tài chính cùng ký vào một công thức tổng chi phí.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Giá 5, thuế 10%, cước 0,4. Tuần dùng 500, đi 6 tuần, giữ hàng 20%. Landed cost và chi phí hàng trên đường mỗi năm?</summary><p>5,5 + 0,4 = 5,9. Trên đường 3.000 cái, trị giá 17.700, nhân 20% = 3.540.</p></details>
+<details><summary>Kể ba chi phí có thể tăng khi chuyển sang nhà cung cấp xa và rẻ hơn.</summary><p>Ví dụ: cước và thuế, hàng trên đường và tồn kho an toàn, hàng lỗi, giao gấp, lỗi thời, rủi ro gián đoạn.</p></details>
+
+<div class="end"><button class="mk" data-n="13">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-12">Bài trước: Chính sách tồn kho</a><a href="#bai-14">Bài tiếp: Hoạch định sản xuất tổng hợp</a></div></article>
+<article id="bai-14"><header class="top" style="--c:#7fb2ff"><p class="ln"><i>14</i>Tồn kho và sản xuất</p><h1>Hoạch định sản xuất tổng hợp</h1><p class="q">Làm trước để trữ hay tăng ca?</p><p>Sách trang 98–102</p></header>
+<p>Ở đây các tháng nối với nhau: quyết định tháng Ba giới hạn tháng Tư. <b>Hoạch định tổng hợp</b> (aggregate planning) chọn sản lượng, lao động và tồn kho cho cả chuỗi tháng cùng lúc.</p>
+<h2>Hai thái cực</h2>
+<ul><li><b>Level (đều tay):</b> tháng nào cũng làm như nhau, dùng kho để hấp thụ dao động. Ổn định cho công nhân, tốn tiền trữ.</li><li><b>Chase (đuổi theo nhu cầu):</b> cần bao nhiêu làm bấy nhiêu. Kho thấp, tốn tăng ca, tuyển và cho nghỉ.</li></ul><p>Lời giải tối ưu hầu như luôn là pha trộn.</p>
+<h2>Sợi dây nối các tháng</h2>
+<p class="ct">I<sub>t</sub> = I<sub>t−1</sub> + P<sub>t</sub> − D<sub>t</sub></p>
+<p>Tồn cuối = tồn đầu + làm ra − bán. Đây vẫn là cân bằng dòng chảy ở bài 5, chỉ đổi từ không gian sang thời gian.</p>
+<p class="ct">Tối thiểu Σ (c<sub>R</sub>R<sub>t</sub> + c<sub>O</sub>O<sub>t</sub> + c<sub>I</sub>I<sub>t</sub>)<br>I<sub>t</sub> = I<sub>t−1</sub> + R<sub>t</sub> + O<sub>t</sub> − D<sub>t</sub><br>R<sub>t</sub> ≤ công suất thường, &nbsp; O<sub>t</sub> ≤ trần tăng ca, &nbsp; I<sub>t</sub> ≥ 0</p>
+<div class="vd"><h3>Ví dụ: chuẩn bị cho tháng cao điểm</h3><p>Công suất thường 400 thùng mỗi tháng (50k mỗi thùng), tăng ca tối đa 80 (70k), giữ hàng 5k mỗi thùng mỗi tháng.</p>
+<table><thead><tr><th>Tháng</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>Nhu cầu</td><td>300</td><td>350</td><td>700</td><td>250</td></tr><tr><td>Làm thường</td><td>400</td><td>400</td><td>400</td><td>250</td></tr><tr><td>Tăng ca</td><td>0</td><td>70</td><td>80</td><td>0</td></tr><tr><td>Tồn cuối</td><td>100</td><td>220</td><td>0</td><td>0</td></tr></tbody></table>
+<p>Tháng 3 thiếu 300 thùng. Làm trước một tháng tốn 5k, tăng ca tốn thêm 20k, nên mô hình làm trước hết công suất rảnh (100 và 50). Còn thiếu 150: tăng ca tháng 3 tối đa 80, phần còn lại tăng ca ngay từ tháng 2 và trữ một tháng. Tổng <b>84,6 triệu</b>.</p></div>
+<h2>Khi số công nhân cũng là quyết định</h2>
+<div class="vd"><h3>Ví dụ: tuyển, cho nghỉ hay trữ hàng?</h3><p>Nhu cầu 1.000, 1.200, 1.600, 1.000 thùng. Mỗi người làm 100 thùng, lương 10 triệu mỗi tháng. Tuyển tốn 5 triệu, cho nghỉ tốn 7 triệu, giữ hàng 10k mỗi thùng mỗi tháng. Đang có 10 người.</p>
+<table class="stack"><thead><tr><th>Kế hoạch</th><th>Số người</th><th>Tổng (triệu)</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Chase</td><td>10, 12, 16, 10</td><td>552</td><td>Tuyển 6, nghỉ 6</td></tr><tr><td>Level</td><td>13, 13, 13, 13</td><td>547</td><td>Dư 400 thùng cuối kỳ</td></tr><tr class="hi"><td>Tối ưu</td><td>12, 13, 13, 10</td><td>521</td><td>Trữ trước, giảm người tháng cuối</td></tr></tbody></table>
+<p>Giữ thêm 3 người ở tháng 4 tốn 30 triệu lương và 3 triệu giữ hàng. Vì vậy nếu chi phí cho nghỉ vượt 11 triệu mỗi người, giữ người lại sẽ rẻ hơn. Mô hình chỉ thấy chi phí bạn khai báo. Tinh thần đội ngũ và tay nghề mất đi là phần bạn phải tự cân.</p></div>
+<h2>Từ kế hoạch xuống lịch</h2>
+<p>Làm từ trên xuống: kế hoạch tổng hợp theo tháng và nhóm hàng, rồi lịch sản xuất chính theo tuần, rồi thứ tự chạy máy theo ngày. Mỗi mô hình nhỏ vừa đủ để hiểu. Khi mỗi lần chạy máy có phí khởi động, bạn cần biến nhị phân và chuyển sang bài toán cỡ lô ở bài 15.</p>
+<h2>Tự kiểm tra</h2>
+<details><summary>Nhu cầu 200, 500, 300. Công suất 350 (50k), tăng ca 70k, giữ 5k. Kế hoạch rẻ nhất?</summary><p>Tháng 2 thiếu 150. Tháng 1 rảnh đúng 150, nên làm 350, 350, 300 và không tăng ca. Chi phí 1.000 × 50 + 150 × 5 = 50.750k.</p></details>
+<details><summary>Vì sao cần I<sub>t</sub> ≥ 0?</summary><p>Để không nợ hàng khách. Muốn cho phép giao trễ thì để tồn kho âm, kèm chi phí phạt.</p></details>
+
+<div class="end"><button class="mk" data-n="14">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-13">Bài trước: Mua hàng và chọn nhà cung cấp</a><a href="#bai-15">Bài tiếp: Cỡ lô và lịch sản xuất</a></div></article>
+<article id="bai-15"><header class="top" style="--c:#7fb2ff"><p class="ln"><i>15</i>Tồn kho và sản xuất</p><h1>Cỡ lô và lịch sản xuất</h1><p class="q">Chạy món nào trước, mỗi lô bao nhiêu?</p><p>Sách trang 103–109</p></header>
+<h2>Cỡ lô khi nhu cầu lên xuống</h2>
+<div class="vd"><h3>Ví dụ: sáu tuần, khởi động 150k, giữ 1k mỗi thùng mỗi tuần</h3>
+<table><thead><tr><th>Tuần</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Cần</td><td>50</td><td>80</td><td>20</td><td>150</td><td>40</td><td>60</td></tr></tbody></table>
+<div class="bars"><p style="--v:100%"><span>Mỗi tuần một lô (lot-for-lot)</span><b>900k</b></p><p style="--v:82%"><span>Hai tuần một lô</span><b>740k</b></p><p style="--v:68%"><span>Silver-Meal</span><b>610k</b></p><p class="best" style="--v:64%"><span>Wagner-Whitin (tối ưu)</span><b>580k</b></p></div>
+<p>Tối ưu: tuần 1 làm 150 (đủ tuần 1–3), tuần 4 làm 250 (đủ tuần 4–6). Khởi động 300k, giữ hàng 80 + 40 + 40 + 120 = 280k.</p></div>
+<ul><li><b>Wagner-Whitin</b> luôn tối ưu. Nó dựa trên nhận xét: không khởi động lô mới khi còn hàng cũ, nên mỗi lô phủ trọn một số tuần liên tiếp. Sau đó tính dần từ tuần đầu, cách làm gọi là quy hoạch động.</li><li><b>Silver-Meal</b> là mẹo nhanh: kéo dài lô chừng nào chi phí trung bình mỗi tuần còn giảm. Ở đây: 150 → 115 → 90 → 180, nên dừng ở 3 tuần.</li></ul>
+<h2>MRP: từ sản phẩm ra linh kiện</h2>
+<p>Ba bước cho từng món, đi dần xuống định mức nguyên vật liệu (bill of materials): <b>trừ tồn</b> (net), <b>chọn cỡ lô</b>, <b>lùi theo lead time</b> (offset).</p>
+<div class="vd"><h3>Ví dụ: 100 hộp quà cho tuần 6</h3><p>Mỗi hộp quà gồm 4 gói bánh và 1 hộp thiếc.</p>
+<table class="stack"><thead><tr><th>Món</th><th>Cần</th><th>Tồn</th><th>Thiếu</th><th>Lead time</th><th>Phát lệnh</th></tr></thead><tbody><tr><td>Hộp quà</td><td>100, tuần 6</td><td>10</td><td>90</td><td>1 tuần</td><td>90 ở tuần 5</td></tr><tr><td>Gói bánh</td><td>4 × 90 = 360, tuần 5</td><td>40</td><td>320</td><td>1 tuần</td><td>320 ở tuần 4</td></tr><tr><td>Hộp thiếc</td><td>90, tuần 5</td><td>0</td><td>90</td><td>3 tuần</td><td>90 ở tuần 2</td></tr></tbody></table></div>
+<p>Điểm yếu của MRP cổ điển: giả định công suất vô hạn. Phải kiểm tra xem máy có làm kịp không.</p>
+<h2>Xếp thứ tự trên một máy</h2>
+<div class="w" id="w-sch"></div>
+<ul><li><b>FCFS</b>, đến trước làm trước: công bằng, không tối ưu gì cả.</li><li><b>SPT</b>, việc ngắn trước: chắc chắn cho thời gian lưu trung bình thấp nhất, nên ít hàng dở dang nhất.</li><li><b>EDD</b>, hạn gần trước: chắc chắn cho độ trễ lớn nhất nhỏ nhất.</li><li><b>Moore-Hodgson</b>: ít đơn trễ nhất. Bắt đầu từ EDD, hễ bị trễ thì đẩy việc dài nhất xuống cuối.</li></ul>
+<div class="nho"><h3>Ý chính</h3><p>Không có lịch tốt nhất, chỉ có lịch tốt nhất <em>cho một mục tiêu</em>. Thống nhất mục tiêu trước rồi hãy tranh luận thứ tự.</p></div>
+<h2>Hai máy nối tiếp: quy tắc Johnson</h2>
+<ol><li>Tìm thời gian ngắn nhất trong tất cả việc còn lại, ở cả hai máy.</li><li>Nằm ở máy 1 thì xếp việc đó sớm nhất có thể. Nằm ở máy 2 thì xếp muộn nhất có thể.</li><li>Bỏ việc đó ra, lặp lại.</li></ol>
+<div class="vd"><h3>Ví dụ: nướng rồi đóng gói (giờ)</h3><p>A (4, 3), B (2, 6), C (7, 5), D (6, 2), E (3, 7). B có 2 giờ ở máy 1: xếp đầu. D có 2 giờ ở máy 2: xếp cuối. E có 3 giờ ở máy 1: xếp thứ hai. A có 3 giờ ở máy 2: xếp thứ tư. C ở giữa.</p><p>Thứ tự <b>B, E, C, A, D</b> xong sau <b>25 giờ</b>. Thứ tự A, B, C, D, E mất 29 giờ.</p></div>
+<p>Từ ba máy trở lên không còn quy tắc đơn giản. Khi đó dùng MILP với ràng buộc “hoặc i trước j, hoặc j trước i”, hoặc CP-SAT của OR-Tools.</p>
+<h2>Chuyển đổi sản phẩm là bài toán định tuyến trá hình</h2>
+<div class="vd"><h3>Ví dụ: bốn vị kem (phút vệ sinh)</h3><table><thead><tr><th>Từ \ Sang</th><th>Vani</th><th>Dâu</th><th>Trà xanh</th><th>Socola</th></tr></thead><tbody><tr><td>Vani</td><td>·</td><td>8</td><td>20</td><td>30</td></tr><tr><td>Dâu</td><td>15</td><td>·</td><td>12</td><td>25</td></tr><tr><td>Trà xanh</td><td>35</td><td>25</td><td>·</td><td>15</td></tr><tr><td>Socola</td><td>50</td><td>45</td><td>40</td><td>·</td></tr></tbody></table><p>Từ nhạt đến đậm: 8 + 12 + 15 = <b>35 phút</b>. Thứ tự tệ nhất mất 110 phút. Nếu chạy lặp vòng, cộng thêm 50 phút từ socola về vani.</p></div>
+<p>Sản phẩm là “thành phố”, thời gian vệ sinh là “khoảng cách”. Khác TSP ở hai điểm: chiều đi và về khác nhau, và một lượt chạy là đường mở chứ không phải vòng kín.</p>
+<h2>Tự kiểm tra</h2>
+<details><summary>Cần 40, 60, 30, 70 trong 4 tuần; khởi động 100, giữ 1. Kế hoạch rẻ nhất?</summary><p>Làm 130 ở tuần 1 và 70 ở tuần 4: 200 + 60 + 60 = 320. Mỗi tuần một lô tốn 400.</p></details>
+<details><summary>Bốn việc 7, 3, 5, 2 giờ. Thời gian lưu trung bình theo thứ tự đến và theo SPT?</summary><p>Theo thứ tự đến: (7 + 10 + 15 + 17) ÷ 4 = 12,25. SPT: (2 + 5 + 10 + 17) ÷ 4 = 8,5, giảm khoảng 31%.</p></details>
+<div class="end"><button class="mk" data-n="15">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-14">Bài trước: Hoạch định sản xuất tổng hợp</a><a href="#bai-16">Bài tiếp: Tối ưu khi tương lai bất định</a></div></article>
+<article id="bai-16"><header class="top" style="--c:#ff8f78"><p class="ln"><i>16</i>Bất định và thực hành</p><h1>Tối ưu khi tương lai bất định</h1><p class="q">Quyết định thế nào khi chưa biết nhu cầu?</p><p>Sách trang 111–116</p></header>
+<h2>Cái bẫy của số trung bình</h2>
+<div class="vd"><h3>Ví dụ: hộp quà Tết</h3><p>Vốn 60k, bán 150k, thanh lý 20k. Nhu cầu: thấp 500 (xác suất 0,3), vừa 800 (0,5), cao 1.200 (0,2). Trung bình 790 hộp.</p><p>Lập kế hoạch theo trung bình: làm 790, lãi 790 × 90 = <b>71.100k</b>. Nghe rất đẹp, nhưng tính qua từng kịch bản, lãi kỳ vọng chỉ là <b>59.790k</b>. Khi bán chậm, bạn lỗ trọn phần thừa. Khi bán chạy, bạn không có hàng để bán. Rủi ro xuống thì nhận đủ, cơ hội lên thì bị chặn.</p></div>
+<h2>Lập kế hoạch theo kịch bản</h2>
+<div class="scroll"><table><thead><tr><th>Sản xuất</th><th>Thấp 0,3</th><th>Vừa 0,5</th><th>Cao 0,2</th><th>Kỳ vọng</th><th>Tiếc nuối lớn nhất</th></tr></thead><tbody><tr><td>500</td><td>45.000</td><td>45.000</td><td>45.000</td><td>45.000</td><td>63.000</td></tr><tr class="hi"><td>800</td><td>33.000</td><td>72.000</td><td>72.000</td><td>60.300</td><td>36.000</td></tr><tr><td>1.000</td><td>25.000</td><td>64.000</td><td>90.000</td><td>57.500</td><td>20.000</td></tr><tr><td>1.200</td><td>17.000</td><td>56.000</td><td>108.000</td><td>54.700</td><td>28.000</td></tr></tbody></table></div>
+<h2>Ba cách chọn, ba tính cách</h2>
+<ul><li><b>Kỳ vọng cao nhất:</b> làm 800. Hợp với quyết định lặp lại nhiều lần, vì may rủi bù nhau.</li><li><b>Maximin:</b> chọn phương án có trường hợp xấu nhất tốt nhất, làm 500. Chắc chắn được 45.000, nhưng bỏ đi 15.300 kỳ vọng.</li><li><b>Tiếc nuối nhỏ nhất</b> (minimax regret): tiếc nuối là phần thua so với lựa chọn tốt nhất nếu biết trước. Khoảng 985 hộp cho tiếc nuối lớn nhất chỉ 19.400.</li></ul>
+<p><b>Tối ưu bền vững</b> (robust optimization) là họ hàng gần: không cần xác suất, chỉ cần biết số liệu nằm trong khoảng nào, rồi tìm phương án chịu được cả khoảng đó.</p>
+<h2>Quyết định trước, ứng biến sau</h2>
+<p>Có quyết định phải chốt trước (sản xuất bao nhiêu), có quyết định làm sau khi biết nhu cầu (giao gấp, thanh lý). Nhóm sau gọi là <b>recourse</b>. Mô hình <b>hai giai đoạn</b> chọn một phương án ban đầu, kèm một bộ ứng biến cho mỗi kịch bản:</p>
+<p class="ct">Tối đa: −chi phí(x) + Σ<sub>s</sub> p<sub>s</sub> × lợi ích(y<sub>s</sub>)</p>
+<p>Càng ứng biến được nhiều, bạn càng ít phải đánh cược vào một tương lai. Mô hình này cho biết từng loại linh hoạt đáng giá bao nhiêu.</p>
+<h2>Thông tin đáng bao nhiêu tiền?</h2>
+<ul><li><b>EVPI</b>, giá trị của thông tin hoàn hảo. Nếu biết trước, lãi kỳ vọng là 790 × 90 = 71.100. EVPI = 71.100 − 60.300 = <b>10.800k</b>. Đừng trả hơn số này cho bất kỳ dự báo nào.</li><li><b>VSS</b>, lợi ích của việc tính đến bất định: 60.300 − 59.790 = <b>510k</b>. Ở đây nhỏ vì 790 gần 800. Khi có phí cố định lớn hoặc phạt nặng, VSS thường lớn hơn nhiều.</li></ul>
+<h2>Mô phỏng Monte Carlo</h2>
+<p>Tối ưu tìm quyết định, mô phỏng thử sức quyết định đó qua hàng nghìn tương lai ngẫu nhiên. Trong Excel: <code>=NORM.INV(RAND(), 100, 20)</code> sinh nhu cầu một ngày.</p>
+<p>Ở bài 11, ROP 466 thùng nhắm tới 5% chu kỳ hết hàng, với lead time đúng 4 ngày. Thử xem điều gì xảy ra khi nhà cung cấp lúc sớm lúc muộn.</p>
+<div class="w" id="w-mc"></div>
+<div class="nho"><h3>Điều cần nhớ</h3><p>Lead time dao động là thủ phạm hết hàng hay bị bỏ quên. Nhiều hệ thống chỉ lưu một con số lead time cho mỗi nhà cung cấp. Chỉ cần đo độ dao động thật là đã giải thích được nhiều vụ hết hàng từng đổ lỗi cho dự báo.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Nhu cầu 100 hoặc 200, khả năng như nhau. Vốn 5, bán 10, thanh lý 2. Đặt 100 hay 200? EVPI?</summary><p>Đặt 100: lãi 500. Đặt 200: 200 hoặc 1.000, kỳ vọng 600. Chọn 200. Biết trước: 0,5 × 500 + 0,5 × 1.000 = 750. EVPI = 150.</p></details>
+<details><summary>Trong ví dụ hộp quà, lãi kỳ vọng hụt 11.310k so với kế hoạch. Mất ở đâu?</summary><p>Chủ yếu ở kịch bản thấp: thừa 290 hộp, mỗi hộp vốn 60k chỉ thu lại 20k. Kịch bản cao không bù được vì chỉ có 790 hộp để bán.</p></details>
+
+<div class="end"><button class="mk" data-n="16">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-15">Bài trước: Cỡ lô và lịch sản xuất</a><a href="#bai-17">Bài tiếp: Carbon trong chuỗi cung ứng</a></div></article>
+<article id="bai-17"><header class="top" style="--c:#ff8f78"><p class="ln"><i>17</i>Bất định và thực hành</p><h1>Carbon trong chuỗi cung ứng</h1><p class="q">Giảm phát thải nào trước, tốn bao nhiêu?</p><p>Sách trang 117–121</p></header>
+<h2>Đo phát thải</h2>
+<p class="ct">Phát thải = Hoạt động × Hệ số phát thải</p>
+<p>Với vận tải, hoạt động là tấn-km. Tính trên mỗi tấn-km, đường sắt và đường thủy thấp hơn đường bộ nhiều, hàng không cao hơn nhiều. Với kho và nhà máy, hoạt động là năng lượng tiêu thụ.</p>
+<table class="stack"><thead><tr><th>Phạm vi</th><th>Gồm</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Scope 1</td><td>Phát thải trực tiếp</td><td>Xe tải, lò hơi của công ty</td></tr><tr><td>Scope 2</td><td>Năng lượng mua vào</td><td>Điện cho kho lạnh</td></tr><tr><td>Scope 3</td><td>Phần còn lại của chuỗi</td><td>Hàng mua, nhà xe thuê ngoài</td></tr></tbody></table>
+<p>Với phần lớn công ty ngoài công nghiệp nặng, Scope 3 lớn nhất, và đó đúng là nơi quyết định chuỗi cung ứng tác động.</p>
+<h2>Ba cách đưa carbon vào mô hình</h2>
+<ul><li><b>Giá carbon:</b> cộng giá × số tấn CO₂ vào chi phí.</li><li><b>Trần carbon:</b> thêm ràng buộc. Giá bóng của trần là chi phí của tấn CO₂ cuối cùng giảm được.</li><li><b>Đường đánh đổi:</b> giải với nhiều mức trần và đưa cả đường cong cho lãnh đạo.</li></ul>
+<p>Giá cho biết chi phí nhưng chỉ đoán được mức phát thải. Trần bảo đảm mức phát thải và cho biết chi phí. Nếu cam kết của công ty tính bằng tấn, hãy dùng trần.</p>
+<h2>Đường cong giảm thải</h2>
+<div class="vd"><h3>Ví dụ: chuyển từ đường bộ sang đường sắt (số minh họa)</h3>
+<table class="stack"><thead><tr><th>Tuyến</th><th>Tấn/tháng</th><th>Bộ</th><th>Sắt</th></tr></thead><tbody><tr><td>HCM–Hà Nội</td><td>300</td><td>2.000k, 130 kg CO₂</td><td>2.090k, 40 kg CO₂</td></tr><tr><td>HCM–Đà Nẵng</td><td>200</td><td>1.100k, 70 kg CO₂</td><td>1.280k, 30 kg CO₂</td></tr></tbody></table>
+<p>Chi phí giảm một tấn CO₂: tuyến dài 90k ÷ 0,09 = <b>1 triệu</b>; tuyến ngắn 180k ÷ 0,04 = <b>4,5 triệu</b>.</p>
+<table><thead><tr><th>Kế hoạch</th><th>Chi phí</th><th>CO₂</th></tr></thead><tbody><tr><td>Toàn đường bộ</td><td>820 tr</td><td>53 tấn</td></tr><tr><td>Chuyển Hà Nội</td><td>847 tr</td><td>26 tấn</td></tr><tr><td>Chuyển cả hai</td><td>883 tr</td><td>18 tấn</td></tr></tbody></table><p>Bước một giảm hơn một nửa CO₂ với chi phí tăng 3,3%. Hình dạng này rất điển hình: vài bước đầu rẻ, vài phần trăm cuối cực đắt.</p></div>
+<div class="nho"><h3>Ý chính</h3><p>Giảm theo thứ tự chi phí trên mỗi tấn CO₂. Không có đường cong này, công ty hay bắt đầu bằng những việc dễ thấy mà đắt.</p></div>
+<h2>Đòn bẩy ngoài phương tiện</h2>
+<ul><li><b>Chất đầy xe:</b> từ 60% lên 85% tải giảm 1 − 60/85 ≈ 29% số chuyến.</li><li><b>Mạng lưới kho:</b> vị trí kho quyết định quãng đường của mọi thùng hàng.</li><li><b>Dự báo và tồn kho:</b> ít hết hàng thì ít phải gửi máy bay.</li><li><b>Nguồn cung:</b> phát thải sản xuất có khi lớn hơn cả vận chuyển.</li><li><b>Thu hồi, tái dùng:</b> thiết kế dòng ngược bằng mô hình luồng ở bài 6.</li></ul>
+<p>Nên bắt đầu từ việc vừa giảm chi phí vừa giảm CO₂: xe đầy hơn, tuyến ngắn hơn, ít giao gấp hơn.</p>
+<div class="bay"><h3>Hai bẫy</h3><ul><li><b>Dời chứ không giảm.</b> Bán đội xe rồi thuê ngoài chuyển phát thải từ Scope 1 sang Scope 3, bầu khí quyển không thấy khác gì.</li><li><b>Giảm chỗ này, tăng chỗ kia.</b> Cắt vận chuyển nhưng xây thêm kho, trữ thêm hàng. Hãy đưa mọi nguồn lớn vào mô hình, và dùng cùng bộ hệ số cho cả hiện trạng lẫn phương án.</li></ul></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Xe tải: 80 mỗi tấn, 64 kg CO₂. Tàu: 86 mỗi tấn, 24 kg. Giá carbon nào làm tàu rẻ hơn?</summary><p>Đắt hơn 6, giảm 0,040 tấn. 6 ÷ 0,04 = 150 mỗi tấn CO₂.</p></details>
+
+<div class="end"><button class="mk" data-n="17">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-16">Bài trước: Tối ưu khi tương lai bất định</a><a href="#bai-18">Bài tiếp: Giải bằng Excel và Python</a></div></article>
+<article id="bai-18"><header class="top" style="--c:#ff8f78"><p class="ln"><i>18</i>Bất định và thực hành</p><h1>Giải bằng Excel và Python</h1><p class="q">Dùng công cụ nào, bấm vào đâu?</p><p>Sách trang 122–128</p></header>
+<h2>Excel Solver</h2>
+<p>Bật một lần: File → Options → Add-ins → Excel Add-ins → Go → chọn Solver Add-in. Solver sẽ nằm ở thẻ Data.</p>
+<table><thead><tr><th>Ô</th><th>Nội dung (bài Bánh Mộc)</th></tr></thead><tbody><tr><td>B2, B3</td><td>Để trống: số bánh quy, số bông lan</td></tr><tr><td>B5</td><td><code>=30*B2+50*B3</code></td></tr><tr><td>B7</td><td><code>=B2+2*B3</code> (giờ trộn)</td></tr><tr><td>B8</td><td><code>=3*B2+2*B3</code> (giờ nướng)</td></tr></tbody></table>
+<ol><li>Set Objective: B5, chọn Max.</li><li>By Changing Variable Cells: B2:B3.</li><li>Thêm ràng buộc B7 &lt;= 80 và B8 &lt;= 120.</li><li>Chọn Make Unconstrained Variables Non-Negative.</li><li>Chọn <b>Simplex LP</b>, bấm Solve. Kết quả 20, 30 và 2.100.</li><li>Ở hộp kết quả, chọn <b>Sensitivity</b> để lấy giá bóng và khoảng hiệu lực.</li></ol>
+<p>Biến nguyên thêm ràng buộc kiểu <code>int</code>, nhị phân là <code>bin</code>. Khi đó không có báo cáo Sensitivity. Hãy đổi một đầu vào rồi giải lại để so sánh.</p>
+<div class="bay"><h3>Hai bẫy của Solver</h3><ul><li>Để nguyên GRG Nonlinear cho bài tuyến tính: chậm hơn và có thể dừng ở điểm chưa tối ưu.</li><li>Ép Solver giải mô hình hàng nghìn biến. Đó là lúc chuyển sang Python.</li></ul></div>
+<h2>Python với PuLP</h2>
+<p>Cài đặt (sách dùng PuLP 4.0, cần Python 3.12 trở lên):</p>
+<pre><code>pip install "pulp[highs]"</code></pre>
+<h3>Mô hình đầu tiên</h3>
+<pre><code>from pulp import LpProblem, LpMaximize, LpSolveStatus, HiGHS, value
+
+m = LpProblem("banh_moc", LpMaximize)
+x = m.add_variable("quy", lowBound=0)
+y = m.add_variable("bong_lan", lowBound=0)
+
+m += 30*x + 50*y                     # mục tiêu
+m += x + 2*y &lt;= 80, "gio_tron"       # ràng buộc
+m += 3*x + 2*y &lt;= 120, "gio_nuong"
+
+kq = m.solve(HiGHS(msg=False))
+if kq.status == LpSolveStatus.Optimal:
+    print(value(x), value(y), value(m.objective))  # 20 30 2100
+    for c in m.constraints():
+        print(c.name, c.pi, c.slack)               # giá bóng, phần dư</code></pre>
+<p>Đoạn code đọc gần như công thức ở bài 1. Luôn kiểm tra <code>status</code> trước khi dùng kết quả. Dấu của <code>c.pi</code> khác nhau giữa các solver và phiên bản, nên đừng suy diễn từ dấu. Nghi ngờ thì tăng vế phải lên 1, giải lại và so sánh.</p>
+<h3>Bài vận tải, dùng cho 6 tuyến hay 6.000 tuyến</h3>
+<pre><code>from pulp import LpProblem, LpMinimize, LpSolveStatus, HiGHS, lpSum, value
+
+cung = {"K1": 300, "K2": 250}
+cau  = {"V1": 200, "V2": 200, "V3": 150}
+phi  = {("K1","V1"): 10, ("K1","V2"): 6, ("K1","V3"): 9,
+        ("K2","V1"): 7,  ("K2","V2"): 4, ("K2","V3"): 8}
+
+m = LpProblem("van_tai", LpMinimize)
+x = {k: m.add_variable(f"x_{k[0]}_{k[1]}", lowBound=0) for k in phi}
+m += lpSum(phi[k]*x[k] for k in phi)
+for i in cung: m += lpSum(x[i,j] for j in cau) &lt;= cung[i]
+for j in cau:  m += lpSum(x[i,j] for i in cung) &gt;= cau[j]
+
+kq = m.solve(HiGHS(msg=False))
+assert kq.status == LpSolveStatus.Optimal
+for k in phi:
+    if value(x[k]) &gt; 0: print(k, value(x[k]))
+print("Tổng:", value(m.objective))   # 3850</code></pre>
+<p>Bài có nhiều lời giải cùng chi phí thì mỗi solver có thể trả một kế hoạch khác. Khi kiểm tra, hãy so giá trị mục tiêu và tính khả thi.</p>
+<h3>Đọc dữ liệu từ Excel</h3>
+<p>Đừng gõ số vào code. Dùng <code>pandas.read_excel</code> đọc các sheet cung, cầu, cước; kiểm tra trùng tuyến, ô trống, cước âm; giải; rồi ghi kế hoạch ra file mới. Tuyến thiếu trong bảng cước được hiểu là không có đường đi, nên hãy chắc đó là chủ ý chứ không phải quên nhập.</p>
+<h3>Nếu máy bạn có PuLP 3.x</h3>
+<ul><li>Tạo biến: <code>x = LpVariable("x", lowBound=0)</code></li><li>Giải: <code>m.solve(PULP_CBC_CMD(msg=False))</code></li><li>Kiểm tra: <code>LpStatus[m.status] == "Optimal"</code></li><li>Duyệt ràng buộc: <code>m.constraints.values()</code></li></ul>
+<h2>Chọn công cụ</h2>
+<table class="stack"><thead><tr><th>Công cụ</th><th>Hợp với</th><th>Giới hạn</th></tr></thead><tbody><tr><td>Excel Solver</td><td>Thử ý tưởng, mô hình nhỏ, chia sẻ</td><td>Chậm với mô hình lớn hoặc phi tuyến</td></tr><tr><td>PuLP</td><td>LP và MILP vừa đến lớn, chạy tự động</td><td>Cần Python cơ bản</td></tr><tr><td>OR-Tools</td><td>Định tuyến, xếp lịch, biến nguyên lớn</td><td>Khó học hơn</td></tr><tr><td>Gurobi, CPLEX</td><td>Mô hình công nghiệp lớn nhất</td><td>Bản quyền trả phí</td></tr></tbody></table>
+<div class="nho"><h3>Điều cần nhớ</h3><p>Công cụ thay được, cách lập mô hình thì giữ mãi. Bảng tính phải bấm lại mỗi lần; code chạy theo lịch với dữ liệu mới. Đó là khác biệt giữa một bài phân tích và một hệ thống hoạch định.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Kể hai dấu hiệu mô hình đã vượt quá Excel Solver.</summary><p>Có hàng nghìn biến hoặc ràng buộc, hoặc phải chạy tự động nhiều lần với dữ liệu mới.</p></details>
+<details><summary>Nếu thêm 1 giờ trộn (81 thay vì 80), code đầu tiên in ra lãi bao nhiêu?</summary><p>2.100 + 22,5 = 2.122,5k, đúng bằng giá bóng ở bài 3. Hãy thử.</p></details>
+
+<div class="end"><button class="mk" data-n="18">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-17">Bài trước: Carbon trong chuỗi cung ứng</a><a href="#bai-19">Bài tiếp: Đưa tối ưu hóa vào tổ chức</a></div></article>
+<article id="bai-19"><header class="top" style="--c:#ff8f78"><p class="ln"><i>19</i>Bất định và thực hành</p><h1>Đưa tối ưu hóa vào tổ chức</h1><p class="q">Vì sao mô hình đúng mà không ai dùng?</p><p>Sách trang 129–134</p></header>
+<p>Đa số dự án thất bại không vì toán. Chúng trả lời câu hỏi không ai sở hữu, dựa trên dữ liệu không ai tin.</p>
+<h2>Năm câu hỏi trước khi bắt đầu</h2>
+<ol><li><b>Quyết định nào</b> sẽ thay đổi?</li><li><b>Ai</b> đang ra quyết định đó, và họ có dùng kết quả không?</li><li><b>Bao lâu một lần?</b></li><li><b>“Tốt hơn” nghĩa là gì</b>, tính bằng tiền nếu được, và giới hạn nào thật sự cứng?</li><li><b>Sáu tháng sau</b>, làm sao biết dự án thành công?</li></ol>
+<p>Câu nào còn mơ hồ thì chưa nên làm. Mô hình không có chủ tạo ra báo cáo, mô hình có chủ tạo ra quyết định.</p>
+<h2>Dữ liệu là phần việc thật</h2>
+<ul><li>Con số có đúng nghĩa mô hình cần không? “Năng lực” là trên giấy hay thực đạt? “Nhu cầu” hay thật ra là doanh số?</li><li>Đơn vị có nhất quán không?</li><li>Có khớp không? Mô hình hiện trạng phải tái hiện chi phí năm ngoái, sai vài phần trăm.</li><li>Ai cập nhật từng con số về sau?</li></ul>
+<div class="nho"><h3>Nếu chỉ nhớ một lời khuyên</h3><p>Dựng <b>mô hình hiện trạng</b> (baseline) trước khi tối ưu bất cứ thứ gì. Nó kiểm tra dữ liệu, tạo lòng tin và là mốc so sánh công bằng cho mọi khoản tiết kiệm.</p></div>
+<h2>Sáu phép thử trước khi tin</h2>
+<ol><li>Tái hiện quá khứ.</li><li>Thử cực đoan: nhu cầu bằng 0, công suất vô hạn.</li><li>Đọc kế hoạch, không chỉ đọc tổng. Chuyện kỳ lạ thường là thiếu ràng buộc.</li><li>Hỏi người trong nghề: giá bóng có khớp nút thắt thật không?</li><li>Đổi đầu vào 5% xem khuyến nghị có lật không.</li><li>Mô phỏng qua nhiều tương lai.</li></ol>
+<h2>Trình bày cho lãnh đạo</h2>
+<ul><li>Mở đầu bằng quyết định và giá trị: “Mở kho Đà Nẵng, tiết kiệm khoảng 1,4 tỷ mỗi năm.”</li><li>So với hiện trạng, không so với số không.</li><li>Đưa vài lựa chọn: rẻ nhất, dịch vụ tốt nhất, cân bằng.</li><li>Giải thích bằng lời nghề: “mỗi giờ đóng gói thêm đáng 450k”.</li><li>Nói rõ mô hình bỏ qua điều gì.</li></ul>
+<div class="vd"><h3>Ví dụ: tính hiệu quả dự án</h3><p>Chi ban đầu 400 triệu. Lợi ích 900 triệu mỗi năm, bảo trì 100 triệu, ròng 800. Hoàn vốn 400 ÷ 800 × 12 = <b>6 tháng</b>. Giá trị hiện tại ròng ba năm với lãi suất 10%:</p><p class="ct">−400 + 800/1,1 + 800/1,1² + 800/1,1³ ≈ 1.589 triệu</p><p>Lợi ích chỉ đạt một nửa (450): ròng 350, hoàn vốn 13,7 tháng, NPV vẫn khoảng 470 triệu. Luôn trình bày kịch bản thận trọng này kèm theo. Chú ý đừng đếm hai lần: nếu chi phí giữ hàng đã gồm chi phí vốn, đừng cộng thêm khoản tiền mặt được giải phóng.</p></div>
+<h2>Để người ta thật sự dùng</h2>
+<ul><li>Mời người ra quyết định tham gia từ đầu.</li><li>Chạy song song vài kỳ, để bằng chứng thuyết phục.</li><li>Cho phép ghi đè, và ghi lại lý do. Lý do lặp lại là ràng buộc còn thiếu. Ghi đè mà tốn tiền đều đều là vấn đề đào tạo hoặc động lực.</li><li>Sửa thước đo nếu nó ngược với khuyến nghị (xem bài 13).</li></ul>
+<p>Để mô hình sống lâu: viết tài liệu, quản lý phiên bản, có một bài kiểm tra nhỏ biết trước đáp án, so kế hoạch với thực tế, rà lại cấu trúc mỗi năm.</p>
+<h2>Tự kiểm tra</h2>
+<details><summary>Mô hình hiện trạng cho chi phí thấp hơn sổ sách 18%. Nghĩ gì?</summary><p>Chưa phải tiết kiệm. Mô hình đang thiếu: phụ phí xăng dầu, bốc dỡ, công suất thực, hoặc sai đơn vị. Đối chiếu từng khoản trước.</p></details>
+<details><summary>Mô hình bảo gửi 0,37 chiếc xe và mở 0,6 cái kho. Sai ở đâu?</summary><p>Quên khai báo biến nguyên cho xe và biến nhị phân cho kho.</p></details>
+
+<div class="end"><button class="mk" data-n="19">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-18">Bài trước: Giải bằng Excel và Python</a><a href="#bai-20">Bài tiếp: Tình huống tổng hợp</a></div></article>
+<article id="bai-20"><header class="top" style="--c:#ff8f78"><p class="ln"><i>20</i>Bất định và thực hành</p><h1>Tình huống tổng hợp</h1><p class="q">Các mô hình nối với nhau ra sao?</p><p>Sách trang 135–140</p></header>
+<p>Cuốn sách kể chuyện Meridian Foods, một công ty thực phẩm cân nhắc mở thêm trung tâm phân phối. Ở đây bạn đi cùng lộ trình đó với Bánh Mộc: “Có nên mở kho thứ hai, ở đâu, và có đáng không?”</p>
+<h2>Bước 1: chọn mạng lưới (bài 8)</h2>
+<p>Đang có kho TP.HCM. Ứng viên là Đà Nẵng và Hà Nội. Cước tính bằng nghìn đồng mỗi thùng.</p>
+<table class="stack"><thead><tr><th>Vùng</th><th>Nhu cầu (nghìn thùng)</th><th>Từ HCM</th><th>Từ Đà Nẵng</th><th>Từ Hà Nội</th></tr></thead><tbody><tr><td>Nam</td><td>200</td><td>3</td><td>8</td><td>13</td></tr><tr><td>Tây Nguyên</td><td>150</td><td>6</td><td>5</td><td>9</td></tr><tr><td>Trung</td><td>250</td><td>9</td><td>3</td><td>5</td></tr><tr><td>Bắc</td><td>100</td><td>12</td><td>7</td><td>3</td></tr></tbody></table>
+<p>Kho đủ rộng nên mỗi vùng lấy từ kho mở có cước thấp nhất.</p>
+<table><thead><tr><th>Phương án (triệu/năm)</th><th>Cố định</th><th>Cước</th><th>Tổng</th></tr></thead><tbody><tr><td>Chỉ HCM</td><td>0</td><td>4.950</td><td>4.950</td></tr><tr class="hi"><td>Thêm Đà Nẵng</td><td>700</td><td>2.800</td><td>3.500</td></tr><tr><td>Thêm Hà Nội</td><td>900</td><td>3.050</td><td>3.950</td></tr><tr><td>Thêm cả hai</td><td>1.600</td><td>2.400</td><td>4.000</td></tr></tbody></table>
+<p>Mở Đà Nẵng, tiết kiệm 1.450 triệu. Mở cả hai có cước thấp nhất nhưng tổng lại cao hơn.</p>
+<h2>Bước 2: ai giao cho ai (bài 5 và 6)</h2>
+<p>Kho Đà Nẵng nhận Tây Nguyên, Trung và Bắc; HCM giữ vùng Nam. Bạn không phải giải riêng, vì mô hình vị trí đã chứa bài toán vận tải bên trong. Nên như vậy: xây ở đâu phụ thuộc sẽ giao gì, và ngược lại.</p>
+<h2>Bước 3: tồn kho tăng lên (bài 11 và 12)</h2>
+<p>Tách một kho thành hai là mất lợi ích gộp rủi ro. Giả sử đang có 10.000 thùng an toàn. Theo quy tắc căn bậc hai, hai kho cần khoảng 10.000 × √2 ≈ 14.000. Thêm 4.000 thùng, mỗi thùng giữ 15k mỗi năm, là 60 triệu.</p>
+<p class="ct">Lợi ích thật ≈ 1.450 − 60 = 1.390 triệu mỗi năm</p>
+<h2>Bước 4: mùa cao điểm (bài 14)</h2>
+<p>Nhu cầu bốn tháng tới 400, 450, 650, 300 nghìn thùng, công suất 500. Tháng 3 thiếu 150. Tháng 1 rảnh 100, tháng 2 rảnh 50, vừa đủ. Trữ xa nhất hai tháng vẫn rẻ hơn tăng ca, nên làm trước toàn bộ.</p>
+<div class="vd"><h3>Câu trả lời cho ban giám đốc</h3><p>“Mở kho Đà Nẵng. Chuyển ba vùng Tây Nguyên, Trung, Bắc sang kho mới. Chấp nhận trữ thêm khoảng 4.000 thùng. Mùa cao điểm đủ sức bằng cách làm trước. Lợi ích ròng khoảng 1,39 tỷ mỗi năm.”</p></div>
+<div class="nho"><h3>Ý chính</h3><p>Tối ưu trong thực tế không phải một mô hình khổng lồ. Đó là chuỗi mô hình nhỏ đáng tin, đầu ra của bước này là đầu vào của bước sau. Làm tuần tự là ổn khi khoảng cách giữa các phương án lớn. Khi sát nhau, hãy tính tồn kho và sản xuất cho <em>mọi</em> phương án.</p></div>
+<div class="bay"><h3>Ghi chú khi đọc sách</h3><p>Sách có một chỗ không khớp: mục 20.5 kết luận kế hoạch mùa cao điểm của Meridian không cần tăng ca, nhưng mục 20.6 và phần tóm tắt lại ghi “thêm tăng ca có giới hạn”. Theo số liệu của sách, kết luận ở 20.5 là đúng.</p></div>
+<h2>Tự kiểm tra</h2>
+<details><summary>Cước từ Đà Nẵng tăng 1k mọi vùng. Còn nên mở không?</summary><p>Nam 600, Tây Nguyên 150 × 6 = 900, Trung 250 × 4 = 1.000, Bắc 100 × 8 = 800, tổng 3.300. Cộng 700 là 4.000, vẫn thấp hơn 4.950. Vẫn hơn hiện trạng 950 triệu. Nhưng chú ý: lúc này Hà Nội (3.950) lại nhỉnh hơn Đà Nẵng. Đầu vào đổi thì phải so lại mọi phương án, không chỉ phương án đang thắng.</p></details>
+<details><summary>Chi phí cố định Đà Nẵng cao đến đâu thì hòa với hiện trạng?</summary><p>4.950 − 2.800 = 2.150 triệu mỗi năm.</p></details>
+
+<div class="end"><button class="mk" data-n="20">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-19">Bài trước: Đưa tối ưu hóa vào tổ chức</a><a href="#bai-21">Bài tiếp: Giao chặng cuối và chia hàng</a></div></article>
+<article id="bai-21"><header class="top" style="--c:#ff8f78"><p class="ln"><i>21</i>Bất định và thực hành</p><h1>Giao chặng cuối và chia hàng</h1><p class="q">Khi câu trả lời hiển nhiên lại sai</p><p>Sách trang 141–146</p></header>
+<h2>Tình huống A: giao mỗi ngày hay cách ngày?</h2>
+<p>Bánh Mộc giao cho 8 cửa hàng, 6 ngày mỗi tuần, tổng 47 thùng mỗi ngày. Xe nhỏ chở 25 thùng, 900k mỗi ngày cộng 8k mỗi km. Có người đề xuất chia hai khu Bắc và Nam, mỗi khu giao cách ngày với lượng gấp đôi. Tuyến gọn hơn, chắc phải rẻ hơn?</p>
+<table class="stack"><thead><tr><th>Phương án</th><th>Loại xe</th><th>Lượt xe/tuần</th><th>Km/tuần</th><th>Chi phí/tuần</th></tr></thead><tbody><tr><td>Mỗi ngày</td><td>25 thùng</td><td>12</td><td>301</td><td>13,2 tr</td></tr><tr><td>Cách ngày theo khu</td><td>25 thùng</td><td>15</td><td>283</td><td>15,8 tr</td></tr><tr><td>Mỗi ngày</td><td>50 thùng</td><td>6</td><td>283</td><td>10,0 tr</td></tr><tr class="hi"><td>Cách ngày theo khu</td><td>50 thùng</td><td>6</td><td>150</td><td>8,7 tr</td></tr></tbody></table>
+<p>Xe lớn giá 1.200k mỗi ngày cộng 10k mỗi km. Với xe nhỏ, giao cách ngày đi ít km hơn nhưng <b>đắt hơn 19%</b>, vì đơn gấp đôi làm đầy xe và phải thêm lượt xe. Với xe lớn, chính đề xuất đó lại là phương án tốt nhất, <b>rẻ hơn hiện tại 34%</b>.</p>
+<div class="nho"><h3>Ý chính</h3><p>Tối ưu chính sách và nguồn lực <em>cùng lúc</em>. Đánh giá ý tưởng mới với đội xe cũ có thể khiến bạn vứt bỏ một ý tưởng xuất sắc. Sách cũng có kết quả tương tự với 10 nhà thuốc: làm riêng thì đắt thêm 12%, làm cùng xe lớn thì rẻ hơn 34%.</p></div>
+<p>Trước khi chốt, nói rõ điều mô hình bỏ qua: cửa hàng phải trữ thêm hàng, đơn gấp vào ngày không giao, giờ lái xe thực tế, và ngày bán chạy khiến xe quá tải.</p>
+<h2>Tình huống B: chia 440 áo khoác cho ba cửa hàng</h2>
+<p>Chỉ có một lô, không đặt thêm. Cuối mùa thanh lý 50k. Thói quen là chia theo tỷ lệ dự báo.</p>
+<table class="stack"><thead><tr><th>Cửa hàng</th><th>Nhu cầu TB</th><th>Độ lệch chuẩn</th><th>Giá bán</th><th>Chia tỷ lệ</th><th>Tối ưu</th></tr></thead><tbody><tr><td>Trung tâm</td><td>200</td><td>40</td><td>250k</td><td>176</td><td>224</td></tr><tr><td>Mall</td><td>150</td><td>30</td><td>220k</td><td>132</td><td>164</td></tr><tr><td>Outlet</td><td>150</td><td>70</td><td>110k</td><td>132</td><td>52</td></tr></tbody></table>
+<p><b>Quy tắc:</b> gửi từng chiếc tới nơi nó đáng giá nhất.</p>
+<p class="ct">Giá trị chiếc kế tiếp = s + (p − s) × P(nhu cầu &gt; q)</p>
+<p>Cửa hàng càng nhiều áo, chiếc tiếp theo càng khó bán đúng giá, nên giá trị giảm dần. Khi chia xong, chiếc cuối ở mọi cửa hàng đáng gần như nhau, ở đây khoảng 105k.</p>
+<div class="bars"><p style="--v:95.6%"><span>Chia theo tỷ lệ</span><b>84,2 triệu</b></p><p class="best" style="--v:100%"><span>Chia theo giá trị biên</span><b>88,1 triệu</b></p></div>
+<p>Cùng 440 áo, thêm 3,9 triệu (4,6%). Điều bất ngờ: phương án tốt hơn bán được <em>ít</em> áo đúng giá hơn (386 so với 408), vì nó bán ở nơi giá cao. Bán nhiều nhất và lời nhiều nhất là hai mục tiêu khác nhau.</p>
+<p><b>Giá của quy tắc:</b> nếu outlet đòi ít nhất 80 áo cho đẹp kệ, giá trị giảm 427k. Đó là con số để bàn, không phải chuyện cảm tính.</p>
+<h2>Bốn bài học chung</h2>
+<ol><li>Thử lại câu trả lời trực giác.</li><li>Tối ưu những quyết định liên quan cùng lúc.</li><li>Gắn giá cho từng yêu cầu.</li><li>Nói rõ hạn chế ngay trong khuyến nghị.</li></ol>
+<h2>Tự kiểm tra</h2>
+<details><summary>Cửa hàng giá 250k, thanh lý 50k, đang có q áo và xác suất nhu cầu vượt q là 0,3. Chiếc kế tiếp đáng bao nhiêu?</summary><p>50 + 200 × 0,3 = 110k.</p></details>
+<details><summary>Nếu có thêm 100 áo nữa, cửa hàng nào nhận nhiều nhất?</summary><p>Outlet. Hai cửa hàng kia đã vượt nhu cầu trung bình nên giá trị biên rơi nhanh. Outlet có nhu cầu lớn và dao động rộng, mới có 52 áo, nên giá trị biên còn giữ lâu.</p></details>
+<h2>Bạn đã đi hết tuyến</h2>
+<p>Cách học nhanh nhất từ đây: chọn <b>một</b> quyết định thật trong công việc của bạn, viết theo bốn bước ở bài 2, giải bằng công cụ ở bài 18, rồi so với cách đang làm.</p>
+<div class="end"><button class="mk" data-n="21">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#bai-20">Bài trước: Tình huống tổng hợp</a><a href="#home">Về bản đồ</a></div></article>
+<article id="dp-1"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D1</i>Demand planning và forecasting</p><h1>Quy trình demand planning</h1><p class="q">Dự báo là một con số. Demand planning là cả một quy trình.</p><p>Mở rộng ngoài sách</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Phân biệt dự báo, kế hoạch nhu cầu, mục tiêu và kế hoạch cung ứng.</li><li>Vẽ lịch demand planning một tháng, biết ai làm gì.</li><li>Chọn đúng cấp, chu kỳ và tầm nhìn cho từng quyết định.</li></ul></div>
+<h2>Bốn con số hay bị trộn làm một</h2>
+<table class="stack"><thead><tr><th>Con số</th><th>Trả lời</th><th>Ví dụ tháng 3</th></tr></thead><tbody><tr><td>Dự báo thống kê</td><td>Nếu mọi thứ tiếp diễn như cũ?</td><td>10.000 thùng</td></tr><tr><td>Kế hoạch nhu cầu</td><td>Thêm những gì ta biết trước?</td><td>10.000 + 1.200 khuyến mãi − 500 mất khách = 10.700</td></tr><tr><td>Mục tiêu bán</td><td>Ta muốn đạt bao nhiêu?</td><td>12.000</td></tr><tr><td>Kế hoạch cung ứng</td><td>Ta giao được bao nhiêu?</td><td>10.200 (giới hạn công suất)</td></tr></tbody></table>
+<p>Khoảng cách 500 thùng giữa nhu cầu và cung ứng là chuyện cần bàn. Khoảng cách 1.300 thùng giữa mục tiêu và nhu cầu cũng vậy. Nếu ai đó lặng lẽ sửa dự báo thành 12.000, cả hai cuộc bàn biến mất và kho gánh hậu quả.</p>
+<div class="nho"><h3>Nguyên tắc số một</h3><p>Dự báo nhu cầu <b>không ràng buộc</b> (unconstrained demand): khách muốn mua bao nhiêu, chưa xét công suất. Cắt theo công suất là việc của bước sau.</p></div>
+<h2>Ba lựa chọn trước khi dự báo</h2>
+<ul><li><b>Cấp (level):</b> SKU, nhóm hàng, khách, vùng. Cấp càng cao, sai số phần trăm càng thấp vì dao động bù nhau.</li><li><b>Chu kỳ (bucket):</b> ngày, tuần, tháng.</li><li><b>Tầm nhìn (horizon) và độ trễ (lag):</b> dự báo xa bao nhiêu, và con số nào được dùng để ra quyết định.</li></ul>
+<table class="stack"><thead><tr><th>Quyết định</th><th>Cấp</th><th>Chu kỳ</th><th>Tầm nhìn</th></tr></thead><tbody><tr><td>Mở rộng nhà máy</td><td>Nhóm hàng</td><td>Quý</td><td>2–5 năm</td></tr><tr><td>Lao động, tăng ca</td><td>Nhóm hàng</td><td>Tháng</td><td>3–18 tháng</td></tr><tr><td>Mua bao bì nhập khẩu</td><td>SKU</td><td>Tháng hoặc tuần</td><td>Ít nhất bằng lead time + chu kỳ đặt</td></tr><tr><td>Bổ sung hàng cho kho</td><td>SKU × kho</td><td>Tuần, ngày</td><td>2–8 tuần</td></tr></tbody></table>
+<h2>Một tháng của người hoạch định nhu cầu</h2>
+<table class="stack"><thead><tr><th>Ngày làm việc</th><th>Việc</th><th>Người chính</th><th>Kết quả</th></tr></thead><tbody><tr><td>1–2</td><td>Chốt số thực tế, làm sạch (bài D2)</td><td>Planner, IT</td><td>Lịch sử sạch</td></tr><tr><td>3–4</td><td>Chạy dự báo thống kê, xem ngoại lệ</td><td>Planner</td><td>Dự báo nền</td></tr><tr><td>5–7</td><td>Thêm khuyến mãi, hàng mới, khách mới</td><td>Sales, marketing</td><td>Giả định có ghi lý do</td></tr><tr><td>8–9</td><td>Họp đồng thuận (demand review)</td><td>Planner điều phối</td><td>Một kế hoạch nhu cầu</td></tr><tr><td>10–13</td><td>Supply review</td><td>Sản xuất, mua hàng</td><td>Phương án bù thiếu</td></tr><tr><td>14–16</td><td>Pre-S&amp;OP, rồi họp điều hành</td><td>Tài chính, lãnh đạo</td><td>Kế hoạch được duyệt</td></tr></tbody></table>
+<p>Lịch này là mẫu phổ biến của S&amp;OP (sales and operations planning). Mỗi công ty chỉnh số ngày cho hợp.</p>
+<div class="bay"><h3>Ba dấu hiệu quy trình đang hỏng</h3><ul><li>Họp đồng thuận tranh cãi con số thay vì <em>giả định</em>.</li><li>Mỗi phòng có một file dự báo riêng.</li><li>Không ai lưu dự báo tháng trước, nên không thể chấm điểm.</li></ul></div>
+<h2>Bài tập</h2>
+<details><summary>Sales nói: “Năm nay phải tăng 20%, sửa dự báo lên 20% đi.” Bạn trả lời thế nào?</summary><p>Giữ 20% ở cột mục tiêu. Hỏi: tăng nhờ điều gì, khách nào, tháng nào? Có bằng chứng (hợp đồng, điểm bán mới, khuyến mãi) thì cộng phần đó vào kế hoạch nhu cầu kèm lý do. Phần còn lại là khoảng cách cần hành động.</p></details>
+<details><summary>Hộp thiếc có lead time 9 tuần, đặt 2 tuần một lần. Cần dự báo xa bao nhiêu?</summary><p>Ít nhất 9 + 2 = 11 tuần. Sai số cũng nên đo ở tầm đó, không phải ở dự báo tuần tới.</p></details>
+
+<div class="end"><button class="mk" data-n="101">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#du-bao">Về chuyên đề</a><a href="#dp-2">Bài tiếp: Làm sạch dữ liệu nhu cầu</a></div></article>
+<article id="dp-2"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D2</i>Demand planning và forecasting</p><h1>Làm sạch dữ liệu nhu cầu</h1><p class="q">Dữ liệu sai thì thuật toán nào cũng thua.</p><p>Sách: trang 76, phần lớn mở rộng</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Khôi phục nhu cầu thật từ doanh số bị hết hàng.</li><li>Tách khuyến mãi và đơn bất thường khỏi dự báo nền.</li><li>Xử lý Tết âm lịch rơi vào tháng khác nhau.</li></ul></div>
+<h2>Bước 1: doanh số không phải nhu cầu</h2>
+<div class="vd"><h3>Ví dụ: tháng bị hết hàng 8 ngày</h3><p>Bán 440 thùng trong 22 ngày còn hàng, 8 ngày kệ trống. Mức bán khi còn hàng: 440 ÷ 22 = 20 thùng mỗi ngày. Nhu cầu ước tính: 20 × 30 = <b>600 thùng</b>.</p><p>Dự báo từ số 440 thì tháng sau lại thiếu, lại ghi nhận số thấp. Đó là vòng xoáy tự tạo.</p></div>
+<p>Nếu ngày hết hàng rơi đúng cuối tuần đông khách, hãy dùng mức bán của các ngày cuối tuần khác thay vì trung bình chung. Nếu khách đã chuyển sang SKU thay thế, giảm số của SKU đó tương ứng để khỏi đếm hai lần.</p>
+<h2>Bước 2: tách khuyến mãi</h2>
+<div class="vd"><h3>Ví dụ: tuần giảm giá</h3><table><thead><tr><th>Tuần</th><th>1</th><th>2</th><th>3</th><th>4 (KM)</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Bán</td><td>100</td><td>100</td><td>100</td><td>180</td><td>80</td><td>100</td></tr><tr><td>Nền</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr><tr><td>Tác động</td><td>0</td><td>0</td><td>0</td><td>+80</td><td>−20</td><td>0</td></tr></tbody></table><p>Khuyến mãi bán thêm 80, nhưng 20 trong đó là khách mua sớm của tuần 5. Tăng ròng <b>60</b>. Dự báo nền dùng hàng “Nền”; hàng “Tác động” cất vào thư viện để dự báo đợt khuyến mãi sau.</p></div>
+<h2>Bước 3: điểm bất thường</h2>
+<p>Tháng thường bán 200, một tháng nhảy lên 900. Đừng xóa vội. Hỏi theo thứ tự:</p>
+<ol><li>Lỗi nhập liệu? Sửa.</li><li>Đơn dự án một lần? Tách ra, dự báo riêng bằng thông tin bán hàng.</li><li>Sự kiện lặp lại? Giữ, đánh dấu để đưa vào mùa vụ.</li><li>Thay đổi thật của thị trường? Giữ. Đây là tín hiệu quý nhất.</li></ol>
+<p>Luôn giữ cột gốc, cột đã sửa và cột lý do.</p>
+<h2>Bước 4: lịch</h2>
+<p><b>Số ngày bán.</b> Tháng 2 bán 460 trong 20 ngày, tháng 3 bán 506 trong 22 ngày. Cả hai đều là 23 mỗi ngày, không hề có tăng trưởng.</p>
+<p><b>Tết âm lịch.</b> Mùng 1 Tết rơi vào 29/1/2025, 17/2/2026 và 6/2/2027. Đợt mua sắm trước Tết vì thế nằm chủ yếu ở tháng 1 năm 2025 nhưng trải sang tháng 2 năm 2026. Chỉ số mùa tính theo tháng dương lịch sẽ sai cả hai năm.</p>
+<ul><li>Xếp dữ liệu theo <b>tuần so với Tết</b>: T−4, T−3, … T0, T+1. Tính hệ số cho từng tuần rồi đặt lại vào lịch năm mới.</li><li>Hoặc tách nhu cầu Tết thành lớp riêng, dự báo phần còn lại như bình thường.</li></ul>
+<h2>Danh sách kiểm tra trước khi chạy mô hình</h2>
+<table class="stack"><thead><tr><th>Kiểm tra</th><th>Cách làm nhanh</th></tr></thead><tbody><tr><td>Đủ kỳ, không trùng</td><td>Đếm dòng theo SKU × tháng</td></tr><tr><td>0 thật hay thiếu dữ liệu</td><td>Đối chiếu với tồn kho và ngày mở bán</td></tr><tr><td>Hết hàng</td><td>Số ngày tồn bằng 0</td></tr><tr><td>Đổi mã SKU</td><td>Nối lịch sử mã cũ sang mã mới</td></tr><tr><td>Hàng trả lại</td><td>Ghi về tháng bán, không để số âm</td></tr><tr><td>Ngày nhu cầu</td><td>Dùng ngày khách <em>yêu cầu</em>, không phải ngày giao</td></tr></tbody></table>
+<h2>Bài tập</h2>
+<details><summary>SKU bán 270 trong 18 ngày còn hàng của tháng 30 ngày. Nhu cầu ước tính?</summary><p>270 ÷ 18 × 30 = 450.</p></details>
+<details><summary>Nền 250 mỗi tuần. Tuần khuyến mãi bán 420, hai tuần sau bán 210 và 230. Tăng ròng?</summary><p>+170 − 40 − 20 = +110.</p></details>
+
+<div class="end"><button class="mk" data-n="102">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#dp-1">Bài trước: Quy trình demand planning</a><a href="#dp-3">Bài tiếp: Phân nhóm và chọn phương pháp</a></div></article>
+<article id="dp-3"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D3</i>Demand planning và forecasting</p><h1>Phân nhóm và chọn phương pháp</h1><p class="q">Không phải SKU nào cũng đáng một mô hình riêng.</p><p>Sách: trang 71, 76 và 88; phần lớn mở rộng</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Đọc biểu đồ nhu cầu và gọi tên các thành phần.</li><li>Phân loại SKU bằng ADI và CV².</li><li>Chia công sức theo ma trận ABC × XYZ.</li></ul></div>
+<h2>Nhìn trước, tính sau</h2>
+<p>Với mỗi chuỗi, hãy vẽ biểu đồ rồi hỏi bốn câu: mức nền có nhảy bậc không, có xu hướng không, có lặp theo mùa không, biên độ mùa có lớn dần theo mức bán không. Câu cuối quyết định dùng mùa vụ cộng hay nhân ở bài D5.</p>
+<h2>Nhu cầu đều hay ngắt quãng?</h2>
+<p class="ct">ADI = số kỳ ÷ số kỳ có nhu cầu<br>CV² = (độ lệch chuẩn ÷ trung bình)², chỉ tính các kỳ có nhu cầu</p>
+<table class="stack"><thead><tr><th>Nhóm</th><th>ADI</th><th>CV²</th><th>Hướng xử lý</th></tr></thead><tbody><tr><td>Smooth (đều)</td><td>&lt; 1,32</td><td>&lt; 0,49</td><td>San bằng mũ, Holt, Holt-Winters</td></tr><tr><td>Erratic (thất thường)</td><td>&lt; 1,32</td><td>≥ 0,49</td><td>Như trên, thêm đệm; tìm nguyên nhân</td></tr><tr><td>Intermittent (ngắt quãng)</td><td>≥ 1,32</td><td>&lt; 0,49</td><td>Croston, SBA (bài D7)</td></tr><tr><td>Lumpy (ngắt và cục)</td><td>≥ 1,32</td><td>≥ 0,49</td><td>SBA, mô phỏng, hoặc làm theo đơn</td></tr></tbody></table>
+<p>Hai ngưỡng này đến từ nghiên cứu của <a href="https://orca.cardiff.ac.uk/id/eprint/65453/">Syntetos, Boylan và Croston</a>. Dùng làm điểm khởi đầu, rồi kiểm chứng trên dữ liệu của bạn.</p>
+<div class="w" id="w-d3"></div>
+<h2>Ma trận ABC × XYZ</h2>
+<p>ABC đo giá trị (bài 12). XYZ đo khả năng dự báo, thường qua CV hoặc sai số dự báo. Ngưỡng do công ty chọn.</p>
+<table class="stack"><thead><tr><th></th><th>X: dễ dự báo</th><th>Y: trung bình</th><th>Z: khó dự báo</th></tr></thead><tbody><tr><td>A</td><td>Tự động, soát kỹ hàng tháng</td><td>Mô hình + thông tin từ sales</td><td>Planner xem tận tay, cộng tác với khách</td></tr><tr><td>B</td><td>Tự động</td><td>Tự động, xem ngoại lệ</td><td>Xem lại chính sách tồn kho</td></tr><tr><td>C</td><td>Tự động</td><td>Tự động, đệm rộng</td><td>Làm theo đơn hoặc cân nhắc bỏ mã</td></tr></tbody></table>
+<div class="nho"><h3>Ý chính</h3><p>CV cao vì mùa vụ không có nghĩa là khó dự báo. Bánh trung thu dao động cực mạnh nhưng biết trước. Nếu được, hãy xếp XYZ theo <em>sai số dự báo</em>, không theo độ dao động thô.</p></div>
+<h2>Cây chọn phương pháp</h2>
+<ol><li>Chưa có lịch sử? Hàng tương tự (bài D7).</li><li>Nhiều kỳ bằng 0? Croston hoặc SBA.</li><li>Có mùa vụ và đủ hai chu kỳ trở lên? Holt-Winters.</li><li>Có xu hướng? Holt, hoặc Holt tắt dần khi dự báo xa.</li><li>Còn lại: san bằng mũ.</li><li>Dù chọn gì, phải thắng cách ngây thơ (bài D6).</li></ol>
+<h2>Bài tập</h2>
+<details><summary>12 tháng: 0, 0, 5, 0, 0, 4, 0, 6, 0, 0, 0, 5. Thuộc nhóm nào?</summary><p>4 tháng có nhu cầu: ADI = 12 ÷ 4 = 3. Cỡ đơn 5, 4, 6, 5 có trung bình 5, độ lệch chuẩn 0,71, CV² = 0,02. Nhóm ngắt quãng.</p></details>
+<details><summary>SKU loại A, nhóm Z. Việc đầu tiên nên làm?</summary><p>Tìm vì sao khó dự báo: vài khách lớn đặt thất thường, khuyến mãi chưa được đánh dấu, hay hết hàng. Gọi điện cho khách thường hiệu quả hơn đổi thuật toán.</p></details>
+
+<div class="end"><button class="mk" data-n="103">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#dp-2">Bài trước: Làm sạch dữ liệu nhu cầu</a><a href="#dp-4">Bài tiếp: Từ trung bình trượt đến Holt</a></div></article>
+<article id="dp-4"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D4</i>Demand planning và forecasting</p><h1>Từ trung bình trượt đến Holt</h1><p class="q">Hiểu đến mức tự tính tay được.</p><p>Sách: trang 71–74, file ch10_forecasting.py</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Giải thích vì sao hai phương pháp đầu luôn chậm, và chậm đúng bao nhiêu.</li><li>Tính Holt từng bước và đối chiếu với file kèm sách.</li><li>Biết khi nào nên làm xu hướng tắt dần.</li></ul></div>
+<h2>Dữ liệu trong file kèm sách</h2>
+<p>File <code>python/ch10_forecasting.py</code> dùng 12 tháng: 120, 132, 126, 140, 135, 150, 144, 158, 152, 165, 160, 172. Chạy lại file này cho kết quả khớp với sách:</p>
+<table><thead><tr><th>Tháng 4–12</th><th>Bias</th><th>MAD</th><th>MAPE</th></tr></thead><tbody><tr><td>Trượt 3 tháng</td><td>+8,9</td><td>8,9</td><td>5,7%</td></tr><tr><td>Mũ, α 0,3</td><td>+13,1</td><td>13,1</td><td>8,5%</td></tr><tr class="hi"><td>Holt 0,3 / 0,2</td><td>+1,8</td><td>5,8</td><td>3,8%</td></tr></tbody></table>
+<h2>San bằng mũ là học từ sai số</h2>
+<p class="ct">F mới = F cũ + α × (thực tế − F cũ)</p>
+<p>Viết lại như vậy thì dễ hiểu hơn: mỗi kỳ bạn sửa một phần α của lỗi vừa mắc. Trọng số của dữ liệu cũ giảm dần: α, α(1 − α), α(1 − α)²… Với α = 0,3 là 30%, 21%, 14,7%.</p>
+<h2>Vì sao chúng chậm, và chậm bao nhiêu</h2>
+<p>Khi nhu cầu tăng đều T mỗi kỳ, độ trễ ổn định về đúng hai con số:</p>
+<p class="ct">Trung bình trượt k kỳ: chậm T × (k + 1) ÷ 2<br>San bằng mũ: chậm T ÷ α</p>
+<p>Dữ liệu của sách tăng khoảng 4,5 mỗi tháng. Trượt 3 tháng: 4,5 × 2 = 9. Mũ α 0,3: 4,5 ÷ 0,3 = 15. So với Bias đo được là 8,9 và 13,1: rất gần, và san bằng mũ còn chưa kịp trễ hết mức. Vậy đây không phải xui, mà là đặc tính của phương pháp.</p>
+<h2>Tính Holt bằng tay</h2>
+<p>Khởi tạo như trong file: L = 120 (tháng 1), T = (126 − 120) ÷ 2 = 3. α = 0,3, β = 0,2.</p>
+<table class="stack"><thead><tr><th>Tháng</th><th>Dự báo = L + T</th><th>Thực tế</th><th>L mới</th><th>T mới</th></tr></thead><tbody><tr><td>2</td><td>123,0</td><td>132</td><td>0,3 × 132 + 0,7 × 123 = 125,7</td><td>0,2 × 5,7 + 0,8 × 3 = 3,54</td></tr><tr><td>3</td><td>129,2</td><td>126</td><td>128,3</td><td>3,35</td></tr><tr><td>4</td><td>131,6</td><td>140</td><td>134,1</td><td>3,85</td></tr><tr><td>5</td><td>138,0</td><td>135</td><td>137,1</td><td>3,67</td></tr></tbody></table>
+<p>Hãy tự tính tháng 6 rồi so với công cụ bên dưới.</p>
+<h2>Xu hướng tắt dần (damped trend)</h2>
+<p class="ct">Dự báo h kỳ tới = L + (φ + φ² + … + φ<sup>h</sup>) × T, &nbsp; 0 &lt; φ &lt; 1</p>
+<p>Holt thường giả định tăng mãi, nên dự báo xa dễ quá tay. Hệ số φ (hay dùng 0,8 đến 0,98) làm xu hướng yếu dần. Phương pháp này rất khó bị đánh bại khi áp dụng chung cho nhiều chuỗi, theo <a href="https://www.bauer.uh.edu/gardner/docs/pdf/Why-the-damped-trend-works.pdf">Gardner và McKenzie</a>. Phần này sách không có.</p>
+<div class="w" id="w-d4"></div>
+<div class="bay"><h3>Đừng chỉnh tham số cho đẹp</h3><p>Với 12 điểm dữ liệu, bạn luôn tìm được α, β cho sai số nhỏ. Điều đó không chứng minh gì cho tháng 13. Chọn tham số trên phần đầu, chấm điểm trên phần sau. File kèm sách làm đúng một nửa: nó khởi tạo bằng tháng 1–3 và chấm từ tháng 4, nhưng α, β được cho sẵn chứ không được chọn.</p></div>
+<h2>Bài tập</h2>
+<details><summary>Nhu cầu tăng 10 mỗi tháng, dùng san bằng mũ α = 0,2. Về lâu dài dự báo thấp bao nhiêu?</summary><p>10 ÷ 0,2 = 50 đơn vị, mỗi tháng.</p></details>
+<details><summary>L = 200, T = 6, φ = 0,9. Dự báo 3 tháng tới theo Holt và Holt tắt dần?</summary><p>Holt: 206, 212, 218. Tắt dần: 200 + 6 × 0,9 = 205,4; 200 + 6 × 1,71 = 210,3; 200 + 6 × 2,439 = 214,6.</p></details>
+
+<div class="end"><button class="mk" data-n="104">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#dp-3">Bài trước: Phân nhóm và chọn phương pháp</a><a href="#dp-5">Bài tiếp: Mùa vụ và Holt-Winters</a></div></article>
+<article id="dp-5"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D5</i>Demand planning và forecasting</p><h1>Mùa vụ và Holt-Winters</h1><p class="q">Khi quý 4 luôn khác quý 1.</p><p>Sách: trang 75, phần lớn mở rộng</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Chọn mùa vụ cộng hay nhân.</li><li>Tính chỉ số mùa và khử mùa.</li><li>Cập nhật Holt-Winters một bước bằng tay.</li></ul></div>
+<p>Sách chỉ nhắc tên Holt-Winters, còn file kèm sách không có phần mùa vụ. Bài này lấp chỗ trống đó.</p>
+<h2>Cộng hay nhân?</h2>
+<ul><li><b>Cộng:</b> tháng 12 luôn hơn bình thường 50 thùng, dù bán 200 hay 800.</li><li><b>Nhân:</b> tháng 12 luôn hơn bình thường 30%. Mức bán càng cao, sóng càng lớn. Hàng tiêu dùng đang tăng trưởng hay thuộc loại này.</li></ul>
+<h2>Cách đơn giản: chỉ số mùa</h2>
+<ol><li>Trung bình từng mùa ÷ trung bình chung.</li><li>Kiểm tra tổng chỉ số: 4 cho quý, 12 cho tháng. Lệch thì chia lại cho đúng.</li><li>Khử mùa: thực tế ÷ chỉ số.</li><li>Dự báo chuỗi đã khử mùa bằng Holt.</li><li>Nhân chỉ số trở lại.</li></ol>
+<div class="bay"><h3>Khi có xu hướng mạnh</h3><p>Chỉ số đơn giản bị lệch: quý 4 cao hơn một phần vì nó đến <em>muộn hơn</em> trong năm. Khi đó, chia mỗi kỳ cho trung bình trượt trung tâm (centered moving average) dài đúng một chu kỳ, rồi mới lấy trung bình theo mùa.</p></div>
+<h2>Holt-Winters nhân</h2>
+<p class="ct">Dự báo = (L + T) × S<sub>cùng mùa năm trước</sub><br>L mới = α × thực tế ÷ S + (1 − α)(L + T)<br>T mới = β × (L mới − L) + (1 − β) × T<br>S mới = γ × thực tế ÷ L mới + (1 − γ) × S</p>
+<p>Đây là Holt thêm một dòng cho mùa vụ. Dòng thứ hai khử mùa trước khi cập nhật mức nền.</p>
+<div class="vd"><h3>Ví dụ: một bước tính tay</h3><p>Năm 1 bán 60, 90, 100, 150. Năm 2 tổng 440 so với 400.</p>
+<ul><li>Khởi tạo: L = 400 ÷ 4 = 100. T = (440 − 400) ÷ 4² = 2,5. S = 0,6; 0,9; 1,0; 1,5.</li><li>Dự báo Q1 năm 2: (100 + 2,5) × 0,6 = <b>61,5</b>. Thực tế 70.</li><li>Với α 0,3, β 0,1, γ 0,2: L = 0,3 × 70 ÷ 0,6 + 0,7 × 102,5 = <b>106,75</b>.</li><li>T = 0,1 × 6,75 + 0,9 × 2,5 = <b>2,925</b>.</li><li>S cho Q1 = 0,2 × 70 ÷ 106,75 + 0,8 × 0,6 = <b>0,611</b>.</li><li>Dự báo Q2: (106,75 + 2,925) × 0,9 = <b>98,7</b>. Thực tế là 100.</li></ul></div>
+<p>Ví dụ này dùng năm 2 để khởi tạo T nên chỉ để minh họa công thức. Khi chấm điểm, chỉ tính từ năm 3.</p>
+<h2>Cần bao nhiêu dữ liệu?</h2>
+<p>Tối thiểu hai chu kỳ đầy đủ để khởi tạo, và thêm dữ liệu để kiểm tra. Với tháng, ba năm trở lên thì yên tâm hơn. SKU quá ngắn hoặc quá nhiễu thì tính chỉ số mùa ở cấp <em>nhóm hàng</em> rồi áp xuống từng SKU.</p>
+<div class="nho"><h3>Nhắc lại về Tết</h3><p>Holt-Winters theo tháng dương lịch giả định mùa đứng yên. Tết thì di chuyển. Tách nhu cầu Tết theo tuần tương đối (bài D2) trước khi chạy.</p></div>
+<h2>Bài tập</h2>
+<details><summary>Chỉ số tháng 12 là 1,4, dự báo đã khử mùa là 500. Kế hoạch tháng 12?</summary><p>700. Bỏ qua mùa vụ sẽ thiếu 200 đúng lúc đông khách nhất.</p></details>
+<details><summary>Năm 1 tháng 12 hơn trung bình 60 (trung bình 200). Năm 3 hơn 120 (trung bình 400). Cộng hay nhân?</summary><p>Nhân: cả hai năm đều hơn 30%.</p></details>
+
+<div class="end"><button class="mk" data-n="105">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#dp-4">Bài trước: Từ trung bình trượt đến Holt</a><a href="#dp-6">Bài tiếp: Chấm điểm và kiểm thử dự báo</a></div></article>
+<article id="dp-6"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D6</i>Demand planning và forecasting</p><h1>Chấm điểm và kiểm thử dự báo</h1><p class="q">Dự báo này có đáng dùng hơn không làm gì?</p><p>Sách: trang 74–75 và 77, phần lớn mở rộng</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Chọn thước đo không bị SKU nhỏ bóp méo.</li><li>Kiểm thử dự báo mà không nhìn trộm tương lai.</li><li>Tính giá trị tăng thêm của từng bước (FVA).</li></ul></div>
+<h2>So với cách ngây thơ</h2>
+<p>File kèm sách so ba phương pháp với nhau nhưng không so với “tháng sau bằng tháng này”. Thử trên đúng dữ liệu đó:</p>
+<div class="bars"><p style="--v:100%"><span>Mũ, α 0,3</span><b>MAD 13,1</b></p><p style="--v:76%"><span>Ngây thơ</span><b>MAD 10,0</b></p><p style="--v:67%"><span>Trượt 3 tháng</span><b>MAD 8,9</b></p><p class="best" style="--v:44%"><span>Holt 0,3 / 0,2</span><b>MAD 5,8</b></p></div>
+<p>San bằng mũ <b>thua cả cách không làm gì</b>. Chia MAD của mình cho MAD ngây thơ: Holt được 0,58, san bằng mũ 1,31. Trên 1 là nên bỏ. Với hàng có mùa vụ, mốc so sánh là “cùng tháng năm ngoái”.</p>
+<h2>MAPE đánh lừa bạn thế nào</h2>
+<table><thead><tr><th>SKU</th><th>Thực tế</th><th>Dự báo</th><th>Sai</th><th>% sai</th></tr></thead><tbody><tr><td>A</td><td>1.000</td><td>950</td><td>50</td><td>5%</td></tr><tr><td>B</td><td>100</td><td>130</td><td>30</td><td>30%</td></tr><tr><td>C</td><td>10</td><td>20</td><td>10</td><td>100%</td></tr></tbody></table>
+<p class="ct">MAPE = (5 + 30 + 100) ÷ 3 = 45%<br>WAPE = tổng |sai| ÷ tổng thực tế = 90 ÷ 1.110 = 8,1%</p>
+<p>SKU C bán 10 thùng đã kéo MAPE lên 45%. WAPE phản ánh đúng quy mô. MAPE còn thiên vị: thực tế 100 dự báo 150 là sai 50%, thực tế 150 dự báo 100 chỉ sai 33%. Ai bị chấm theo MAPE sẽ học cách dự báo thấp.</p>
+<table class="stack"><thead><tr><th>Cần</th><th>Dùng</th></tr></thead><tbody><tr><td>Báo cáo cho nhiều SKU</td><td>WAPE, kèm Bias %</td></tr><tr><td>Tính tồn kho an toàn</td><td>MAD hoặc RMSE theo SKU</td></tr><tr><td>So các phương pháp</td><td>MAD ÷ MAD ngây thơ (cùng ý tưởng với MASE)</td></tr><tr><td>Phát hiện lệch sớm</td><td>Tracking signal, ngưỡng ±4</td></tr><tr><td>Có kỳ bằng 0</td><td>Không dùng MAPE, vì phải chia cho 0</td></tr></tbody></table>
+<h2>Kiểm thử cuốn chiếu (rolling origin)</h2>
+<ol><li>Giấu 6 đến 12 kỳ cuối.</li><li>Chọn tham số chỉ bằng phần đầu.</li><li>Đứng ở cuối phần đầu, dự báo đúng tầm cần dùng (lag). Ghi sai số.</li><li>Mở thêm một kỳ thực tế, dự báo tiếp. Lặp đến hết.</li></ol>
+<p>Chọn lag theo quyết định. Nếu đặt bao bì trước 2 tháng, dự báo 1 tháng tới có chính xác mấy cũng không giúp gì.</p>
+<h2>Phòng thí nghiệm dự báo</h2>
+<p>Dán dữ liệu của bạn vào. Dữ liệu được tính ngay trong trình duyệt, không gửi đi đâu.</p>
+<div class="w" id="w-d6"></div>
+<h2>Forecast value added (FVA)</h2>
+<div class="vd"><h3>Ví dụ: ai đang giúp, ai đang làm hỏng? (số minh họa)</h3><table><thead><tr><th>Bước</th><th>MAD</th><th>FVA</th></tr></thead><tbody><tr><td>Ngây thơ</td><td>60</td><td>mốc</td></tr><tr><td>Mô hình thống kê</td><td>48</td><td>+12</td></tr><tr><td>Sales chỉnh tay</td><td>53</td><td>−5</td></tr><tr><td>Sau họp đồng thuận</td><td>45</td><td>+8</td></tr></tbody></table><p>Sales chỉnh làm dự báo tệ hơn. Đừng kết luận “sales dở”. Xem từng lần chỉnh: thường các lần chỉnh lớn có lý do rõ thì giúp, các lần chỉnh nhỏ cho yên tâm thì hại. Quy tắc gọn: chỉ chỉnh khi có lý do viết ra được.</p></div>
+<h2>Code mở rộng cho file kèm sách</h2>
+<p>Lưu đoạn này thành <code>mo_rong.py</code> cạnh <code>ch10_forecasting.py</code>. Chỉ cần Python, không cần thư viện. Code đã được chạy thử trên dữ liệu của sách.</p>
+<pre><code id="py6">def naive(y, m=1):
+    return [None]*m + [y[t-m] for t in range(m, len(y))]
+
+def holt(y, a, b, phi=1.0):
+    L, T = y[0], (y[2]-y[0])/2
+    f = [None]
+    for t in range(1, len(y)):
+        f.append(L + phi*T)
+        L2 = a*y[t] + (1-a)*(L + phi*T)
+        T = b*(L2-L) + (1-b)*phi*T
+        L = L2
+    return f
+
+def holt_winters(y, m, a, b, g):
+    &quot;&quot;&quot;Holt-Winters nhân. Khởi tạo bằng 2 chu kỳ đầu.&quot;&quot;&quot;
+    L = sum(y[:m])/m
+    T = (sum(y[m:2*m]) - sum(y[:m]))/m**2
+    S = [v/L for v in y[:m]]
+    f = [None]*m
+    for t in range(m, len(y)):
+        s = S[t-m]
+        f.append((L+T)*s)
+        L2 = a*y[t]/s + (1-a)*(L+T)
+        T = b*(L2-L) + (1-b)*T
+        S.append(g*y[t]/L2 + (1-g)*s)
+        L = L2
+    return f
+
+def cham_diem(y, f, tu):
+    e = [y[t]-f[t] for t in range(tu, len(y))]
+    n = len(e); mad = sum(map(abs, e))/n
+    return dict(bias=sum(e)/n, MAD=mad,
+                WAPE=100*sum(map(abs, e))/sum(y[tu:]),
+                TS=sum(e)/mad)</code></pre><p><button id="py6b">Sao chép code</button></p>
+<h2>Bài tập</h2>
+<details><summary>Sai số (thực tế − dự báo) năm tháng: +12, +8, +15, +5, +10. Tracking signal? Kết luận?</summary><p>Tổng 50, MAD 10, tín hiệu = 5. Vượt +4: dự báo thấp có hệ thống. Kiểm tra xu hướng chưa được mô hình hóa.</p></details>
+<details><summary>Phương pháp của bạn có MAD 24, ngây thơ 30, cùng tháng năm ngoái 18. Dùng gì?</summary><p>Hàng này có mùa vụ mạnh. Mốc đúng là 18, và bạn đang thua (1,33). Thử Holt-Winters.</p></details>
+
+<div class="end"><button class="mk" data-n="106">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#dp-5">Bài trước: Mùa vụ và Holt-Winters</a><a href="#dp-7">Bài tiếp: Các ca khó</a></div></article>
+<article id="dp-7"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D7</i>Demand planning và forecasting</p><h1>Các ca khó</h1><p class="q">Hàng ngắt quãng, hàng mới, khuyến mãi, nhiều cấp.</p><p>Sách: trang 76, phần lớn mở rộng</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Dùng Croston và SBA cho phụ tùng, hàng chậm.</li><li>Dự báo hàng mới bằng hàng tương tự.</li><li>Ước tính tác động khuyến mãi và giữ các cấp khớp nhau.</li></ul></div>
+<h2>Nhu cầu ngắt quãng: Croston và SBA</h2>
+<p>San bằng mũ thông thường tụt dần trong những tháng bằng 0 rồi vọt lên sau mỗi đơn, đúng lúc ít cần hàng nhất. Croston tách làm hai câu: mỗi lần mua bao nhiêu (z), cách nhau bao lâu (p). Chỉ cập nhật khi có đơn.</p>
+<p class="ct">Croston = z ÷ p<br>SBA = (1 − α ÷ 2) × z ÷ p</p>
+<div class="vd"><h3>Ví dụ: ổ bi máy trộn</h3><p>Đang có z = 5 cái, p = 3 tháng, α = 0,2. Hai tháng sau đơn trước, có đơn 8 cái.</p><p>z = 0,2 × 8 + 0,8 × 5 = 5,6. p = 0,2 × 2 + 0,8 × 3 = 2,8. Croston: 5,6 ÷ 2,8 = 2,0 mỗi tháng. SBA: 0,9 × 2,0 = <b>1,8</b>.</p></div>
+<p>Croston gốc dự báo hơi cao; SBA sửa độ lệch đó (<a href="https://ideas.repec.org/a/eee/proeco/v143y2013i2p455-462.html">Heinecke, Syntetos và Wang</a>). Con số 1,8 là <em>tốc độ trung bình</em>, không có nghĩa tháng tới sẽ bán 1,8 cái. Trữ hàng phải dựa vào cỡ đơn và khả năng có đơn trong lead time.</p>
+<h2>Hàng mới</h2>
+<ol><li>Chọn 2–3 sản phẩm tương tự về khách, giá, kênh bán.</li><li>Lấy <em>hình dạng</em> đường tăng của chúng, tính theo % mức ổn định.</li><li>Ước tính mức ổn định, chỉnh theo giá và số điểm bán.</li><li>Cập nhật ngay sau vài tuần đầu.</li></ol>
+<div class="vd"><h3>Ví dụ: bánh vị mới</h3><p>Hàng tương tự đạt 40%, 70%, 90%, 100% mức ổn định trong 4 tháng đầu, ổn định ở 600 thùng. Bánh mới giá cao hơn, ước tính bằng 90%: 540 thùng.</p><p>Kế hoạch: <b>216, 378, 486, 540</b>. Nếu tháng 1 bán 270, tức gấp 1,25 lần, tạm nâng cả đường lên và theo dõi sát, vì tháng đầu có thể chỉ là tò mò hoặc hàng đẩy vào kênh.</p></div>
+<p>Đừng quên hàng mới thường lấy khách của hàng cũ. Nếu 30% lượng bán của bánh mới đến từ vị cũ, hãy trừ phần đó ở vị cũ.</p>
+<h2>Khuyến mãi và giá</h2>
+<p>Hồi quy dạng log cho hệ số dễ đọc: độ co giãn giá.</p>
+<p class="ct">ln(Bán) = a + b × ln(Giá) + c × Trưng bày + mùa vụ</p>
+<div class="vd"><h3>Ví dụ: giảm giá 10% kèm trưng bày</h3><p>b = −1,8. Hệ số giá: 0,9<sup>−1,8</sup> = 1,21. Trưng bày nhân 1,15. Nền 500 thùng: 500 × 1,209 × 1,15 ≈ <b>695</b>. Nhớ trừ phần khách mua sớm ở các tuần sau.</p></div>
+<div class="bay"><h3>Ba điều kiện để hồi quy có ích</h3><ul><li>Biết trước giá trị tương lai của biến giải thích. Không thể dự báo kem bằng nhiệt độ nếu chưa biết nhiệt độ.</li><li>Lịch sử có đủ lần thay đổi giá.</li><li>Giảm giá và trưng bày không phải lúc nào cũng đi cùng nhau. Nếu luôn đi cùng, mô hình không tách được công của ai.</li></ul></div>
+<h2>Nhiều cấp, một sự thật</h2>
+<table class="stack"><thead><tr><th>Cách</th><th>Làm</th><th>Hợp khi</th></tr></thead><tbody><tr><td>Bottom-up</td><td>Dự báo SKU rồi cộng lên</td><td>Các SKU có hành vi khác nhau</td></tr><tr><td>Top-down</td><td>Dự báo nhóm rồi chia theo tỷ trọng</td><td>SKU nhiễu, tỷ trọng ổn định</td></tr><tr><td>Middle-out</td><td>Dự báo cấp giữa, cộng lên và chia xuống</td><td>Cây sản phẩm sâu, dùng nhiều nhất</td></tr></tbody></table>
+<p>Ví dụ top-down: nhóm bánh quy 1.000, tỷ trọng 50/30/20% thành 500, 300, 200. Dùng tỷ trọng gần đây, và chỉnh khi có SKU đang khuyến mãi.</p>
+<h2>Còn machine learning?</h2>
+<p>Đáng thử khi có hàng trăm chuỗi liên quan, nhiều biến giải thích biết trước và người duy trì. Vẫn phải qua bài D6: cùng dữ liệu, cùng lag, so với ngây thơ và Holt-Winters. Nếu chỉ nhỉnh hơn một chút, mô hình đơn giản dễ giải thích thường đáng giá hơn trong phòng họp.</p>
+<h2>Bài tập</h2>
+<details><summary>z = 10, p = 4, α = 0,1. SBA?</summary><p>0,95 × 10 ÷ 4 = 2,375 mỗi kỳ.</p></details>
+<details><summary>Co giãn −2, giảm giá 5%. Lượng bán tăng bao nhiêu?</summary><p>0,95<sup>−2</sup> = 1,108, tức khoảng 11%.</p></details>
+
+<div class="end"><button class="mk" data-n="107">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#dp-6">Bài trước: Chấm điểm và kiểm thử dự báo</a><a href="#dp-8">Bài tiếp: Từ dự báo đến quyết định</a></div></article>
+<article id="dp-8"><header class="top" style="--c:#3cc4bd"><p class="ln"><i>D8</i>Demand planning và forecasting</p><h1>Từ dự báo đến quyết định</h1><p class="q">Sai số biến thành tồn kho, tiền và cuộc họp.</p><p>Sách: trang 75–76, 80–87 và 111–115</p></header>
+<div class="vd"><h3>Học xong bạn làm được</h3><ul><li>Đổi MAD thành tồn kho an toàn, và đổi cải thiện dự báo thành tiền.</li><li>Cho thấy dự báo lệch phá mức phục vụ ra sao.</li><li>Trình bày kế hoạch nhu cầu trong họp S&amp;OP.</li></ul></div>
+<h2>Giá trị bằng tiền của dự báo tốt hơn</h2>
+<div class="vd"><h3>Ví dụ: một SKU</h3><p>MAD tháng 40 thùng, không lệch. σ ≈ 1,25 × 40 = 50. Lead time 2 tháng, mục tiêu 95%.</p><p>SS = 1,65 × 50 × √2 = <b>117 thùng</b>. Chuyển sang Holt-Winters, MAD còn 28: σ = 35, SS = <b>82 thùng</b>. Giảm 35 thùng, mỗi thùng vốn 300k, giải phóng 10,5 triệu. Nhân với vài trăm SKU, bạn có một dự án.</p></div>
+<h2>Lệch thì không đệm nổi</h2>
+<p>Cùng SKU đó, SS 117, nhưng dự báo luôn thấp 20 thùng mỗi tháng. Sau 2 tháng lead time, 40 thùng đệm đã mất để bù phần lệch. Phần còn lại là 77, tương ứng z = 77 ÷ 70,7 ≈ 1,09. Mức phục vụ rơi từ 95% xuống <b>khoảng 86%</b>. Sửa Bias trước, rồi mới bàn tồn kho.</p>
+<div class="w" id="w-d8"></div>
+<h2>Khi lead time cũng dao động</h2>
+<p class="ct">SS = z × √( L × σ² + d² × σ<sub>L</sub>² )</p>
+<p>Nhu cầu 500 mỗi tháng, σ = 50, L = 2, lead time lệch chuẩn 0,25 tháng: √(5.000 + 15.625) = 143,6, SS = <b>237</b>, gấp đôi. Nhà cung cấp thất thường tốn kho hơn cả dự báo kém.</p>
+<p>Công thức này vẫn hơi lạc quan. Chạy lại file <code>ch16_uncertainty.py</code> kèm sách: lead time 3, 4 hoặc 5 ngày thay vì đúng 4 làm tỷ lệ hết hàng nhảy từ 5,0% lên 18,6%, và điểm đặt lại phải tăng từ 249,5 lên khoảng 285.</p>
+<h2>Đừng đưa một con số, hãy đưa một khoảng</h2>
+<p>Dự báo tháng tới 500, σ = 50, xấp xỉ phân phối chuẩn:</p>
+<table><thead><tr><th>Câu hỏi</th><th>Mức</th><th>Thùng</th></tr></thead><tbody><tr><td>Thấp thận trọng</td><td>10%</td><td>436</td></tr><tr><td>Giữa</td><td>50%</td><td>500</td></tr><tr><td>Cao thận trọng</td><td>90%</td><td>564</td></tr></tbody></table>
+<p>Với hàng một mùa, chọn mức theo tỷ lệ tới hạn ở bài 11. Với công suất, dùng các kịch bản này ở bài 16.</p>
+<h2>Một trang cho họp S&amp;OP</h2>
+<ol><li><b>Điểm số tháng trước:</b> WAPE, Bias, ba SKU sai lớn nhất và lý do.</li><li><b>Thay đổi so với kế hoạch trước:</b> tăng giảm bao nhiêu, vì giả định nào.</li><li><b>Khoảng và rủi ro:</b> điều gì làm số thực tế rơi về 436 hoặc lên 564.</li><li><b>Khoảng cách với mục tiêu và công suất</b>, tính bằng thùng và bằng tiền.</li><li><b>Quyết định cần hôm nay:</b> một hoặc hai câu, có người chịu trách nhiệm.</li></ol>
+<h2>Bài thực hành cuối chuyên đề</h2>
+<p>Dùng bộ 48 tháng có sẵn trong phòng thí nghiệm ở bài D6, hoặc dữ liệu thật của bạn.</p>
+<ol><li>Vẽ chuỗi, ghi các thành phần bạn thấy.</li><li>Chạy với lag 1 và lag 3. Phương pháp nào thắng? Có đổi không?</li><li>Ghi MAD và Bias của phương pháp thắng ở lag bằng lead time.</li><li>Tính tồn kho an toàn bằng công cụ phía trên.</li><li>Viết một trang S&amp;OP theo mẫu năm mục.</li><li>Nêu một giả định mà nếu sai sẽ làm hỏng kế hoạch.</li></ol>
+<table class="stack"><thead><tr><th>Tiêu chí tự chấm</th><th>Đạt khi</th></tr></thead><tbody><tr><td>Phương pháp</td><td>Thắng mốc ngây thơ phù hợp trên dữ liệu chưa dùng</td></tr><tr><td>Sai số</td><td>Đo ở đúng lag, nêu cả Bias và MAD</td></tr><tr><td>Quyết định</td><td>Có số tồn kho và số tiền</td></tr><tr><td>Trình bày</td><td>Người không biết thống kê vẫn hiểu cần quyết gì</td></tr></tbody></table>
+<h2>Bài tập</h2>
+<details><summary>MAD tuần 24, lead time 4 tuần, xem kho mỗi tuần, z = 1,65. Tồn kho an toàn?</summary><p>σ = 30. Phải đệm cho 4 + 1 = 5 tuần: 1,65 × 30 × √5 ≈ 111.</p></details>
+<details><summary>Giám đốc hỏi: “Sao không đặt mục tiêu WAPE 5% cho mọi SKU?”</summary><p>Mỗi SKU có phần nhiễu không dự báo được. Mục tiêu hợp lý là thắng mốc ngây thơ, và giảm dần Bias về 0. Đặt một con số chung sẽ khuyến khích người ta làm đẹp thước đo thay vì làm tốt quyết định.</p></details>
+<div class="end"><button class="mk" data-n="108">Đánh dấu đã học</button></div><div class="end" style="margin-top:8px"><a href="#dp-7">Bài trước: Các ca khó</a><a href="#du-bao">Về chuyên đề</a></div></article>
+
+<section id="du-bao"><style>#du-bao .top{margin-inline:0!important}</style><header class="top" style="--c:#3cc4bd"><h1>Demand planning và forecasting</h1><p class="q">8 bài, từ dữ liệu thô đến cuộc họp S&amp;OP</p></header><div class="in" style="padding-bottom:56px"><div style="max-width:900px;margin:auto"><p>Bài 10 và file kèm sách dừng ở ba phương pháp cơ bản. Chuyên đề này dùng lại dữ liệu đó, rồi bổ sung những phần sách chỉ nhắc qua hoặc không có. Mỗi bài ghi rõ phần nào từ sách, phần nào mở rộng.</p><ul class="dpl"></ul>
+<h2>Lộ trình gợi ý</h2><table class="stack"><thead><tr><th>Buổi</th><th>Bài</th><th>Kết quả mang về</th></tr></thead><tbody><tr><td>1</td><td>D1, D2</td><td>Lịch demand planning và một bộ dữ liệu đã làm sạch</td></tr><tr><td>2</td><td>D3, D4</td><td>Danh mục SKU đã phân nhóm, Holt tính tay</td></tr><tr><td>3</td><td>D5, D6</td><td>Bảng so sánh phương pháp trên dữ liệu chưa dùng</td></tr><tr><td>4</td><td>D7, D8</td><td>Một trang S&amp;OP có khoảng dự báo, tồn kho và tiền</td></tr></tbody></table><p>Mỗi buổi khoảng 2 giờ tự học, gồm cả bài tập.</p></div></div></section>
+<section id="tra-cuu"><div class="ref in" style="padding-block:36px 56px"><h1 style="font-size:40px;margin-top:0">Tra cứu nhanh</h1>
+<h2>Công thức</h2><table class="stack"><thead><tr><th>Tên</th><th>Công thức</th><th>Bài</th></tr></thead><tbody id="fm"></tbody></table>
+<h2>Thuật ngữ Anh – Việt</h2><label for="gq"><b>Tìm thuật ngữ</b></label><input id="gq" type="search" placeholder="ví dụ: shadow, tồn kho" style="display:block;width:100%;font:16px inherit;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);margin-block:6px 14px">
+<table class="stack"><thead><tr><th>Tiếng Anh</th><th>Nghĩa dễ hiểu</th><th>Bài</th></tr></thead><tbody id="gl"></tbody></table><p id="gn" hidden>Không tìm thấy. Thử từ ngắn hơn.</p>
+<h2>Đọc thêm</h2><ul><li>H. P. Williams, <em>Model Building in Mathematical Programming</em>: nghệ thuật lập mô hình.</li><li>Silver, Pyke, Thomas, <em>Inventory and Production Management in Supply Chains</em>: tồn kho và sản xuất.</li><li>Hyndman, Athanasopoulos, <em>Forecasting: Principles and Practice</em>: miễn phí tại <a href="https://otexts.com/fpp3/">otexts.com/fpp3</a>.</li><li>Chopra, Meindl, <em>Supply Chain Management</em>: chiến lược và mạng lưới.</li><li>Pinedo, <em>Scheduling</em>: xếp lịch. Toth, Vigo, <em>Vehicle Routing</em>: định tuyến.</li><li>S. L. Savage, <em>The Flaw of Averages</em>: vì sao kế hoạch theo trung bình thất bại.</li><li>File mẫu kèm sách (Python, Excel): <a href="https://github.com/xain1999/supply-chain-optimization-companion">GitHub của tác giả</a>.</li></ul></div></section>
+</main>
+<script>
+{
+document.documentElement.classList.add('js');
+const $=i=>document.getElementById(i),T=[["Vì sao cần tối ưu hóa", "9–14"], ["Ngôn ngữ của tối ưu hóa", "15–21"], ["Giải và đọc kết quả", "22–28"], ["Khuôn mẫu mô hình hóa", "29–36"], ["Bài toán vận tải", "38–44"], ["Tối ưu mạng lưới", "45–49"], ["Định tuyến xe", "50–57"], ["Đặt kho ở đâu", "58–63"], ["Bên trong nhà kho", "64–69"], ["Dự báo nhu cầu", "71–77"], ["Tối ưu tồn kho", "78–84"], ["Chính sách tồn kho", "85–91"], ["Mua hàng và chọn nhà cung cấp", "92–97"], ["Hoạch định sản xuất tổng hợp", "98–102"], ["Cỡ lô và lịch sản xuất", "103–109"], ["Tối ưu khi tương lai bất định", "111–116"], ["Carbon trong chuỗi cung ứng", "117–121"], ["Giải bằng Excel và Python", "122–128"], ["Đưa tối ưu hóa vào tổ chức", "129–134"], ["Tình huống tổng hợp", "135–140"], ["Giao chặng cuối và chia hàng", "141–146"]],DP=["Quy trình demand planning", "Làm sạch dữ liệu nhu cầu", "Phân nhóm và chọn phương pháp", "Từ trung bình trượt đến Holt", "Mùa vụ và Holt-Winters", "Chấm điểm và kiểm thử dự báo", "Các ca khó", "Từ dự báo đến quyết định"];
+const PT=[['Nền tảng','#3cc4bd'],['Di chuyển hàng','#f0b93a'],['Tồn kho và sản xuất','#7fb2ff'],['Bất định và thực hành','#ff8f78']];
+const nf=(x,d=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const F=[['Holt-Winters nhân','(L + T) × S cùng mùa năm trước','D5'],['Độ trễ trên chuỗi có xu hướng','Trượt: T(k + 1)/2; mũ: T/α','D4'],['SBA','(1 − α/2) × z ÷ p','D7'],['WAPE','Σ|sai| ÷ Σ thực tế','D6'],['Trọng tâm','X = Σdx ÷ Σd, Y = Σdy ÷ Σd',8],['Liên kết phí cố định','L·y ≤ x ≤ U·y',4],['Cân bằng dòng chảy','dòng ra − dòng vào = cung ròng',6],['Chặn vòng con (MTZ)','uᵢ − uⱼ + n·xᵢⱼ ≤ n − 1',7],['Clarke-Wright','sᵢⱼ = d₀ᵢ + d₀ⱼ − dᵢⱼ',7],['Khu nhặt nhanh','vᵢ = V√fᵢ ÷ Σ√f',9],['Định luật Little','WIP = thông lượng × thời gian',9],['San bằng mũ','F mới = αD + (1 − α)F',10],['Độ lệch sai số','σₑ ≈ 1,25 × MAD',10],['EOQ','Q* = √(2DS/H)',11],['Phạt khi lệch EOQ','½(Q/Q* + Q*/Q)',11],['Điểm đặt hàng lại','ROP = dL + zσ√L',11],['Người bán báo','Cᵤ ÷ (Cᵤ + Cₒ)',11],['Mức đặt định kỳ','S = d(R + L) + zσ√(R + L)',12],['Fill rate','1 − σ_L·G(z) ÷ Q',12],['Gộp rủi ro','SS gộp = SS một điểm × √n',12],['Tổng chi phí mua','Dp + (D/Q)S + (Q/2)hp',13],['Cân bằng tồn kho','Iₜ = Iₜ₋₁ + Pₜ − Dₜ',14],['EVPI','kỳ vọng khi biết trước − kỳ vọng tốt nhất',16],['Phát thải','hoạt động × hệ số',17],['Giá trị biên khi chia hàng','s + (p − s)·P(D > q)',21]];
+const G=[['ADI / CV²','Nhịp có nhu cầu và độ thất thường của cỡ đơn','D3'],['Croston / SBA','Dự báo nhu cầu ngắt quãng','D7'],['Damped trend','Xu hướng tắt dần khi dự báo xa','D4'],['Demand plan','Dự báo nền cộng những gì đã biết trước','D1'],['Holt-Winters','Holt có thêm mùa vụ','D5'],['Lag','Khoảng cách từ lúc lập dự báo đến kỳ được dự báo','D6'],['Rolling origin','Kiểm thử cuốn chiếu, không nhìn trộm tương lai','D6'],['S&amp;OP','Quy trình tháng cân cung, cầu và tài chính','D1'],['Unconstrained demand','Khách muốn mua bao nhiêu, chưa xét công suất','D1'],['WAPE','Tổng sai số tuyệt đối chia tổng thực tế','D6'],['ABC classification','Xếp hạng món hàng theo giá trị dùng mỗi năm',12],['Aggregate planning','Hoạch định sản xuất, lao động, tồn kho theo tháng',14],['Assignment problem','Ghép một với một sao cho tổng thấp nhất',6],['Batch picking','Nhặt nhiều đơn trong một chuyến đi',9],['Bias','Sai số trung bình; khác 0 là dự báo lệch',10],['Big-M','Hằng số đủ lớn để tắt ràng buộc; càng sát càng tốt',4],['Bill of materials','Định mức linh kiện cho một sản phẩm',15],['Binary variable','Biến 0/1 cho quyết định có hay không',4],['Binding constraint','Ràng buộc chặt, đã dùng hết',3],['Bottleneck','Nút thắt giới hạn thông lượng',6],['Branch and bound','Nhánh và cận, cách giải bài có biến nguyên',8],['Chase / Level','Đuổi theo nhu cầu / làm đều tay',14],['Concave / Convex cost','Đơn giá giảm dần / tăng dần',4],['Constraint','Ràng buộc phải tôn trọng',1],['Critical ratio','Tỷ lệ tới hạn cho đơn hàng một mùa',11],['Cycle service level','Tỷ lệ chu kỳ không hết hàng',12],['Decision variable','Thứ bạn được chọn',1],['Dual','Bài toán đối ngẫu, định giá nguồn lực',3],['EDD','Việc gần hạn nhất làm trước',15],['EOQ','Lượng đặt hàng kinh tế',11],['Epsilon-constraint','Tối ưu một mục tiêu, đặt trần cho mục tiêu kia',4],['EVPI','Mức tối đa đáng trả để biết trước tương lai',16],['Feasible region','Tập các kế hoạch làm được',3],['Fill rate','Tỷ lệ nhu cầu giao ngay từ kho',12],['Forecast value added','Bước dự báo có thắng cách ngây thơ không',10],['Goal programming','Bám mục tiêu, phạt phần thừa và thiếu',4],['Holt’s method','San bằng mũ có thêm xu hướng',10],['Infeasible','Vô nghiệm, hứa quá khả năng',3],['Inventory position','Trên kệ + đang về − nợ khách',11],['Johnson’s rule','Xếp việc qua hai máy để xong sớm nhất',15],['Landed cost','Giá đến tận nơi: giá mua, cước, bảo hiểm, thuế',13],['Lead time','Thời gian từ lúc đặt đến lúc nhận hàng',11],['Linear program (LP)','Quy hoạch tuyến tính',2],['Lot sizing','Chọn cỡ lô khi nhu cầu thay đổi',15],['MAD / MAPE / RMSE','Ba thước đo độ lớn sai số dự báo',10],['Makespan','Thời gian đến khi xong việc cuối cùng',15],['Marginal value','Giá trị của một đơn vị thêm',21],['Maximin','Chọn phương án có trường hợp xấu nhất tốt nhất',16],['MILP','LP có thêm biến nguyên hoặc nhị phân',4],['Minimax regret','Giảm mức tiếc nuối lớn nhất',16],['Minimum-cost flow','Mô hình mạng lưới tổng quát',6],['Monte Carlo','Thử kế hoạch qua hàng nghìn tương lai ngẫu nhiên',16],['MRP','Tính nhu cầu linh kiện theo thời gian',15],['Nearest neighbor','Luôn đến điểm gần nhất chưa ghé',7],['Newsvendor','Đặt một lần cho một mùa',11],['Objective function','Hàm mục tiêu, một con số cần tối ưu',1],['p-median','Chọn p kho để khoảng cách trung bình nhỏ nhất',8],['Periodic review','Canh kho theo lịch cố định',12],['Pipeline inventory','Hàng đang trên đường',13],['Recourse','Ứng biến sau khi biết tương lai',16],['Reduced cost','Mức phải cải thiện để một món đáng làm',3],['Reorder point (ROP)','Mức tồn kho thì phải đặt thêm',11],['Risk pooling','Gộp tồn kho để giảm đệm',12],['Robust optimization','Phương án chịu được cả một khoảng số liệu',16],['Safety stock','Tồn kho an toàn',11],['Scope 1, 2, 3','Phát thải trực tiếp, năng lượng mua, phần còn lại',17],['Seasonal index','Chỉ số mùa so với trung bình',10],['Sensitivity analysis','Đổi đầu vào thì kết quả đổi ra sao',3],['Set covering','Ít kho nhất để phủ hết trong bán kính R',8],['Shadow price','Giá trị của thêm một đơn vị nguồn lực',3],['Silver-Meal','Mẹo chọn cỡ lô theo chi phí trung bình mỗi kỳ',15],['Simplex','Thuật toán đi từ góc này sang góc khác',3],['Slack','Phần dư chưa dùng',3],['Slotting','Chọn vị trí cho hàng trong kho',9],['SPT','Việc ngắn nhất làm trước',15],['Subtour','Vòng con không đi qua kho',7],['Total cost of ownership','Tổng chi phí sở hữu',13],['Tracking signal','Tổng sai số ÷ MAD, ngoài ±4 là đáng ngờ',10],['Transshipment','Chuyển hàng qua điểm trung gian',5],['Two-opt (2-opt)','Đổi hai đoạn đường để tuyến ngắn hơn',7],['Two-stage model','Quyết trước một phần, ứng biến phần sau',16],['Unbounded','Không bị chặn, thường là thiếu ràng buộc',3],['VSS','Lợi ích của việc tính đến bất định',16],['Wagner-Whitin','Cách chọn cỡ lô tối ưu theo kỳ',15]];
+const row=a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td><a href="#${/^D/.test(a[2])?'dp-'+a[2][1]:'bai-'+a[2]}">Bài ${a[2]}</a></td></tr>`;
+$('fm').innerHTML=F.map(row).join('');
+const nm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const gl=()=>{const q=nm($('gq').value.trim()),r=G.filter(a=>nm(a[0]+' '+a[1]).includes(q));$('gl').innerHTML=r.map(row).join('');$('gn').hidden=r.length>0};
+$('gq').oninput=gl;gl();
+// tiến độ
+let done=[];try{done=JSON.parse(localStorage.getItem('scm-done')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('scm-done',JSON.stringify(done))}catch(e){}};
+$('jump').innerHTML='<option value="home">Chọn bài…</option>'+'<optgroup label="Chuyên đề dự báo">'+DP.map((t,i)=>`<option value="dp-${i+1}">D${i+1}. ${t}</option>`).join('')+'</optgroup><optgroup label="21 bài theo sách">'+T.map((t,i)=>`<option value="bai-${i+1}">${i+1}. ${t[0]}</option>`).join('')+'</optgroup>';
+const dl=()=>document.querySelectorAll('.dpl').forEach(u=>u.innerHTML=DP.map((t,i)=>`<li><a class="${done.includes(101+i)?'done':''}" href="#dp-${i+1}"><i>D${i+1}</i><span>${t}</span></a></li>`).join(''));
+$('jump').onchange=e=>location.hash=e.target.value;
+// bản đồ ga
+function map(){const m=$('map'),W=m.clientWidth;if(!W)return;const wide=W>=900,rows=[[1,4],[5,9],[10,15],[16,21]];let P=[],lab=[],H;
+ if(wide){const rh=128;rows.forEach(([a,b],r)=>{const n=b-a+1,x0=92,x1=W-92,y=44+r*rh;for(let k=0;k<n;k++){const f=k/(n-1),x=r%2?x1-(x1-x0)*f:x0+(x1-x0)*f;P.push([x,y,r])}lab.push([r%2?x1+13:x0-13,y-46,r])});H=44+3*rh+80}
+ else{let y=36;rows.forEach(([a,b],r)=>{const x=r%2?52:20;lab.push([x+30,y-20,r]);y+=24;for(let k=a;k<=b;k++){P.push([x,y,r]);y+=46}y+=34});H=y-30}
+ m.style.height=H+'px';let s='';
+ for(let i=1;i<P.length;i++){const[a,b,r]=P[i-1],[c,d,q]=P[i];let p;if(b===d||(!wide&&a===c))p=`M${a} ${b}L${c} ${d}`;else if(wide){const o=q%2?W-7:7;p=`M${a} ${b}L${q%2?o-22:o+22} ${b}L${o} ${b+22}L${o} ${d-22}L${q%2?o-22:o+22} ${d}L${c} ${d}`}else p=`M${a} ${b}L${a} ${d-Math.abs(c-a)-14}L${c} ${d-14}L${c} ${d}`;s=`<path d="${p}" fill="none" stroke="${PT[q][1]}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>`+s}
+ m.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="true">${s}</svg>`+lab.map(([x,y,r])=>`<div class="pn" style="${wide&&r%2?`right:${W-x}px`:`left:${x}px`};top:${y}px;--c:${PT[r][1]}">${PT[r][0]}</div>`).join('')+P.map(([x,y,r],i)=>{const n=i+1,w=wide?Math.min(165,(W-184)/(rows[r][1]-rows[r][0])-12):W-x-34;return`<a class="st ${done.includes(n)?'done':''}" href="#bai-${n}" style="--c:${PT[r][1]};width:${w}px;${wide?`left:${x-w/2}px;top:${y+20}px;text-align:center`:`left:${x+26}px;top:${y-12}px;min-height:36px`}"><i style="${wide?'left:calc(50% - 13px);top:-33px':'left:-39px;top:-1px'}"></i><span>${n}. ${T[i][0]}</span></a>`}).join('');
+ const nb=done.filter(x=>x<100).length;$('prog').textContent=nb?`Bạn đã học ${nb}/21 bài.`:''}
+const mo=new ResizeObserver(map);mo.observe($('map'));
+// chuyển trang
+function go(){let id=location.hash.slice(1)||'home',el=$(id);if(!el||!/^(home|tra-cuu|du-bao|(bai|dp)-\d+)$/.test(id)){id='home';el=$(id)}document.querySelectorAll('.show').forEach(e=>e.classList.remove('show'));el.classList.add('show');$('jump').value=/^(bai|dp)/.test(id)?id:'home';scrollTo(0,0);dl();if(id==='home')map()}
+addEventListener('hashchange',go);
+document.querySelectorAll('.mk').forEach(b=>{const n=+b.dataset.n,p=()=>{const d=done.includes(n);b.classList.toggle('on',d);b.textContent=d?'Đã học xong':'Đánh dấu đã học'};b.onclick=()=>{done=done.includes(n)?done.filter(x=>x!==n):[...done,n];save();p()};p()});
+// tiện ích công cụ
+const rg=(id,l,a,b,v,st=1)=>`<label>${l}: <output id="${id}-o"></output><input type="range" id="${id}" min="${a}" max="${b}" value="${v}" step="${st}"></label>`;
+const nu=(id,l,v,st='any')=>`<label>${l}<input type="number" id="${id}" value="${v}" min="0" step="${st}" inputmode="decimal"></label>`;
+const o=(l,v)=>`<div>${l}<b>${v}</b></div>`,V=i=>+$(i).value;
+const wire=(id,f)=>{$(id).addEventListener('input',f);f();const r=new ResizeObserver(f);r.observe($(id))};
+const phi=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI),cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),p=phi(z)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p},inv=p=>{let a=-6,b=6;for(let i=0;i<60;i++){const m=(a+b)/2;cdf(m)<p?a=m:b=m}return(a+b)/2};
+// LP
+$('w-lp').innerHTML=`<h3>Thử: kéo để thấy lời giải nhảy góc</h3><div class="ctl">${rg('lt','Giờ trộn',40,160,80,5)}${rg('ln','Giờ nướng',60,260,120,5)}${rg('lx','Lãi bánh quy (k)',10,90,30)}${rg('ly','Lãi bông lan (k)',10,90,50)}</div><svg id="lp-s" role="img" aria-label="Miền khả thi của bài toán Bánh Mộc"></svg><div class="out" id="lp-o"></div>`;
+const lpz=(t,n,p,q)=>{const c=[[0,0],[Math.min(t,n/3),0],[0,Math.min(t/2,n/2)]],x=(n-t)/2,y=(t-x)/2;if(x>=0&&y>=0)c.push([x,y]);return c.map(a=>[...a,p*a[0]+q*a[1]]).sort((a,b)=>b[2]-a[2])};
+wire('w-lp',()=>{const t=V('lt'),n=V('ln'),p=V('lx'),q=V('ly');['lt','ln','lx','ly'].forEach(i=>$(i+'-o').textContent=$(i).value);const s=$('lp-s'),W=s.clientWidth||600,H=300;s.setAttribute('height',H);const X=x=>40+x*(W-60)/95,Y=y=>H-30-y*(H-50)/85,c=lpz(t,n,p,q),b=c[0];
+ const poly=c.slice().sort((a,b)=>Math.atan2(a[1]-.01,a[0]-.01)-Math.atan2(b[1]-.01,b[0]-.01));const ord=[[0,0],...poly.filter(a=>a[0]||a[1]).sort((a,b)=>Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]))];
+ const L=(x1,y1,x2,y2,st)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" ${st}/>`;const z=b[2];
+ const clip=`<clipPath id="lpc"><rect x="40" y="0" width="${W-50}" height="${H-30}"/></clipPath>`;
+ s.innerHTML=clip+`<g clip-path="url(#lpc)"><polygon points="${ord.map(a=>X(a[0])+','+Y(a[1])).join(' ')}" fill="var(--teal)" opacity=".25"/>`+L(0,t/2,t,0,'stroke="var(--teal)" stroke-width="2.5"')+L(0,n/2,n/3,0,'stroke="var(--mut)" stroke-width="2.5"')+L(0,z/q,z/p,0,'stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="7 5"')+'</g>'+L(0,0,95,0,'stroke="var(--ink)"')+L(0,0,0,82,'stroke="var(--ink)"')+[20,40,60,80].map(k=>`<text x="${X(k)}" y="${H-10}" text-anchor="middle">${k}</text><text x="32" y="${Y(k)+5}" text-anchor="end">${k}</text>`).join('')+`<circle cx="${X(b[0])}" cy="${Y(b[1])}" r="8" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>`;
+ const st=lpz(t+.01,n,p,q)[0][2],sn=lpz(t,n+.01,p,q)[0][2];
+ $('lp-o').innerHTML=o('Bánh quy (trục ngang)',nf(b[0],1))+o('Bông lan (trục đứng)',nf(b[1],1))+o('Lãi',nf(z)+'k')+o('Giá bóng giờ trộn',nf((st-z)*100,1)+'k')+o('Giá bóng giờ nướng',nf((sn-z)*100,1)+'k')+`<div style="flex-basis:100%">Đường xanh: giờ trộn. Đường xám: giờ nướng. Nét đứt: đường lãi. Giá bóng tính cho chiều tăng thêm giờ.</div>`});
+// vận tải
+$('w-tp').innerHTML=`<h3>Thử: đổi cước, xem tham lam thua bao nhiêu</h3><div class="ctl six">${['K1→V1','K1→V2','K1→V3','K2→V1','K2→V2','K2→V3'].map((l,i)=>nu('tp'+i,l+' (k)',[10,6,9,7,4,8][i])).join('')}</div><div class="out" id="tp-o"></div>`;
+wire('w-tp',()=>{const c=[0,1,2,3,4,5].map(i=>Math.max(0,V('tp'+i)||0)),D=[200,200,150];let best=[1e18];for(let a=0;a<=200;a+=10)for(let b=0;b<=200;b+=10){const d=300-a-b;if(d<0||d>150)continue;const x=[a,b,d,200-a,200-b,150-d],z=x.reduce((s,v,i)=>s+v*c[i],0);if(z<best[0])best=[z,x]}
+ const S=[300,250],E=D.slice();let g=0;c.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).forEach(([v,i])=>{const q=Math.min(S[i/3|0],E[i%3]);S[i/3|0]-=q;E[i%3]-=q;g+=q*v});
+ $('tp-o').innerHTML=o('Tối ưu',nf(best[0])+'k')+o('Tham lam',nf(g)+'k')+o('Chênh lệch',nf(g-best[0])+'k')+`<div style="flex-basis:100%">Kế hoạch tối ưu: ${best[1].map((v,i)=>v?`K${(i/3|0)+1}→V${i%3+1}: ${v}`:'').filter(Boolean).join('; ')}</div>`});
+// TSP
+const tp=[[0,0],[8,0],[4,2],[3,5],[-5,4],[7,-3],[2,-2],[-8,0]],ts=[[[6,2,3,1,5,4,7],'Láng giềng gần nhất. Khách 4 và 7 ở phía tây bị bỏ lại đến cuối.'],[[6,5,1,3,2,4,7],'Sau đổi đoạn lần 1: gom cụm phía đông gọn hơn.'],[[6,5,1,2,3,4,7],'Sau đổi đoạn lần 2. Thử hết 2.520 vòng: đây là tuyến ngắn nhất.']];let ti=0;
+const td=r=>[0,...r].reduce((s,a,i,A)=>{const b=i+1<A.length?A[i+1]:0;return s+Math.hypot(tp[a][0]-tp[b][0],tp[a][1]-tp[b][1])},0);
+$('w-tsp').innerHTML=`<h3>Xem 2-opt sửa tuyến</h3><svg id="ts-s" role="img" aria-label="Tuyến xe qua bảy khách"></svg><div class="out" id="ts-o"></div><div class="ctl"><button id="ts-b" class="main">Cải thiện một bước</button><button id="ts-r">Làm lại</button></div>`;
+const tdr=()=>{const s=$('ts-s'),W=s.clientWidth||600,k=Math.min((W-50)/18,34),H=k*10.4;s.setAttribute('height',H);const X=p=>W/2+p[0]*k,Y=p=>H*.59-p[1]*k,[r,m]=ts[ti];s.innerHTML=`<polygon points="${[0,...r].map(i=>X(tp[i])+','+Y(tp[i])).join(' ')}" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linejoin="round"/>`+tp.map((p,i)=>`<circle cx="${X(p)}" cy="${Y(p)}" r="14" fill="${i?'var(--bg)':'var(--gold)'}" stroke="var(--ink)" stroke-width="2"/><text x="${X(p)}" y="${Y(p)+5}" text-anchor="middle" font-weight="600">${i||''}</text>`).join('');$('ts-o').innerHTML=o('Tổng quãng đường',nf(td(r),1)+' km')+o('So với lúc đầu',nf((td(r)/td(ts[0][0])-1)*100)+'%')+`<div style="flex-basis:100%">${m} Chấm vàng là kho.</div>`;$('ts-b').disabled=ti>1;$('ts-b').style.opacity=ti>1?.45:1};
+$('ts-b').onclick=()=>{ti=Math.min(2,ti+1);tdr()};$('ts-r').onclick=()=>{ti=0;tdr()};const to=new ResizeObserver(tdr);to.observe($('w-tsp'));
+// dự báo
+const Yv=[200,212,208,225,221,238,232,247,251,256,262,270];
+$('w-fc').innerHTML=`<h3>Thử: chỉnh α và β của Holt</h3><div class="ctl">${rg('fa','α (mức nền)',.05,.95,.3,.05)}${rg('fb','β (xu hướng)',0,.95,.2,.05)}</div><svg id="fc-s" role="img" aria-label="Nhu cầu thực tế và ba dự báo"></svg><div class="out" id="fc-o"></div>`;
+wire('w-fc',()=>{const a=V('fa'),b=V('fb');$('fa-o').textContent=nf(a,2);$('fb-o').textContent=nf(b,2);let l=200,t=4,H=[];for(let i=1;i<12;i++){H[i]=l+t;const n=a*Yv[i]+(1-a)*(l+t);t=b*(n-l)+(1-b)*t;l=n}const S=[,200];for(let i=1;i<11;i++)S[i+1]=a*Yv[i]+(1-a)*S[i];
+ const s=$('fc-s'),W=s.clientWidth||600,h=260;s.setAttribute('height',h);const X=i=>36+i*(W-120)/11,Yy=v=>h-28-(v-190)*(h-50)/95,ln=(d,c,ds='')=>`<polyline points="${d.map((v,i)=>v&&i>=3?X(i)+','+Yy(v):'').filter(Boolean).join(' ')}" fill="none" stroke="${c}" stroke-width="3" ${ds}/>`;
+ s.innerHTML=[200,230,260].map(v=>`<line x1="36" x2="${W-84}" y1="${Yy(v)}" y2="${Yy(v)}" stroke="var(--line)"/><text x="30" y="${Yy(v)+5}" text-anchor="end">${v}</text>`).join('')+`<polyline points="${Yv.map((v,i)=>X(i)+','+Yy(v)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+Yv.map((v,i)=>`<circle cx="${X(i)}" cy="${Yy(v)}" r="4" fill="var(--ink)"/>`+(i%2?'':`<text x="${X(i)}" y="${h-6}" text-anchor="middle">T${i+1}</text>`)).join('')+ln(S,'var(--gold)')+ln(H,'var(--teal)')+(()=>{let y1=Yy(H[11]),y2=Yy(S[11]),y0=Yy(270)-8;y1=Math.max(y1,y0+17);y2=Math.max(y2,y1+17);return`<text x="${X(11)+10}" y="${y0+4}">Thực tế</text><text x="${X(11)+10}" y="${y1+4}" style="fill:var(--teal)">Holt</text><text x="${X(11)+10}" y="${y2+4}" style="fill:var(--gold)">Mũ đơn</text>`})();
+ const E=d=>{let b=0,m=0;for(let i=3;i<12;i++){const e=Yv[i]-d[i];b+=e;m+=Math.abs(e)}return[b/9,m/9]},h1=E(H),s1=E(S);$('fc-o').innerHTML=o('Holt: Bias',nf(h1[0],1))+o('Holt: MAD',nf(h1[1],1))+o('Mũ đơn: MAD',nf(s1[1],1))+o('Holt dự báo tháng 13',nf(l+t))+`<div style="flex-basis:100%">Sai số tính trên tháng 4–12. Chọn α, β để MAD nhỏ trên dữ liệu cũ không bảo đảm dự báo tương lai tốt, hãy luôn kiểm tra trên dữ liệu chưa dùng.</div>`});
+// tồn kho
+$('w-inv').innerHTML=`<h3>Máy tính tồn kho</h3><div class="ctl">${nu('iD','Nhu cầu mỗi năm D',9000)}${nu('iS','Chi phí mỗi lần đặt S (k)',400)}${nu('iH','Giữ 1 đơn vị/năm H (k)',20)}${nu('id','Nhu cầu mỗi ngày d',100)}${nu('is','Độ lệch chuẩn ngày σ',20)}${nu('iL','Lead time L (ngày)',4)}</div><div class="ctl">${rg('iz','Mức phục vụ (%)',50,99.9,95,.1)}</div><div class="out" id="in-o"></div>`;
+wire('w-inv',()=>{const[D,S,H,d,s,L]=['iD','iS','iH','id','is','iL'].map(V),p=V('iz');$('iz-o').textContent=nf(p,1);if(!(D>0&&S>0&&H>0)){$('in-o').textContent='D, S và H phải lớn hơn 0.';return}const Q=Math.sqrt(2*D*S/H),z=inv(p/100),ss=z*s*Math.sqrt(L);$('in-o').innerHTML=o('EOQ',nf(Q))+o('Số lần đặt/năm',nf(D/Q,1))+o('Chi phí đặt + giữ',nf(Math.sqrt(2*D*S*H))+'k')+o('z',nf(z,3))+o('Tồn kho an toàn',nf(ss))+o('Điểm đặt lại',nf(d*L+ss))});
+// fill rate
+$('w-fill').innerHTML=`<h3>Thử: CSL và fill rate cách nhau bao xa</h3><div class="ctl">${rg('fz','CSL (%)',50,99.5,95,.5)}${rg('fq','Cỡ lô Q',50,1200,600,10)}${rg('fs','σ trong lead time',10,120,40,5)}</div><div class="out" id="fi-o"></div>`;
+wire('w-fill',()=>{const c=V('fz'),Q=V('fq'),s=V('fs');$('fz-o').textContent=nf(c,1);$('fq-o').textContent=Q;$('fs-o').textContent=s;const z=inv(c/100),g=phi(z)-z*(1-cdf(z));$('fi-o').innerHTML=o('Fill rate',nf(Math.max(0,1-s*g/Q)*100,2)+'%')+o('Tồn kho an toàn',nf(z*s))+o('Thiếu mỗi chu kỳ',nf(s*g,2))});
+// lịch
+const J={A:[5,9],B:[2,14],C:[7,12],D:[3,4],E:[4,20]},R={FCFS:'ABCDE',SPT:'BDEAC',EDD:'DACBE','Ít đơn trễ nhất':'DABEC'};let rk='FCFS';
+$('w-sch').innerHTML=`<h3>Năm việc, bốn cách xếp</h3><p>Giờ làm và hạn: A 5/9, B 2/14, C 7/12, D 3/4, E 4/20.</p><div class="ctl">${Object.keys(R).map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><div id="sc-g" style="display:flex;height:56px;border-radius:10px;overflow:hidden;gap:2px"></div><div class="out" id="sc-o"></div>`;
+const sc=()=>{document.querySelectorAll('#w-sch button').forEach(b=>b.classList.toggle('on',b.dataset.k===rk));let t=0,f=0,m=-99,n=0,h='';for(const j of R[rk]){t+=J[j][0];f+=t;const l=t-J[j][1];m=Math.max(m,l);if(l>0)n++;h+=`<div style="flex:${J[j][0]};background:${l>0?'var(--gold)':'var(--teal)'};color:var(--bg);font-weight:800;display:grid;place-items:center;line-height:1.1;text-align:center">${j}<small style="font-size:13px">${l>0?'trễ '+l:'kịp'}</small></div>`}$('sc-g').innerHTML=h;$('sc-o').innerHTML=o('Thời gian lưu TB',nf(f/5,1)+' giờ')+o('Trễ nhiều nhất',m+' giờ')+o('Số việc trễ',n)};
+document.querySelectorAll('#w-sch button').forEach(b=>b.onclick=()=>{rk=b.dataset.k;sc()});sc();
+// Monte Carlo
+$('w-mc').innerHTML=`<h3>Mô phỏng 40.000 chu kỳ đặt hàng</h3><div class="ctl">${rg('mr','Điểm đặt lại (ROP)',400,700,466,2)}${rg('mv','Lead time dao động ± ngày',0,2,1)}</div><svg id="mc-s" role="img" aria-label="Phân phối nhu cầu trong lead time"></svg><div class="out" id="mc-o"></div><button id="mc-b">Chạy lại với số ngẫu nhiên mới</button>`;
+let mc=[],mk=-1;const sim=v=>{mc=new Float64Array(40000);for(let i=0;i<40000;i++){const L=4-v+Math.floor(Math.random()*(2*v+1));mc[i]=100*L+20*Math.sqrt(L)*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283185307*Math.random())}mc.sort();mk=v};
+const md=()=>{const v=V('mv'),r=V('mr');if(mk!==v)sim(v);$('mr-o').textContent=r;$('mv-o').textContent=v;const s=$('mc-s'),W=s.clientWidth||600,h=190,N=50,c=Array(N).fill(0);s.setAttribute('height',h);let out=0;for(const x of mc){if(x>r)out++;const k=Math.floor((x-100)/13);if(k>=0&&k<N)c[k]++}const M=Math.max(...c),bw=W/N;s.innerHTML=c.map((n,k)=>`<rect x="${k*bw}" y="${h-24-n/M*(h-34)}" width="${bw-1}" height="${n/M*(h-34)}" fill="${100+13*k>=r?'var(--gold)':'var(--teal)'}"/>`).join('')+[200,400,600].map(q=>`<text x="${(q-100)/13*bw}" y="${h-5}" text-anchor="middle">${q}</text>`).join('');$('mc-o').innerHTML=o('Chu kỳ hết hàng',nf(out/400,1)+'%')+o('ROP cần cho mức 5%',nf(mc[38000]))+`<div style="flex-basis:100%">Trục ngang: nhu cầu trong lead time. Phần vàng: vượt ROP, tức hết hàng. Lead time 4 ngày ± dao động, các giá trị có xác suất bằng nhau.</div>`};
+wire('w-mc',md);$('mc-b').onclick=()=>{mk=-1;md()};
+// D3 phân loại
+const nums=t=>t.split(/[\s;]+|,\s+/).map(x=>x.trim()).filter(Boolean).map(x=>+x.replace(',','.'));
+const ta=(id,l,v)=>`<label style="flex-basis:100%">${l}<textarea id="${id}" rows="3">${v}</textarea></label>`;
+$('w-d3').innerHTML=`<h3>Thử: phân loại một SKU</h3><div class="ctl">${ta('d3x','Nhu cầu từng kỳ, cách nhau bằng dấu cách','0 0 5 0 0 4 0 6 0 0 0 5')}</div><div class="out" id="d3o"></div>`;
+wire('w-d3',()=>{const y=nums($('d3x').value),z=y.filter(v=>v>0);if(y.some(v=>!isFinite(v)||v<0)||z.length<2){$('d3o').textContent='Cần ít nhất hai kỳ có nhu cầu, chỉ dùng số không âm.';return}const m=z.reduce((a,b)=>a+b)/z.length,c=z.reduce((a,v)=>a+(v-m)**2,0)/z.length/m/m,a=y.length/z.length,g=a<1.32?(c<.49?'Smooth (đều)':'Erratic (thất thường)'):(c<.49?'Intermittent (ngắt quãng)':'Lumpy (ngắt và cục)');$('d3o').innerHTML=o('ADI',nf(a,2))+o('CV²',nf(c,2))+o('Nhóm',g)});
+// vẽ nhiều đường
+const plot=(s,ser,lb,h=270)=>{const W=s.clientWidth||600,all=ser.flatMap(q=>q.d).filter(v=>v!=null),lo=Math.min(...all),hi=Math.max(...all),n=Math.max(...ser.map(q=>q.d.length)),p=(hi-lo)*.08||1;s.setAttribute('height',h);const X=i=>46+i*(W-58)/(n-1),Y=v=>h-28-(v-lo+p)*(h-42)/(hi-lo+2*p);s.innerHTML=[0,1,2,3].map(k=>{const v=lo+(hi-lo)*k/3;return`<line x1="46" x2="${W-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="40" y="${Y(v)+5}" text-anchor="end">${nf(v)}</text>`}).join('')+Array.from({length:n},(_,i)=>i).filter(i=>i%Math.ceil(n/8)===0).map(i=>`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${lb}${i+1}</text>`).join('')+ser.map(q=>`<polyline points="${q.d.map((v,i)=>v==null?'':X(i)+','+Y(v)).filter(Boolean).join(' ')}" fill="none" stroke="${q.c}" stroke-width="${q.w||3}" ${q.s?'stroke-dasharray="6 5"':''}/>`).join('')};
+// các mô hình: trả về f[t] dự báo cho kỳ t lập tại t-h, và hàm dự báo tương lai
+const geo=(p,h)=>{let s=0;for(let i=1;i<=h;i++)s+=p**i;return s};
+const MD={
+ naive:(y,h)=>({f:y.map((_,t)=>t>=h?y[t-h]:null),n:()=>y[y.length-1]}),
+ sn:(y,h,m)=>({f:y.map((_,t)=>t>=m?y[t-m]:null),n:k=>y[y.length-m+(k-1)%m]}),
+ ma:(y,h)=>{const g=e=>(y[e]+y[e-1]+y[e-2])/3;return{f:y.map((_,t)=>t-h>=2?g(t-h):null),n:()=>g(y.length-1)}},
+ holt:(y,h,m,[a,b,p])=>{let L=y[0],T=b==null?0:(y[2]-y[0])/2;const S=[[L,T]];p=p??1;for(let t=1;t<y.length;t++){const q=L+p*T,l=a*y[t]+(1-a)*q;T=b==null?0:b*(l-L)+(1-b)*p*T;L=l;S.push([L,T])}return{S,f:y.map((_,t)=>t>=h?S[t-h][0]+geo(p,h)*S[t-h][1]:null),n:k=>L+geo(p,k)*T}},
+ hw:(y,h,m,[a,b,g])=>{const A=y.slice(0,m).reduce((x,v)=>x+v)/m,B=y.slice(m,2*m).reduce((x,v)=>x+v)/m;let L=A,T=(B-A)/m;const S=y.slice(0,m).map(v=>v/A),Z={};Z[m-1]=[L,T];for(let t=m;t<y.length;t++){const s=S[t-m],l=a*y[t]/s+(1-a)*(L+T);T=b*(l-L)+(1-b)*T;L=l;S.push(g*y[t]/L+(1-g)*s);Z[t]=[L,T]}return{f:y.map((_,t)=>Z[t-h]?(Z[t-h][0]+h*Z[t-h][1])*S[t-m]:null),n:k=>(L+k*T)*S[y.length-m+(k-1)%m]}}};
+const scr=(y,f,i,j)=>{let b=0,d=0,s=0;for(let t=i;t<j;t++){const e=y[t]-f[t];b+=e;d+=Math.abs(e);s+=y[t]}const n=j-i;return{b:b/n,d:d/n,w:100*d/s}};
+// D4
+const BK=[120,132,126,140,135,150,144,158,152,165,160,172];
+$('w-d4').innerHTML=`<h3>Holt trên dữ liệu của sách</h3><div class="ctl">${rg('h4a','α',.05,.95,.3,.05)}${rg('h4b','β',0,.95,.2,.05)}${rg('h4p','φ (1 = không tắt dần)',.7,1,1,.02)}</div><svg id="h4s" role="img" aria-label="Nhu cầu, dự báo Holt và 6 tháng tới"></svg><div class="out" id="h4o"></div><div class="scroll"><table><thead><tr><th>Tháng</th><th>Thực tế</th><th>Dự báo</th><th>Sai số</th><th>L</th><th>T</th></tr></thead><tbody id="h4t"></tbody></table></div>`;
+wire('w-d4',()=>{const a=V('h4a'),b=V('h4b'),p=V('h4p');$('h4a-o').textContent=nf(a,2);$('h4b-o').textContent=nf(b,2);$('h4p-o').textContent=nf(p,2);const r=MD.holt(BK,1,0,[a,b,p]),c=scr(BK,r.f,3,12),F=[1,2,3,4,5,6].map(r.n);plot($('h4s'),[{d:BK,c:'var(--ink)',w:2},{d:r.f,c:'var(--teal)'},{d:[...Array(11).fill(null),r.f[11],...F],c:'var(--gold)',s:1}],'T');$('h4o').innerHTML=o('Bias',nf(c.b,1))+o('MAD',nf(c.d,1))+o('So với ngây thơ',nf(c.d/10,2))+o('Tháng 13',nf(F[0],1))+o('Tháng 18',nf(F[5],1))+`<div style="flex-basis:100%">Đen: thực tế. Xanh: dự báo một tháng. Vàng đứt: 6 tháng tới. Sai số chấm trên tháng 4–12.</div>`;$('h4t').innerHTML=BK.map((v,t)=>`<tr><td>${t+1}</td><td>${v}</td><td>${t?nf(r.f[t],1):''}</td><td>${t?nf(v-r.f[t],1):''}</td><td>${nf(r.S[t][0],1)}</td><td>${nf(r.S[t][1],2)}</td></tr>`).join('')});
+// D6 phòng thí nghiệm
+const D48='475 318 348 374 411 411 393 486 523 413 419 481 581 368 414 458 475 473 469 527 587 499 496 546 681 411 438 479 542 511 511 586 677 550 539 599 700 437 506 559 535 579 530 615 725 594 593 606';
+$('w-d6').innerHTML=`<h3>So bảy phương pháp trên dữ liệu của bạn</h3><div class="ctl">${ta('l6x','Nhu cầu từng kỳ, cũ trước mới sau (có thể dán một cột từ Excel). Số có sẵn là giả lập.',D48)}${nu('l6m','Độ dài mùa (tháng 12, quý 4, không có 1)',12,1)}${nu('l6k','Số kỳ giấu để kiểm tra',12,1)}${nu('l6h','Lag: dự báo trước mấy kỳ',1,1)}</div><svg id="l6s" role="img" aria-label="Thực tế và dự báo của phương pháp tốt nhất"></svg><div id="l6o"></div>`;
+const G1=[.05,.1,.2,.3,.4,.5,.6,.7,.8,.9],G2=[0,.05,.1,.2,.3,.5],G3=[.05,.1,.2,.3,.5];
+const lab6=(y,m,K,h)=>{const n=y.length,c=n-K,sea=m>1&&c>=2*m+2&&h<=m&&y.every(v=>v>0),R=[];const i0=sea?2*m:Math.max(3,h+2);
+ const add=(nm,k,gr)=>{let bst=null;for(const q of gr){const d=scr(y,MD[k](y.slice(0,c),h,m,q).f,i0,c).d;if(!bst||d<bst[0]-1e-12)bst=[d,q]}const q=bst[1],r=MD[k](y,h,m,q);R.push({nm,q,f:r.f,n:r.n,...scr(y,r.f,c,n)})};
+ add('Ngây thơ','naive',[[]]);if(m>1&&c>=m&&h<=m)add('Cùng kỳ năm trước','sn',[[]]);add('Trượt 3 kỳ','ma',[[]]);add('San bằng mũ','holt',G1.map(a=>[a]));
+ const ab=G1.flatMap(a=>G2.map(b=>[a,b]));add('Holt','holt',ab);add('Holt tắt dần','holt',ab.flatMap(q=>[.8,.9,.95].map(p=>[...q,p])));if(sea)add('Holt-Winters nhân','hw',ab.flatMap(q=>G3.map(g=>[...q,g])));
+ return{R,c,sea}};
+wire('w-d6',()=>{const y=nums($('l6x').value),m=Math.round(V('l6m')),K=Math.round(V('l6k')),h=Math.round(V('l6h')),O=$('l6o'),bad=x=>{O.textContent=x;$('l6s').innerHTML='';$('l6s').setAttribute('height',0)};
+ if(y.some(v=>!isFinite(v)||v<0))return bad('Có ô không phải số hoặc số âm. Dấu chấm được hiểu là thập phân, nên viết 1200 thay vì 1.200.');if(!(m>=1&&K>=2&&h>=1))return bad('Mùa và lag từ 1, số kỳ giấu từ 2.');if(y.length-K<Math.max(8,h+5))return bad('Chưa đủ dữ liệu. Cần ít nhất 8 kỳ để học ngoài phần giấu đi.');if(y.length>400)return bad('Tối đa 400 kỳ.');
+ const{R,c,sea}=lab6(y,m,K,h),ref=R.filter(r=>/Ngây|Cùng/.test(r.nm)).sort((a,b)=>a.d-b.d)[0],S=[...R].sort((a,b)=>a.d-b.d),b=S[0],nx=[1,2,3,4,5,6].map(b.n);
+ plot($('l6s'),[{d:y,c:'var(--ink)',w:2},{d:b.f.map((v,t)=>t>=c?v:null),c:'var(--teal)',w:4},{d:[...Array(y.length-1).fill(null),y[y.length-1],...nx],c:'var(--gold)',s:1}],'');
+ O.innerHTML=`<p style="font-size:14px;color:var(--mut)">Đen: thực tế. Xanh: dự báo trên ${K} kỳ bị giấu. Vàng đứt: 6 kỳ tới.</p><table class="stack"><thead><tr><th>Phương pháp</th><th>MAD</th><th>WAPE</th><th>Bias</th><th>So với mốc</th><th>Tham số</th></tr></thead><tbody>${S.map(r=>`<tr class="${r===b?'hi':''}"><td>${r.nm}</td><td>${nf(r.d,1)}</td><td>${nf(r.w,1)}%</td><td>${nf(r.b,1)}</td><td>${ref.d?nf(r.d/ref.d,2):'–'}</td><td>${r.q.length?r.q.map(v=>nf(v,2)).join(' / '):'không'}</td></tr>`).join('')}</tbody></table><p><b>${b.nm}</b> sai ít nhất. 6 kỳ tới: ${nx.map(v=>nf(Math.max(0,v))).join(', ')}.${m>1&&!sea?' Holt-Winters bị bỏ qua vì chưa đủ hai chu kỳ để học, có kỳ bằng 0, hoặc lag dài hơn mùa.':''}</p><p style="font-size:14px;color:var(--mut)">Mốc là “${ref.nm}”. Tham số (α / β / γ hoặc φ) chỉ được chọn bằng phần không bị giấu. Chọn phương pháp thắng trên phần giấu vẫn hơi lạc quan, nên hãy chấm lại khi có số mới.</p>`});
+$('py6b').onclick=async()=>{const b=$('py6b');try{await navigator.clipboard.writeText($('py6').textContent);b.textContent='Đã sao chép'}catch(e){b.textContent='Không sao chép được, hãy bôi đen đoạn code'}};
+// D8
+$('w-d8').innerHTML=`<h3>Từ MAD đến tồn kho an toàn</h3><div class="ctl">${nu('d8m','MAD mỗi kỳ',40)}${nu('d8b','Bias mỗi kỳ (thực tế − dự báo)',0).replace('min="0"','')}${nu('d8l','Lead time (kỳ)',2)}${nu('d8r','Chu kỳ xem kho (kỳ)',0)}${nu('d8v','Vốn mỗi đơn vị (k)',300)}</div><div class="ctl">${rg('d8s','Mức phục vụ mục tiêu (%)',50,99.9,95,.1)}</div><div class="out" id="d8o"></div>`;
+wire('w-d8',()=>{const m=V('d8m'),b=V('d8b'),P=V('d8l')+V('d8r'),p=V('d8s');$('d8s-o').textContent=nf(p,1);if(!(m>0&&P>0)){$('d8o').textContent='MAD và thời gian phải lớn hơn 0.';return}const sg=1.25*m*Math.sqrt(P),ss=inv(p/100)*sg,real=cdf((ss-b*P)/sg);$('d8o').innerHTML=o('Tồn kho an toàn',nf(ss))+o('Vốn nằm trong đệm',nf(ss*V('d8v')/1000,1)+' tr')+o('Mức phục vụ thật khi có Bias',nf(real*100,1)+'%')+`<div style="flex-basis:100%">MAD là phần dao động quanh Bias. Giả định sai số gần phân phối chuẩn và độc lập giữa các kỳ.</div>`});
+go();
+new MutationObserver(()=>lab()).observe(document.body,{childList:true,subtree:true});
+function lab(){for(const c of document.querySelectorAll('.stack td:not([data-l])')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}}lab();
+}
+</script>
+</body></html>
