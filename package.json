@@ -1,0 +1,8 @@
+{
+  "name": "scm-bai-giang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài giảng tối ưu hóa chuỗi cung ứng",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
